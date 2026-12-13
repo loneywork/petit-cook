@@ -45,6 +45,14 @@ def main():
             versions.append({"id": vid, "sizes": v.get("neighbor_sizes") or [], "token_price": v.get("token_price"),
                              "wearable_by": [nb_ru.get(n["name"], n["name"]) for n in v.get("wearable_by") or []]})
         props = [p.get("key") for p in x.get("tag_property") or []]
+        # Цена переработки (npcclothrecyclenum) бывает и у вещей, которые автомат не берёт. Проверено в игре 14.12:
+        # с набором запретов 1 (биты 6,9,10) вещи сдаются, с наборами 7 (BFF/события/особые — биты 2,6,9,10,11)
+        # и 15 (платные, награды за задания) — серые. Значит, сдачу запрещает бит 2 или 11.
+        bits = set(x.get("forbidden_bits") or [])
+        trade_ok = bool(x.get("can_trade_in")) and not ({2, 11} & bits)
+        trade_reason = (x.get("trade_in_reason") or {}).get("ru")
+        if x.get("can_trade_in") and not trade_ok:
+            trade_reason = "Особая вещь (BFF-наряд, награда события или задания): автомат её не принимает"
         out[str(x["id"])] = {
             "id": x["id"], "en": x["name"]["en"], "ru": x["name"]["ru"], "kind": x.get("kind"),
             "slot": (x.get("slot") or {}).get("ru"), "rank": x.get("rank", 0), "rarity": (x.get("rarity") or {}).get("ru"),
@@ -53,10 +61,9 @@ def main():
             "recognize": bool(icon and ic and not ic.get("appearance") and not ic.get("same_icon_as")),
             "paid": "paid" in props,
             "sources": ru_list(x.get("sources")),
-            "can_trade_in": bool(x.get("can_trade_in")), "trade_in_tokens": x.get("trade_in_tokens"),
-            # цена переработки есть, но в данных стоят все запреты действий (награды за задания) — в игре не проверено
-            "trade_uncertain": bool(x.get("can_trade_in")) and x.get("forbiddenactionsid") == 15,
-            "trade_in_reason": (x.get("trade_in_reason") or {}).get("ru"),
+            "can_trade_in": trade_ok, "trade_in_tokens": x.get("trade_in_tokens"),
+            "trade_uncertain": False,
+            "trade_in_reason": trade_reason,
             "giftable": bool(x.get("giftable_to_neighbors")), "gift_reason": (x.get("gift_reason") or {}).get("ru"),
             "neighbor_versions": versions, "counts_for_unlock": bool(x.get("counts_for_wardrobe_unlock")),
             "player_version_id": x.get("player_version_id"),

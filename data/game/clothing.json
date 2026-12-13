@@ -2690,10 +2690,10 @@
   "sources": [
    "Люмикс-стор"
   ],
-  "can_trade_in": true,
+  "can_trade_in": false,
   "trade_in_tokens": 625,
   "trade_uncertain": false,
-  "trade_in_reason": "«Сдать наряд» → 625 соседских имидж-монет",
+  "trade_in_reason": "Особая вещь (BFF-наряд, награда события или задания): автомат её не принимает",
   "giftable": false,
   "gift_reason": "Причёска/глаза/брови/тон кожи персонажа — не одежда",
   "neighbor_versions": [],
@@ -2716,10 +2716,10 @@
   "sources": [
    "Люмикс-стор"
   ],
-  "can_trade_in": true,
+  "can_trade_in": false,
   "trade_in_tokens": 550,
   "trade_uncertain": false,
-  "trade_in_reason": "«Сдать наряд» → 550 соседских имидж-монет",
+  "trade_in_reason": "Особая вещь (BFF-наряд, награда события или задания): автомат её не принимает",
   "giftable": false,
   "gift_reason": "Причёска/глаза/брови/тон кожи персонажа — не одежда",
   "neighbor_versions": [],
@@ -3341,10 +3341,10 @@
   "sources": [
    "Выполнение задач заметок"
   ],
-  "can_trade_in": true,
+  "can_trade_in": false,
   "trade_in_tokens": 55,
   "trade_uncertain": false,
-  "trade_in_reason": "«Сдать наряд» → 55 соседских имидж-монет",
+  "trade_in_reason": "Особая вещь (BFF-наряд, награда события или задания): автомат её не принимает",
   "giftable": false,
   "gift_reason": "Одежду Планетянина нельзя подарить соседу и надеть на него. Есть «одежда соседа» с тем же названием — её покупают в «Соседском гардеробе».",
   "neighbor_versions": [
@@ -3932,10 +3932,10 @@
   "sources": [
    "Задания доверия соседей"
   ],
-  "can_trade_in": true,
+  "can_trade_in": false,
   "trade_in_tokens": 550,
   "trade_uncertain": false,
-  "trade_in_reason": "«Сдать наряд» → 550 соседских имидж-монет",
+  "trade_in_reason": "Особая вещь (BFF-наряд, награда события или задания): автомат её не принимает",
   "giftable": false,
   "gift_reason": "Одежду Планетянина нельзя подарить соседу и надеть на него. Есть «одежда соседа» с тем же названием — её покупают в «Соседском гардеробе».",
   "neighbor_versions": [
@@ -3974,10 +3974,10 @@
   "sources": [
    "Задания доверия соседей"
   ],
-  "can_trade_in": true,
+  "can_trade_in": false,
   "trade_in_tokens": 550,
   "trade_uncertain": false,
-  "trade_in_reason": "«Сдать наряд» → 550 соседских имидж-монет",
+  "trade_in_reason": "Особая вещь (BFF-наряд, награда события или задания): автомат её не принимает",
   "giftable": false,
   "gift_reason": "Одежду Планетянина нельзя подарить соседу и надеть на него. Есть «одежда соседа» с тем же названием — её покупают в «Соседском гардеробе».",
   "neighbor_versions": [
@@ -4015,10 +4015,10 @@
   "sources": [
    "Задания доверия соседей"
   ],
-  "can_trade_in": true,
+  "can_trade_in": false,
   "trade_in_tokens": 450,
   "trade_uncertain": false,
-  "trade_in_reason": "«Сдать наряд» → 450 соседских имидж-монет",
+  "trade_in_reason": "Особая вещь (BFF-наряд, награда события или задания): автомат её не принимает",
   "giftable": false,
   "gift_reason": "Одежду Планетянина нельзя подарить соседу и надеть на него. Есть «одежда соседа» с тем же названием — её покупают в «Соседском гардеробе».",
   "neighbor_versions": [
@@ -4058,10 +4058,10 @@
   "sources": [
    "Задания доверия соседей"
   ],
-  "can_trade_in": true,
+  "can_trade_in": false,
   "trade_in_tokens": 225,
   "trade_uncertain": false,
-  "trade_in_reason": "«Сдать наряд» → 225 соседских имидж-монет",
+  "trade_in_reason": "Особая вещь (BFF-наряд, награда события или задания): автомат её не принимает",
   "giftable": false,
   "gift_reason": "Одежду Планетянина нельзя подарить соседу и надеть на него. Есть «одежда соседа» с тем же названием — её покупают в «Соседском гардеробе».",
   "neighbor_versions": [
@@ -4100,10 +4100,10 @@
   "sources": [
    "Задания доверия соседей"
   ],
-  "can_trade_in": true,
+  "can_trade_in": false,
   "trade_in_tokens": 450,
   "trade_uncertain": false,
-  "trade_in_reason": "«Сдать наряд» → 450 соседских имидж-монет",
+  "trade_in_reason": "Особая вещь (BFF-наряд, награда события или задания): автомат её не принимает",
   "giftable": false,
   "gift_reason": "Одежду Планетянина нельзя подарить соседу и надеть на него. Есть «одежда соседа» с тем же названием — её покупают в «Соседском гардеробе».",
   "neighbor_versions": [
@@ -10655,10 +10655,10 @@
   "sources": [
    "Люмикс-стор"
   ],
-  "can_trade_in": true,
+  "can_trade_in": false,
   "trade_in_tokens": 650,
   "trade_uncertain": false,
-  "trade_in_reason": "«Сдать наряд» → 650 соседских имидж-монет",
+  "trade_in_reason": "Особая вещь (BFF-наряд, награда события или задания): автомат её не принимает",
   "giftable": false,
   "gift_reason": "Причёска/глаза/брови/тон кожи персонажа — не одежда",
   "neighbor_versions": [],
@@ -10681,10 +10681,10 @@
   "sources": [
    "Обмен на Галактическом базаре"
   ],
-  "can_trade_in": true,
+  "can_trade_in": false,
   "trade_in_tokens": 625,
   "trade_uncertain": false,
-  "trade_in_reason": "«Сдать наряд» → 625 соседских имидж-монет",
+  "trade_in_reason": "Особая вещь (BFF-наряд, награда события или задания): автомат её не принимает",
   "giftable": false,
   "gift_reason": "Причёска/глаза/брови/тон кожи персонажа — не одежда",
   "neighbor_versions": [],
@@ -10707,10 +10707,10 @@
   "sources": [
    "Люмикс-стор"
   ],
-  "can_trade_in": true,
+  "can_trade_in": false,
   "trade_in_tokens": 575,
   "trade_uncertain": false,
-  "trade_in_reason": "«Сдать наряд» → 575 соседских имидж-монет",
+  "trade_in_reason": "Особая вещь (BFF-наряд, награда события или задания): автомат её не принимает",
   "giftable": false,
   "gift_reason": "Причёска/глаза/брови/тон кожи персонажа — не одежда",
   "neighbor_versions": [],
@@ -10733,10 +10733,10 @@
   "sources": [
    "Люмикс-стор"
   ],
-  "can_trade_in": true,
+  "can_trade_in": false,
   "trade_in_tokens": 550,
   "trade_uncertain": false,
-  "trade_in_reason": "«Сдать наряд» → 550 соседских имидж-монет",
+  "trade_in_reason": "Особая вещь (BFF-наряд, награда события или задания): автомат её не принимает",
   "giftable": false,
   "gift_reason": "Причёска/глаза/брови/тон кожи персонажа — не одежда",
   "neighbor_versions": [],
@@ -10759,10 +10759,10 @@
   "sources": [
    "Люмикс-стор"
   ],
-  "can_trade_in": true,
+  "can_trade_in": false,
   "trade_in_tokens": 550,
   "trade_uncertain": false,
-  "trade_in_reason": "«Сдать наряд» → 550 соседских имидж-монет",
+  "trade_in_reason": "Особая вещь (BFF-наряд, награда события или задания): автомат её не принимает",
   "giftable": false,
   "gift_reason": "Причёска/глаза/брови/тон кожи персонажа — не одежда",
   "neighbor_versions": [],
@@ -10785,10 +10785,10 @@
   "sources": [
    "Люмикс-стор"
   ],
-  "can_trade_in": true,
+  "can_trade_in": false,
   "trade_in_tokens": 600,
   "trade_uncertain": false,
-  "trade_in_reason": "«Сдать наряд» → 600 соседских имидж-монет",
+  "trade_in_reason": "Особая вещь (BFF-наряд, награда события или задания): автомат её не принимает",
   "giftable": false,
   "gift_reason": "Причёска/глаза/брови/тон кожи персонажа — не одежда",
   "neighbor_versions": [],
@@ -10928,10 +10928,10 @@
   "sources": [
    "Улучшение навыка доставки"
   ],
-  "can_trade_in": true,
+  "can_trade_in": false,
   "trade_in_tokens": 225,
-  "trade_uncertain": true,
-  "trade_in_reason": "«Сдать наряд» → 225 соседских имидж-монет",
+  "trade_uncertain": false,
+  "trade_in_reason": "Особая вещь (BFF-наряд, награда события или задания): автомат её не принимает",
   "giftable": false,
   "gift_reason": "Одежду Планетянина нельзя подарить соседу и надеть на него. Версии для соседей у этой вещи в текущей версии нет.",
   "neighbor_versions": [],
@@ -10960,10 +10960,10 @@
   "sources": [
    "Выполнение задач заметок"
   ],
-  "can_trade_in": true,
+  "can_trade_in": false,
   "trade_in_tokens": 1000,
-  "trade_uncertain": true,
-  "trade_in_reason": "«Сдать наряд» → 1000 соседских имидж-монет",
+  "trade_uncertain": false,
+  "trade_in_reason": "Особая вещь (BFF-наряд, награда события или задания): автомат её не принимает",
   "giftable": false,
   "gift_reason": "Одежду Планетянина нельзя подарить соседу и надеть на него. Версии для соседей у этой вещи в текущей версии нет.",
   "neighbor_versions": [],
@@ -10991,10 +10991,10 @@
   "sources": [
    "Задания доверия соседей"
   ],
-  "can_trade_in": true,
+  "can_trade_in": false,
   "trade_in_tokens": 550,
   "trade_uncertain": false,
-  "trade_in_reason": "«Сдать наряд» → 550 соседских имидж-монет",
+  "trade_in_reason": "Особая вещь (BFF-наряд, награда события или задания): автомат её не принимает",
   "giftable": false,
   "gift_reason": "Одежду Планетянина нельзя подарить соседу и надеть на него. Есть «одежда соседа» с тем же названием — её покупают в «Соседском гардеробе».",
   "neighbor_versions": [
@@ -11032,10 +11032,10 @@
   "sources": [
    "Задания доверия соседей"
   ],
-  "can_trade_in": true,
+  "can_trade_in": false,
   "trade_in_tokens": 550,
   "trade_uncertain": false,
-  "trade_in_reason": "«Сдать наряд» → 550 соседских имидж-монет",
+  "trade_in_reason": "Особая вещь (BFF-наряд, награда события или задания): автомат её не принимает",
   "giftable": false,
   "gift_reason": "Одежду Планетянина нельзя подарить соседу и надеть на него. Есть «одежда соседа» с тем же названием — её покупают в «Соседском гардеробе».",
   "neighbor_versions": [
@@ -23737,10 +23737,10 @@
   "sources": [
    "Выполнение задач заметок"
   ],
-  "can_trade_in": true,
+  "can_trade_in": false,
   "trade_in_tokens": 100,
   "trade_uncertain": false,
-  "trade_in_reason": "«Сдать наряд» → 100 соседских имидж-монет",
+  "trade_in_reason": "Особая вещь (BFF-наряд, награда события или задания): автомат её не принимает",
   "giftable": false,
   "gift_reason": "Одежду Планетянина нельзя подарить соседу и надеть на него. Версии для соседей у этой вещи в текущей версии нет.",
   "neighbor_versions": [],
@@ -23767,10 +23767,10 @@
   "sources": [
    "Выполнение задач заметок"
   ],
-  "can_trade_in": true,
+  "can_trade_in": false,
   "trade_in_tokens": 340,
-  "trade_uncertain": true,
-  "trade_in_reason": "«Сдать наряд» → 340 соседских имидж-монет",
+  "trade_uncertain": false,
+  "trade_in_reason": "Особая вещь (BFF-наряд, награда события или задания): автомат её не принимает",
   "giftable": false,
   "gift_reason": "Одежду Планетянина нельзя подарить соседу и надеть на него. Версии для соседей у этой вещи в текущей версии нет.",
   "neighbor_versions": [],
@@ -24569,10 +24569,10 @@
   "sources": [
    "Памятные подарки от соседей"
   ],
-  "can_trade_in": true,
+  "can_trade_in": false,
   "trade_in_tokens": 280,
-  "trade_uncertain": true,
-  "trade_in_reason": "«Сдать наряд» → 280 соседских имидж-монет",
+  "trade_uncertain": false,
+  "trade_in_reason": "Особая вещь (BFF-наряд, награда события или задания): автомат её не принимает",
   "giftable": false,
   "gift_reason": "Одежду Планетянина нельзя подарить соседу и надеть на него. Есть «одежда соседа» с тем же названием — её покупают в «Соседском гардеробе».",
   "neighbor_versions": [
@@ -24628,10 +24628,10 @@
   "sources": [
    "Памятные подарки от соседей"
   ],
-  "can_trade_in": true,
+  "can_trade_in": false,
   "trade_in_tokens": 750,
-  "trade_uncertain": true,
-  "trade_in_reason": "«Сдать наряд» → 750 соседских имидж-монет",
+  "trade_uncertain": false,
+  "trade_in_reason": "Особая вещь (BFF-наряд, награда события или задания): автомат её не принимает",
   "giftable": false,
   "gift_reason": "Одежду Планетянина нельзя подарить соседу и надеть на него. Есть «одежда соседа» с тем же названием — её покупают в «Соседском гардеробе».",
   "neighbor_versions": [
@@ -24687,10 +24687,10 @@
   "sources": [
    "Памятные подарки от соседей"
   ],
-  "can_trade_in": true,
+  "can_trade_in": false,
   "trade_in_tokens": 300,
-  "trade_uncertain": true,
-  "trade_in_reason": "«Сдать наряд» → 300 соседских имидж-монет",
+  "trade_uncertain": false,
+  "trade_in_reason": "Особая вещь (BFF-наряд, награда события или задания): автомат её не принимает",
   "giftable": false,
   "gift_reason": "Одежду Планетянина нельзя подарить соседу и надеть на него. Есть «одежда соседа» с тем же названием — её покупают в «Соседском гардеробе».",
   "neighbor_versions": [
@@ -24742,10 +24742,10 @@
   "sources": [
    "Памятные подарки от соседей"
   ],
-  "can_trade_in": true,
+  "can_trade_in": false,
   "trade_in_tokens": 1400,
-  "trade_uncertain": true,
-  "trade_in_reason": "«Сдать наряд» → 1400 соседских имидж-монет",
+  "trade_uncertain": false,
+  "trade_in_reason": "Особая вещь (BFF-наряд, награда события или задания): автомат её не принимает",
   "giftable": false,
   "gift_reason": "Одежду Планетянина нельзя подарить соседу и надеть на него. Версии для соседей у этой вещи в текущей версии нет.",
   "neighbor_versions": [],
@@ -24772,10 +24772,10 @@
   "sources": [
    "Памятные подарки от соседей"
   ],
-  "can_trade_in": true,
+  "can_trade_in": false,
   "trade_in_tokens": 280,
-  "trade_uncertain": true,
-  "trade_in_reason": "«Сдать наряд» → 280 соседских имидж-монет",
+  "trade_uncertain": false,
+  "trade_in_reason": "Особая вещь (BFF-наряд, награда события или задания): автомат её не принимает",
   "giftable": false,
   "gift_reason": "Одежду Планетянина нельзя подарить соседу и надеть на него. Версии для соседей у этой вещи в текущей версии нет.",
   "neighbor_versions": [],
@@ -24803,10 +24803,10 @@
   "sources": [
    "Памятные подарки от соседей"
   ],
-  "can_trade_in": true,
+  "can_trade_in": false,
   "trade_in_tokens": 750,
-  "trade_uncertain": true,
-  "trade_in_reason": "«Сдать наряд» → 750 соседских имидж-монет",
+  "trade_uncertain": false,
+  "trade_in_reason": "Особая вещь (BFF-наряд, награда события или задания): автомат её не принимает",
   "giftable": false,
   "gift_reason": "Одежду Планетянина нельзя подарить соседу и надеть на него. Есть «одежда соседа» с тем же названием — её покупают в «Соседском гардеробе».",
   "neighbor_versions": [
@@ -24861,10 +24861,10 @@
   "sources": [
    "Памятные подарки от соседей"
   ],
-  "can_trade_in": true,
+  "can_trade_in": false,
   "trade_in_tokens": 340,
-  "trade_uncertain": true,
-  "trade_in_reason": "«Сдать наряд» → 340 соседских имидж-монет",
+  "trade_uncertain": false,
+  "trade_in_reason": "Особая вещь (BFF-наряд, награда события или задания): автомат её не принимает",
   "giftable": false,
   "gift_reason": "Одежду Планетянина нельзя подарить соседу и надеть на него. Версии для соседей у этой вещи в текущей версии нет.",
   "neighbor_versions": [],
@@ -24892,10 +24892,10 @@
   "sources": [
    "Памятные подарки от соседей"
   ],
-  "can_trade_in": true,
+  "can_trade_in": false,
   "trade_in_tokens": 225,
-  "trade_uncertain": true,
-  "trade_in_reason": "«Сдать наряд» → 225 соседских имидж-монет",
+  "trade_uncertain": false,
+  "trade_in_reason": "Особая вещь (BFF-наряд, награда события или задания): автомат её не принимает",
   "giftable": false,
   "gift_reason": "Одежду Планетянина нельзя подарить соседу и надеть на него. Версии для соседей у этой вещи в текущей версии нет.",
   "neighbor_versions": [],
@@ -24923,10 +24923,10 @@
   "sources": [
    "Обмен звёздных колокольчиков на памятный чудо-подарок."
   ],
-  "can_trade_in": true,
+  "can_trade_in": false,
   "trade_in_tokens": 550,
-  "trade_uncertain": true,
-  "trade_in_reason": "«Сдать наряд» → 550 соседских имидж-монет",
+  "trade_uncertain": false,
+  "trade_in_reason": "Особая вещь (BFF-наряд, награда события или задания): автомат её не принимает",
   "giftable": false,
   "gift_reason": "Одежду Планетянина нельзя подарить соседу и надеть на него. Версии для соседей у этой вещи в текущей версии нет.",
   "neighbor_versions": [],
@@ -25056,10 +25056,10 @@
   "sources": [
    "Люмикс-стор"
   ],
-  "can_trade_in": true,
+  "can_trade_in": false,
   "trade_in_tokens": 375,
   "trade_uncertain": false,
-  "trade_in_reason": "«Сдать наряд» → 375 соседских имидж-монет",
+  "trade_in_reason": "Особая вещь (BFF-наряд, награда события или задания): автомат её не принимает",
   "giftable": false,
   "gift_reason": "Причёска/глаза/брови/тон кожи персонажа — не одежда",
   "neighbor_versions": [],
@@ -25082,10 +25082,10 @@
   "sources": [
    "Люмикс-стор"
   ],
-  "can_trade_in": true,
+  "can_trade_in": false,
   "trade_in_tokens": 375,
   "trade_uncertain": false,
-  "trade_in_reason": "«Сдать наряд» → 375 соседских имидж-монет",
+  "trade_in_reason": "Особая вещь (BFF-наряд, награда события или задания): автомат её не принимает",
   "giftable": false,
   "gift_reason": "Причёска/глаза/брови/тон кожи персонажа — не одежда",
   "neighbor_versions": [],
@@ -25108,10 +25108,10 @@
   "sources": [
    "Люмикс-стор"
   ],
-  "can_trade_in": true,
+  "can_trade_in": false,
   "trade_in_tokens": 375,
   "trade_uncertain": false,
-  "trade_in_reason": "«Сдать наряд» → 375 соседских имидж-монет",
+  "trade_in_reason": "Особая вещь (BFF-наряд, награда события или задания): автомат её не принимает",
   "giftable": false,
   "gift_reason": "Причёска/глаза/брови/тон кожи персонажа — не одежда",
   "neighbor_versions": [],
@@ -25134,10 +25134,10 @@
   "sources": [
    "Люмикс-стор"
   ],
-  "can_trade_in": true,
+  "can_trade_in": false,
   "trade_in_tokens": 375,
   "trade_uncertain": false,
-  "trade_in_reason": "«Сдать наряд» → 375 соседских имидж-монет",
+  "trade_in_reason": "Особая вещь (BFF-наряд, награда события или задания): автомат её не принимает",
   "giftable": false,
   "gift_reason": "Причёска/глаза/брови/тон кожи персонажа — не одежда",
   "neighbor_versions": [],
@@ -25160,10 +25160,10 @@
   "sources": [
    "Можно приобрести в Люмикс-сторе во время акции"
   ],
-  "can_trade_in": true,
+  "can_trade_in": false,
   "trade_in_tokens": 300,
   "trade_uncertain": false,
-  "trade_in_reason": "«Сдать наряд» → 300 соседских имидж-монет",
+  "trade_in_reason": "Особая вещь (BFF-наряд, награда события или задания): автомат её не принимает",
   "giftable": false,
   "gift_reason": "Одежду Планетянина нельзя подарить соседу и надеть на него. Версии для соседей у этой вещи в текущей версии нет.",
   "neighbor_versions": [],
@@ -25190,10 +25190,10 @@
   "sources": [
    "Можно приобрести в Люмикс-сторе во время акции"
   ],
-  "can_trade_in": true,
+  "can_trade_in": false,
   "trade_in_tokens": 300,
   "trade_uncertain": false,
-  "trade_in_reason": "«Сдать наряд» → 300 соседских имидж-монет",
+  "trade_in_reason": "Особая вещь (BFF-наряд, награда события или задания): автомат её не принимает",
   "giftable": false,
   "gift_reason": "Одежду Планетянина нельзя подарить соседу и надеть на него. Версии для соседей у этой вещи в текущей версии нет.",
   "neighbor_versions": [],
@@ -25220,10 +25220,10 @@
   "sources": [
    "Подарки за праздничные кисточки"
   ],
-  "can_trade_in": true,
+  "can_trade_in": false,
   "trade_in_tokens": 375,
   "trade_uncertain": false,
-  "trade_in_reason": "«Сдать наряд» → 375 соседских имидж-монет",
+  "trade_in_reason": "Особая вещь (BFF-наряд, награда события или задания): автомат её не принимает",
   "giftable": false,
   "gift_reason": "Одежду Планетянина нельзя подарить соседу и надеть на него. Есть «одежда соседа» с тем же названием — её покупают в «Соседском гардеробе».",
   "neighbor_versions": [
@@ -25276,10 +25276,10 @@
   "sources": [
    "Подарки за праздничные кисточки"
   ],
-  "can_trade_in": true,
+  "can_trade_in": false,
   "trade_in_tokens": 650,
   "trade_uncertain": false,
-  "trade_in_reason": "«Сдать наряд» → 650 соседских имидж-монет",
+  "trade_in_reason": "Особая вещь (BFF-наряд, награда события или задания): автомат её не принимает",
   "giftable": false,
   "gift_reason": "Одежду Планетянина нельзя подарить соседу и надеть на него. Есть «одежда соседа» с тем же названием — её покупают в «Соседском гардеробе».",
   "neighbor_versions": [
@@ -25335,10 +25335,10 @@
   "sources": [
    "Подарки за праздничные кисточки"
   ],
-  "can_trade_in": true,
+  "can_trade_in": false,
   "trade_in_tokens": 315,
   "trade_uncertain": false,
-  "trade_in_reason": "«Сдать наряд» → 315 соседских имидж-монет",
+  "trade_in_reason": "Особая вещь (BFF-наряд, награда события или задания): автомат её не принимает",
   "giftable": false,
   "gift_reason": "Одежду Планетянина нельзя подарить соседу и надеть на него. Есть «одежда соседа» с тем же названием — её покупают в «Соседском гардеробе».",
   "neighbor_versions": [
@@ -25391,10 +25391,10 @@
   "sources": [
    "Подарки за праздничные кисточки"
   ],
-  "can_trade_in": true,
+  "can_trade_in": false,
   "trade_in_tokens": 280,
   "trade_uncertain": false,
-  "trade_in_reason": "«Сдать наряд» → 280 соседских имидж-монет",
+  "trade_in_reason": "Особая вещь (BFF-наряд, награда события или задания): автомат её не принимает",
   "giftable": false,
   "gift_reason": "Одежду Планетянина нельзя подарить соседу и надеть на него. Есть «одежда соседа» с тем же названием — её покупают в «Соседском гардеробе».",
   "neighbor_versions": [
@@ -25450,10 +25450,10 @@
   "sources": [
    "Подарки за праздничные кисточки"
   ],
-  "can_trade_in": true,
+  "can_trade_in": false,
   "trade_in_tokens": 280,
   "trade_uncertain": false,
-  "trade_in_reason": "«Сдать наряд» → 280 соседских имидж-монет",
+  "trade_in_reason": "Особая вещь (BFF-наряд, награда события или задания): автомат её не принимает",
   "giftable": false,
   "gift_reason": "Одежду Планетянина нельзя подарить соседу и надеть на него. Есть «одежда соседа» с тем же названием — её покупают в «Соседском гардеробе».",
   "neighbor_versions": [
@@ -25509,10 +25509,10 @@
   "sources": [
    "Подарки за праздничные кисточки"
   ],
-  "can_trade_in": true,
+  "can_trade_in": false,
   "trade_in_tokens": 280,
   "trade_uncertain": false,
-  "trade_in_reason": "«Сдать наряд» → 280 соседских имидж-монет",
+  "trade_in_reason": "Особая вещь (BFF-наряд, награда события или задания): автомат её не принимает",
   "giftable": false,
   "gift_reason": "Одежду Планетянина нельзя подарить соседу и надеть на него. Есть «одежда соседа» с тем же названием — её покупают в «Соседском гардеробе».",
   "neighbor_versions": [
@@ -25568,10 +25568,10 @@
   "sources": [
    "Можно приобрести в Люмикс-сторе во время акции"
   ],
-  "can_trade_in": true,
+  "can_trade_in": false,
   "trade_in_tokens": 330,
   "trade_uncertain": false,
-  "trade_in_reason": "«Сдать наряд» → 330 соседских имидж-монет",
+  "trade_in_reason": "Особая вещь (BFF-наряд, награда события или задания): автомат её не принимает",
   "giftable": false,
   "gift_reason": "Одежду Планетянина нельзя подарить соседу и надеть на него. Есть «одежда соседа» с тем же названием — её покупают в «Соседском гардеробе».",
   "neighbor_versions": [
@@ -25627,10 +25627,10 @@
   "sources": [
    "Можно приобрести в Люмикс-сторе во время акции"
   ],
-  "can_trade_in": true,
+  "can_trade_in": false,
   "trade_in_tokens": 600,
   "trade_uncertain": false,
-  "trade_in_reason": "«Сдать наряд» → 600 соседских имидж-монет",
+  "trade_in_reason": "Особая вещь (BFF-наряд, награда события или задания): автомат её не принимает",
   "giftable": false,
   "gift_reason": "Одежду Планетянина нельзя подарить соседу и надеть на него. Есть «одежда соседа» с тем же названием — её покупают в «Соседском гардеробе».",
   "neighbor_versions": [
@@ -25669,10 +25669,10 @@
   "sources": [
    "Можно приобрести в Люмикс-сторе во время акции"
   ],
-  "can_trade_in": true,
+  "can_trade_in": false,
   "trade_in_tokens": 400,
   "trade_uncertain": false,
-  "trade_in_reason": "«Сдать наряд» → 400 соседских имидж-монет",
+  "trade_in_reason": "Особая вещь (BFF-наряд, награда события или задания): автомат её не принимает",
   "giftable": false,
   "gift_reason": "Одежду Планетянина нельзя подарить соседу и надеть на него. Есть «одежда соседа» с тем же названием — её покупают в «Соседском гардеробе».",
   "neighbor_versions": [
@@ -25725,10 +25725,10 @@
   "sources": [
    "Можно приобрести в Люмикс-сторе во время акции"
   ],
-  "can_trade_in": true,
+  "can_trade_in": false,
   "trade_in_tokens": 330,
   "trade_uncertain": false,
-  "trade_in_reason": "«Сдать наряд» → 330 соседских имидж-монет",
+  "trade_in_reason": "Особая вещь (BFF-наряд, награда события или задания): автомат её не принимает",
   "giftable": false,
   "gift_reason": "Одежду Планетянина нельзя подарить соседу и надеть на него. Есть «одежда соседа» с тем же названием — её покупают в «Соседском гардеробе».",
   "neighbor_versions": [
@@ -25781,10 +25781,10 @@
   "sources": [
    "Можно приобрести в Люмикс-сторе во время акции"
   ],
-  "can_trade_in": true,
+  "can_trade_in": false,
   "trade_in_tokens": 400,
   "trade_uncertain": false,
-  "trade_in_reason": "«Сдать наряд» → 400 соседских имидж-монет",
+  "trade_in_reason": "Особая вещь (BFF-наряд, награда события или задания): автомат её не принимает",
   "giftable": false,
   "gift_reason": "Одежду Планетянина нельзя подарить соседу и надеть на него. Версии для соседей у этой вещи в текущей версии нет.",
   "neighbor_versions": [],
@@ -25812,10 +25812,10 @@
   "sources": [
    "Можно приобрести в Люмикс-сторе во время акции"
   ],
-  "can_trade_in": true,
+  "can_trade_in": false,
   "trade_in_tokens": 125,
   "trade_uncertain": false,
-  "trade_in_reason": "«Сдать наряд» → 125 соседских имидж-монет",
+  "trade_in_reason": "Особая вещь (BFF-наряд, награда события или задания): автомат её не принимает",
   "giftable": false,
   "gift_reason": "Одежду Планетянина нельзя подарить соседу и надеть на него. Версии для соседей у этой вещи в текущей версии нет.",
   "neighbor_versions": [],
@@ -25840,10 +25840,10 @@
   "recognize": true,
   "paid": false,
   "sources": [],
-  "can_trade_in": true,
+  "can_trade_in": false,
   "trade_in_tokens": 5350,
   "trade_uncertain": false,
-  "trade_in_reason": "«Сдать наряд» → 5350 соседских имидж-монет",
+  "trade_in_reason": "Особая вещь (BFF-наряд, награда события или задания): автомат её не принимает",
   "giftable": false,
   "gift_reason": "Одежду Планетянина нельзя подарить соседу и надеть на него. Версии для соседей у этой вещи в текущей версии нет.",
   "neighbor_versions": [],
@@ -25869,10 +25869,10 @@
   "recognize": true,
   "paid": false,
   "sources": [],
-  "can_trade_in": true,
+  "can_trade_in": false,
   "trade_in_tokens": 550,
   "trade_uncertain": false,
-  "trade_in_reason": "«Сдать наряд» → 550 соседских имидж-монет",
+  "trade_in_reason": "Особая вещь (BFF-наряд, награда события или задания): автомат её не принимает",
   "giftable": false,
   "gift_reason": "Одежду Планетянина нельзя подарить соседу и надеть на него. Версии для соседей у этой вещи в текущей версии нет.",
   "neighbor_versions": [],
@@ -25900,10 +25900,10 @@
   "sources": [
    "Задания доверия соседей"
   ],
-  "can_trade_in": true,
+  "can_trade_in": false,
   "trade_in_tokens": 100,
   "trade_uncertain": false,
-  "trade_in_reason": "«Сдать наряд» → 100 соседских имидж-монет",
+  "trade_in_reason": "Особая вещь (BFF-наряд, награда события или задания): автомат её не принимает",
   "giftable": false,
   "gift_reason": "Одежду Планетянина нельзя подарить соседу и надеть на него. Версии для соседей у этой вещи в текущей версии нет.",
   "neighbor_versions": [],
@@ -26351,10 +26351,10 @@
   "sources": [
    "Обмен в Регалиуме"
   ],
-  "can_trade_in": true,
+  "can_trade_in": false,
   "trade_in_tokens": 280,
   "trade_uncertain": false,
-  "trade_in_reason": "«Сдать наряд» → 280 соседских имидж-монет",
+  "trade_in_reason": "Особая вещь (BFF-наряд, награда события или задания): автомат её не принимает",
   "giftable": false,
   "gift_reason": "Одежду Планетянина нельзя подарить соседу и надеть на него. Версии для соседей у этой вещи в текущей версии нет.",
   "neighbor_versions": [],
@@ -26381,10 +26381,10 @@
   "sources": [
    "Обмен в Регалиуме"
   ],
-  "can_trade_in": true,
+  "can_trade_in": false,
   "trade_in_tokens": 400,
   "trade_uncertain": false,
-  "trade_in_reason": "«Сдать наряд» → 400 соседских имидж-монет",
+  "trade_in_reason": "Особая вещь (BFF-наряд, награда события или задания): автомат её не принимает",
   "giftable": false,
   "gift_reason": "Одежду Планетянина нельзя подарить соседу и надеть на него. Версии для соседей у этой вещи в текущей версии нет.",
   "neighbor_versions": [],
@@ -27099,10 +27099,10 @@
   "sources": [
    "Можно приобрести в Люмикс-сторе во время акции"
   ],
-  "can_trade_in": true,
+  "can_trade_in": false,
   "trade_in_tokens": 400,
   "trade_uncertain": false,
-  "trade_in_reason": "«Сдать наряд» → 400 соседских имидж-монет",
+  "trade_in_reason": "Особая вещь (BFF-наряд, награда события или задания): автомат её не принимает",
   "giftable": false,
   "gift_reason": "Одежду Планетянина нельзя подарить соседу и надеть на него. Версии для соседей у этой вещи в текущей версии нет.",
   "neighbor_versions": [],
@@ -27129,10 +27129,10 @@
   "sources": [
    "Задания доверия соседей"
   ],
-  "can_trade_in": true,
+  "can_trade_in": false,
   "trade_in_tokens": 450,
   "trade_uncertain": false,
-  "trade_in_reason": "«Сдать наряд» → 450 соседских имидж-монет",
+  "trade_in_reason": "Особая вещь (BFF-наряд, награда события или задания): автомат её не принимает",
   "giftable": false,
   "gift_reason": "Одежду Планетянина нельзя подарить соседу и надеть на него. Есть «одежда соседа» с тем же названием — её покупают в «Соседском гардеробе».",
   "neighbor_versions": [
@@ -27170,10 +27170,10 @@
   "sources": [
    "Задания доверия соседей"
   ],
-  "can_trade_in": true,
+  "can_trade_in": false,
   "trade_in_tokens": 550,
   "trade_uncertain": false,
-  "trade_in_reason": "«Сдать наряд» → 550 соседских имидж-монет",
+  "trade_in_reason": "Особая вещь (BFF-наряд, награда события или задания): автомат её не принимает",
   "giftable": false,
   "gift_reason": "Одежду Планетянина нельзя подарить соседу и надеть на него. Есть «одежда соседа» с тем же названием — её покупают в «Соседском гардеробе».",
   "neighbor_versions": [
@@ -27212,10 +27212,10 @@
   "sources": [
    "Задания доверия соседей"
   ],
-  "can_trade_in": true,
+  "can_trade_in": false,
   "trade_in_tokens": 450,
   "trade_uncertain": false,
-  "trade_in_reason": "«Сдать наряд» → 450 соседских имидж-монет",
+  "trade_in_reason": "Особая вещь (BFF-наряд, награда события или задания): автомат её не принимает",
   "giftable": false,
   "gift_reason": "Одежду Планетянина нельзя подарить соседу и надеть на него. Есть «одежда соседа» с тем же названием — её покупают в «Соседском гардеробе».",
   "neighbor_versions": [
@@ -27611,10 +27611,10 @@
   "sources": [
    "Можно приобрести в Люмикс-сторе во время акции"
   ],
-  "can_trade_in": true,
+  "can_trade_in": false,
   "trade_in_tokens": 170,
   "trade_uncertain": false,
-  "trade_in_reason": "«Сдать наряд» → 170 соседских имидж-монет",
+  "trade_in_reason": "Особая вещь (BFF-наряд, награда события или задания): автомат её не принимает",
   "giftable": false,
   "gift_reason": "Одежду Планетянина нельзя подарить соседу и надеть на него. Версии для соседей у этой вещи в текущей версии нет.",
   "neighbor_versions": [],
@@ -27642,10 +27642,10 @@
   "sources": [
    "Можно приобрести в Люмикс-сторе во время акции"
   ],
-  "can_trade_in": true,
+  "can_trade_in": false,
   "trade_in_tokens": 170,
   "trade_uncertain": false,
-  "trade_in_reason": "«Сдать наряд» → 170 соседских имидж-монет",
+  "trade_in_reason": "Особая вещь (BFF-наряд, награда события или задания): автомат её не принимает",
   "giftable": false,
   "gift_reason": "Одежду Планетянина нельзя подарить соседу и надеть на него. Версии для соседей у этой вещи в текущей версии нет.",
   "neighbor_versions": [],
@@ -27673,10 +27673,10 @@
   "sources": [
    "Только в период Праздника весны"
   ],
-  "can_trade_in": true,
+  "can_trade_in": false,
   "trade_in_tokens": 205,
   "trade_uncertain": false,
-  "trade_in_reason": "«Сдать наряд» → 205 соседских имидж-монет",
+  "trade_in_reason": "Особая вещь (BFF-наряд, награда события или задания): автомат её не принимает",
   "giftable": false,
   "gift_reason": "Одежду Планетянина нельзя подарить соседу и надеть на него. Версии для соседей у этой вещи в текущей версии нет.",
   "neighbor_versions": [],
@@ -27704,10 +27704,10 @@
   "sources": [
    "Получение в Весенней лавке Оливера"
   ],
-  "can_trade_in": true,
+  "can_trade_in": false,
   "trade_in_tokens": 280,
   "trade_uncertain": false,
-  "trade_in_reason": "«Сдать наряд» → 280 соседских имидж-монет",
+  "trade_in_reason": "Особая вещь (BFF-наряд, награда события или задания): автомат её не принимает",
   "giftable": false,
   "gift_reason": "Одежду Планетянина нельзя подарить соседу и надеть на него. Версии для соседей у этой вещи в текущей версии нет.",
   "neighbor_versions": [],
