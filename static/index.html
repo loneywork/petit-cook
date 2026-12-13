@@ -1,0 +1,833 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Petit Planet — что приготовить</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/static/style.css">
+<link rel="preload" href="/static/fonts/nunito-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#f1ebd9">
+</head>
+<body>
+<div id="offline" class="hidden">Программа не запущена — открой ярлык «Petit Planet — что приготовить» ещё раз и обнови страницу.</div>
+<header>
+  <h1>Petit Planet</h1>
+  <nav class="tabs" id="tabs">
+    <button data-tab="cook" class="on">Что приготовить</button>
+    <button data-tab="search">Все рецепты</button>
+    <button data-tab="triage">Разбор</button>
+    <button data-tab="compost">Компостер</button>
+    <button data-tab="gifts">Подарки</button>
+    <button data-tab="nbrs">Соседи</button>
+  </nav>
+  <label>Уровень готовки
+    <select id="level"><option value="">любой</option></select>
+  </label>
+  <div class="chips" id="kitchens"></div>
+</header>
+
+<main data-tab="cook">
+  <section>
+    <div id="drop" class="big">
+      Сделай скриншот вкладки инвентаря и нажми <kbd>Ctrl</kbd>+<kbd>V</kbd> на этой странице.<br>
+      Можно несколько вкладок и прокрученных страниц. Ещё можно перетащить файлы сюда или
+      <label>выбрать<input id="file" type="file" accept="image/*" multiple hidden></label>.
+    </div>
+    <div id="shots"></div>
+    <div id="shotTools" class="hidden" style="margin-top:10px;display:flex;gap:10px;align-items:center">
+      <button id="reset">Очистить всё</button>
+      <span class="empty" style="font-size:13px">Скриншоты, ответы и «Приготовил» сохраняются — после F5 ничего вставлять заново не нужно.</span>
+    </div>
+  </section>
+
+  <section id="unsureBox" class="hidden">
+    <h2>Проверь, что это <small></small></h2>
+    <p class="empty" style="margin:-6px 0 10px">Выбранный ответ запоминается: такие ячейки дальше распознаются сами.</p>
+    <div class="unsure" id="unsure"></div>
+  </section>
+
+  <section>
+    <h2>Можно приготовить <small id="canNote"></small></h2>
+    <div class="opts-row" style="margin:-4px 0 10px">
+      <label><input type="checkbox" id="onlyLearned"> только мои рецепты <span class="empty" id="learnedNote"></span></label>
+      <label>сортировать <select id="sortBy"><option value="strength">по силе</option><option value="times">по количеству порций</option><option value="name">по названию</option></select></label>
+    </div>
+    <div class="opts-row" style="margin:-2px 0 10px">
+      <button id="menuBtn">🍽 Собрать меню на весь инвентарь</button>
+      <label>одно блюдо не больше <select id="menuMax"><option value="">∞</option><option>1</option><option>2</option><option>3</option><option>5</option></select> раз</label>
+    </div>
+    <div id="menuPanel" class="menu-panel hidden"></div>
+    <div id="cooked" class="hidden"><span>Сделано:</span><span class="list"></span>
+      <button id="undoCook">Отменить последнее</button></div>
+    <div class="dishes" id="can"><div class="empty">Вставь скриншот инвентаря.</div></div>
+  </section>
+
+  <section>
+    <h2>Не хватает одного ингредиента <small id="almostNote"></small></h2>
+    <div class="dishes" id="almost"></div>
+  </section>
+
+  <section>
+    <details id="invBox">
+      <summary>Инвентарь <small id="invNote" style="font-weight:400;color:var(--muted)"></small></summary>
+      <div class="chips invtabs" id="invFilter">
+        <button data-k="food" class="on">еда</button><button data-k="creature">существа</button>
+        <button data-k="material">материалы</button><button data-k="dish">блюда</button><button data-k="">всё</button>
+      </div>
+      <p class="empty" style="margin:8px 0">Число можно поправить, если прочиталось неверно. 0 — не использовать.</p>
+      <div class="inv" id="inv"></div>
+      <div class="addrow">
+        <input type="text" id="addName" list="allnames" placeholder="Добавить предмет…" aria-label="Название предмета">
+        <input type="number" id="addCount" value="1" min="1">
+        <button id="addBtn">Добавить</button>
+        <span class="empty">Быстро:</span>
+        <button data-quick="Meat">Мясо</button><button data-quick="Milk">Молоко</button><button data-quick="Egg">Яйцо</button>
+      </div>
+    </details>
+  </section>
+</main>
+
+<main data-tab="search" class="hidden">
+  <section>
+    <input type="text" id="search" placeholder="Название блюда или ингредиент: «суп», «лобстер», «Seafood»…" autocomplete="off">
+    <div class="chips" id="searchFilter" style="margin-bottom:12px">
+      <button data-f="" class="on">все</button><button data-f="can">можно сейчас</button>
+      <button data-f="almost">не хватает 1</button><button data-f="blocked">недоступные</button>
+      <button data-f="learned">мои рецепты</button><button data-f="unlearned">ещё не изучены</button>
+    </div>
+    <p class="empty" style="margin:-4px 0 12px;font-size:13px">Отметь галочкой рецепты, которые уже есть в твоей книге — тогда во вкладке «Что приготовить» можно показывать только их.</p>
+    <div class="dishes" id="searchList"></div>
+  </section>
+</main>
+
+<main data-tab="compost" class="hidden">
+  <section>
+    <h2>Что заложить в компостер <small>— из того же инвентаря, что во вкладке «Что приготовить»</small></h2>
+    <div class="fert" id="fert">
+      <button data-t="yield" class="on"><b>«Крупноплод» (YieldBoost)</b><span>больше урожая с куста · выпадает чаще всего сам по себе</span></button>
+      <button data-t="vigor"><b>«Суперкачество» (QualityPro)</b><span>лучше качество урожая · нужно N ≥ 8 (древесина, руда, смола, урожай, цветы) и K ≥ 2 (трава, кусты)</span></button>
+      <button data-t="maturity"><b>«Суперскорость» (FastGro)</b><span>быстрее растёт · нужно P ≥ 6 (рыба, насекомые, ракушки, кораллы), K ≥ 2 и N меньше 8</span></button>
+    </div>
+    <div class="opts-row">
+      <label>Уровень фермерства <input type="number" id="cpFarm" min="1" max="13" value="6"></label>
+      <label>Не больше <input type="number" id="cpSize" min="1" max="50" value="50"> предметов</label>
+      <label>Оставлять по <input type="number" id="cpKeep" min="0" value="0"> шт. каждого</label>
+      <label><input type="checkbox" id="cpNoRare" checked> не трогать Rare и Stellar</label>
+      <label><input type="checkbox" id="cpProtect" checked> не трогать продукты для готовки</label>
+    </div>
+    <div id="cpResult" class="empty">Вставь скриншоты инвентаря во вкладке «Что приготовить».</div>
+    <p class="empty" style="font-size:13px;margin:12px 0 0">Как считает игра (по её файлам): число мешков растёт ступенями по «весу» партии
+      (от 7 — 10 мешков, дальше 15, 20, … до потолка уровня фермерства), лишний вес сгорает. Тип каждого мешка случаен:
+      обычно 50% «Крупноплод» и по 25% остальных; если набрать нужный порог, доля «Суперкачества» или «Суперскорости» растёт до ~38%.</p>
+  </section>
+</main>
+
+<main data-tab="triage" class="hidden">
+  <section>
+    <h2>Разбор инвентаря <small>— что разумнее сделать с каждым предметом</small></h2>
+    <p class="empty" style="margin:-4px 0 12px">Учитываются доступные тебе рецепты (уровень, соседи, «только мои рецепты»), любимые подарки соседей,
+      рецепты мастерской, компостер и цены Гленна (существа — по цене 1★). Это подсказка, а не приказ: редкое и нужное для заданий решай сам.</p>
+    <div class="chips" id="triFilter" style="margin-bottom:12px">
+      <button data-f="" class="on">всё</button><button data-f="gift">подарить</button><button data-f="cook">готовить</button>
+      <button data-f="craft">мастерская</button><button data-f="keep">оставить</button><button data-f="sell">продать</button><button data-f="compost">компостер</button>
+    </div>
+    <div id="triList"><div class="empty">Вставь скриншоты инвентаря во вкладке «Что приготовить».</div></div>
+  </section>
+</main>
+
+<main data-tab="gifts" class="hidden">
+  <section>
+    <h2>План подарков на сегодня <small id="giftDay"></small></h2>
+    <p class="empty" style="margin:-4px 0 12px">Один подарок каждому соседу в день. Сначала именинники, потом любимое, потом то, что нравится; один и тот же предмет двоим не советую.</p>
+    <div class="plan" id="giftPlan"></div>
+  </section>
+  <section>
+    <h2>Подарки соседям <small>— из инвентаря и из того, что можно приготовить сейчас</small></h2>
+    <p class="empty" style="margin:-4px 0 12px">❤ обожает · 👍 нравится · ✗ лучше не дарить. Показаны только соседи, отмеченные во вкладке «Соседи».
+      Цвета и мебель со скриншотов инвентаря не определить — они перечислены в «любит вообще».</p>
+    <div class="gifts" id="giftList"><div class="empty">Вставь скриншоты инвентаря во вкладке «Что приготовить».</div></div>
+  </section>
+</main>
+
+<main data-tab="nbrs" class="hidden">
+  <section>
+    <h2>Какие соседи у тебя есть</h2>
+    <p class="empty" style="margin:-4px 0 12px">Рецепты, которым учит сосед, которого у тебя нет, не показываются в «Можно приготовить»
+      (во вкладке «Все рецепты» они помечены). Мобай, Гленн и Эльзасани есть у всех.</p>
+    <div class="nbrs" id="nbrs"></div>
+  </section>
+</main>
+
+<datalist id="names"></datalist><datalist id="allnames"></datalist>
+<div id="toast" class="hidden" role="status"><span></span><button id="toastUndo">отменить</button></div>
+<dialog id="dlg"><div class="dlg" id="dlgBody"></div></dialog>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const iconUrl = n => "/icon?name=" + encodeURIComponent(n);
+const NONFOOD = "Не для готовки";  // ответ из старых версий: такие ячейки не учитываются
+const QUICK_RU = {Meat: "Мясо", Milk: "Молоко", Egg: "Яйцо", [NONFOOD]: NONFOOD};
+const SNAPSHOT_GAP = 30 * 60 * 1000;
+
+const state = {
+  shots: [],        // {id, url, status, cells}
+  extras: {},       // ручные добавки: name -> count
+  overrides: {},    // поправки количества: name -> count
+  used: {},         // потрачено на приготовленное: name -> count
+  history: [],      // [{dish, picks}]
+  level: localStorage.getItem("level") || "",
+  kitchen: localStorage.getItem("kitchen") || "",
+  missingNeighbors: JSON.parse(localStorage.getItem("missingNeighbors") || "[]"),
+  gifted: JSON.parse(localStorage.getItem("gifted") || "{}"),   // сосед -> игровой день, когда подарено
+  triFilter: "",
+  learned: new Set(JSON.parse(localStorage.getItem("learned") || "[]")),
+  onlyLearned: localStorage.getItem("onlyLearned") === "1",
+  sortBy: localStorage.getItem("sortBy") || "strength",
+  tab: "cook", search: "", searchFilter: "", compostTarget: "yield",
+};
+let nextId = 1, names = [], nameByLabel = {}, lastResult = null, allNames = [], nameInfo = new Map();
+state.invKind = "food";
+
+// ---- сохранение между перезагрузками (IndexedDB: скриншоты — как Blob)
+const DB_NAME = "petit-cook", KEY = "state";
+function idb() {
+  return new Promise((ok, fail) => {
+    const r = indexedDB.open(DB_NAME, 1);
+    r.onupgradeneeded = () => r.result.createObjectStore("kv");
+    r.onsuccess = () => ok(r.result); r.onerror = () => fail(r.error);
+  });
+}
+let saveTimer = 0;
+function save() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(async () => {
+    try {
+      const db = await idb();
+      const data = {nextId, extras: state.extras, overrides: state.overrides, used: state.used, history: state.history,
+        shots: state.shots.filter(s => s.blob && !s.status.startsWith("распозна"))
+          .map(s => ({id: s.id, blob: s.blob, time: s.time, status: s.status, cells: s.cells}))};
+      db.transaction("kv", "readwrite").objectStore("kv").put(data, KEY);
+    } catch (e) { console.warn("save failed", e); }
+  }, 400);
+}
+async function restore() {
+  try {
+    const db = await idb();
+    const data = await new Promise(ok => { const r = db.transaction("kv").objectStore("kv").get(KEY); r.onsuccess = () => ok(r.result); r.onerror = () => ok(null); });
+    if (!data) return;
+    nextId = data.nextId || 1;
+    Object.assign(state, {extras: data.extras || {}, overrides: data.overrides || {}, used: data.used || {}, history: data.history || []});
+    state.shots = (data.shots || []).map(s => ({...s, url: URL.createObjectURL(s.blob)}));
+    renderShots(); renderUnsure();
+  } catch (e) { console.warn("restore failed", e); }
+}
+
+// ---- вкладки, уровень, посуда
+$("#tabs").onclick = e => {
+  const b = e.target.closest("button"); if (!b) return;
+  state.tab = b.dataset.tab;
+  document.querySelectorAll("#tabs button").forEach(x => x.classList.toggle("on", x === b));
+  document.querySelectorAll("main[data-tab]").forEach(m => m.classList.toggle("hidden", m.dataset.tab !== state.tab));
+  if (state.tab === "search") { $("#search").focus(); renderSearch(); }
+  if (state.tab === "compost") loadCompost();
+  if (state.tab === "gifts") loadGifts();
+  if (state.tab === "triage") loadTriage();
+};
+for (let i = 1; i <= 10; i++) $("#level").insertAdjacentHTML("beforeend", `<option value="${i}">${i}</option>`);
+$("#level").value = state.level;
+$("#level").onchange = e => { state.level = e.target.value; localStorage.setItem("level", state.level); recalc(); };
+const KITCHENS = [["", "всё"], ["кастрюля", "кастрюля"], ["духовая печь", "духовая печь"], ["блендер", "блендер"]];
+$("#kitchens").innerHTML = KITCHENS.map(([v, t]) => `<button data-k="${v}" class="${v === state.kitchen ? "on" : ""}">${t}</button>`).join("");
+$("#kitchens").onclick = e => {
+  const b = e.target.closest("button"); if (!b) return;
+  state.kitchen = b.dataset.k; localStorage.setItem("kitchen", state.kitchen);
+  document.querySelectorAll("#kitchens button").forEach(x => x.classList.toggle("on", x === b));
+  render();
+};
+
+const allReady = fetch("/names?all=1").then(r => r.json()).then(list => {
+  allNames = list;
+  list.forEach(x => {
+    nameInfo.set(x.name, x);
+    const lbl = x.ru ? `${x.ru} (${x.name})` : x.name;
+    nameByLabel[lbl.toLowerCase()] = x.name; nameByLabel[x.name.toLowerCase()] = x.name;
+    if (x.ru) nameByLabel[x.ru.toLowerCase()] = x.name;
+  });
+  $("#allnames").innerHTML = list.map(x => `<option value="${esc(x.ru ? `${x.ru} (${x.name})` : x.name)}">`).join("");
+});
+const namesReady = fetch("/names").then(r => r.json()).then(list => {
+  names = list;
+  $("#names").innerHTML = list.map(x => {
+    const lbl = x.ru ? `${x.ru} (${x.name})` : x.name;
+    nameByLabel[lbl.toLowerCase()] = x.name; nameByLabel[x.name.toLowerCase()] = x.name;
+    if (x.ru) nameByLabel[x.ru.toLowerCase()] = x.name;
+    return `<option value="${esc(lbl)}">`;
+  }).join("");
+});
+Promise.all([namesReady, allReady, restore()]).then(recalc);
+fetch("/neighbors").then(r => r.json()).then(list => {
+  $("#nbrs").innerHTML = list.map(n => `<label><input type="checkbox" data-n="${esc(n.name)}"
+    ${state.missingNeighbors.includes(n.name) ? "" : "checked"}> ${esc(n.ru || n.name)}
+    ${n.ru ? `<span class="empty" style="font-size:12px">${esc(n.name)}</span>` : ""}</label>`).join("");
+});
+$("#nbrs").onchange = e => {
+  state.missingNeighbors = [...document.querySelectorAll("#nbrs input")].filter(i => !i.checked).map(i => i.dataset.n);
+  localStorage.setItem("missingNeighbors", JSON.stringify(state.missingNeighbors));
+  recalc();
+};
+const label = n => QUICK_RU[n] || (nameInfo.get(n) || {}).ru || n;
+const resolveName = raw => nameByLabel[raw.trim().toLowerCase()] || raw.trim();
+
+// ---- ввод картинок
+document.addEventListener("paste", e => {
+  const hasText = [...(e.clipboardData?.items || [])].some(i => i.type === "text/plain");
+  if (e.target.closest && e.target.closest("input") && hasText) return;
+  const files = [...(e.clipboardData?.items || [])].filter(i => i.type.startsWith("image/")).map(i => i.getAsFile());
+  if (files.length) { e.preventDefault(); if (state.tab !== "cook") $("#tabs [data-tab=cook]").click(); files.forEach(addShot); }
+});
+const drop = $("#drop");
+["dragenter", "dragover"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add("over"); }));
+["dragleave", "drop"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove("over"); }));
+drop.addEventListener("drop", e => [...e.dataTransfer.files].filter(f => f.type.startsWith("image/")).forEach(addShot));
+$("#file").onchange = e => { [...e.target.files].forEach(addShot); e.target.value = ""; };
+
+async function addShot(file) {
+  const last = Math.max(0, ...state.shots.map(s => s.time || 0));
+  if (state.shots.length && Date.now() - last > SNAPSHOT_GAP) {
+    const when = last ? new Date(last).toLocaleString("ru-RU", {day: "numeric", month: "long", hour: "2-digit", minute: "2-digit"}) : "раньше";
+    if (confirm(`Скриншоты сделаны ${when}. Это новый снимок инвентаря?\n\nОК — заменить старые скриншоты (и сбросить «Готово»/добавленное вручную).\nОтмена — добавить к старым.`)) {
+      Object.assign(state, {shots: [], extras: {}, overrides: {}, used: {}, history: []});
+    }
+  }
+  const shot = {id: nextId++, url: URL.createObjectURL(file), blob: file, time: Date.now(), status: "распознаю…", cells: []};
+  state.shots.push(shot); renderShots();
+  try {
+    const data = await (await fetch("/scan", {method: "POST", body: file})).json();
+    if (data.error) throw new Error(data.error);
+    shot.cells = data.cells.map(c => ({...c, chosen: c.sure ? c.name : undefined}));
+    const unsure = shot.cells.filter(c => !c.sure).length;
+    shot.status = shot.cells.length ? `${shot.cells.length} ячеек` + (unsure ? `, ${unsure} под вопросом` : "") : "ячейки не найдены";
+  } catch (err) { shot.status = "ошибка: " + err.message; }
+  renderShots(); renderUnsure(); recalc();
+}
+function renderShots() {
+  drop.classList.toggle("big", state.shots.length === 0);
+  $("#shotTools").classList.toggle("hidden", state.shots.length === 0);
+  $("#shots").innerHTML = state.shots.map(s => `
+    <div class="shot"><img src="${s.url}" alt=""><div class="st">${esc(s.status)}${s.time ? ` · ${new Date(s.time).toLocaleString("ru-RU", {day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"})}` : ""}</div>
+    <button class="x" data-rm="${s.id}" title="убрать" aria-label="Убрать скриншот">×</button></div>`).join("");
+}
+$("#shots").onclick = e => {
+  const id = +e.target.dataset.rm; if (!id) return;
+  state.shots = state.shots.filter(s => s.id !== id);
+  renderShots(); renderUnsure(); recalc();
+};
+
+// ---- неуверенные ячейки: одинаковые (те же кандидаты и количество) показываем одной карточкой
+const unsureKey = c => c.candidates.map(o => o.name).join("|") + "#" + c.count;
+function unsureGroups() {
+  const groups = new Map();
+  state.shots.forEach(s => s.cells.forEach(c => {
+    if (c.sure) return;
+    const k = unsureKey(c);
+    if (!groups.has(k)) groups.set(k, []);
+    groups.get(k).push(c);
+  }));
+  return groups;
+}
+function renderUnsure() {
+  const groups = [...unsureGroups().entries()];
+  const pending = groups.filter(([, cs]) => cs[0].chosen === undefined);
+  $("#unsureBox").classList.toggle("hidden", groups.length === 0);
+  $("#unsure").innerHTML = groups.map(([k, cs]) => {
+    const c = cs[0], key = esc(k);
+    if (c.chosen !== undefined) return `<div class="uc"><img src="${c.thumb}"><div class="opts">
+      <div>${c.chosen === null ? "пропущено" : (c.chosen === NONFOOD ? "не для готовки" : "✓ " + esc(label(c.chosen)))} ×${c.count}
+      <button data-k="${key}" data-undo="1" style="margin-left:6px">изменить</button></div></div></div>`;
+    return `<div class="uc"><div style="position:relative;flex:none"><img src="${c.thumb}" alt="" style="width:72px;height:72px;border-radius:10px">
+      <b style="position:absolute;right:2px;bottom:0;font-size:13px">×${c.count}</b></div><div class="opts">
+      ${c.candidates.map(o => `<button data-k="${key}" data-n="${esc(o.name)}">
+        ${o.icon ? `<img src="${iconUrl(o.name)}">` : ""}${esc(o.ru || o.name)}</button>`).join("")}
+      <div class="other"><input type="text" list="allnames" placeholder="другое — начни вводить" data-k="${key}" aria-label="Название предмета">
+        <button data-k="${key}" data-other="1">ок</button></div>
+      <button class="skip" data-k="${key}" data-skip="1">пропустить</button>
+    </div></div>`;
+  }).join("");
+  $("#unsureBox h2 small").textContent = pending.length
+    ? `— ${pending.length} под вопросом, пока не входят в расчёт` : "— всё выбрано";
+}
+async function choose(key, name) {
+  const group = unsureGroups().get(key) || [];
+  if (!group.length) return;
+  group.forEach(c => { c.chosen = name; });
+  renderUnsure(); recalc();
+  if (name === undefined) return;
+  await fetch("/teach", {method: "POST", body: JSON.stringify({name, patch: group[0].patch})});
+  // перепроверяем оставшиеся вопросы: копии этой же ячейки теперь узнаются по образцу
+  const pending = []; unsureGroups().forEach(cs => cs.forEach(c => { if (c.chosen === undefined) pending.push(c); }));
+  if (!pending.length) return;
+  const res = await (await fetch("/rematch", {method: "POST",
+    body: JSON.stringify({cells: pending.map(c => ({patch: c.patch, bg: c.bg}))})})).json();
+  res.cells.forEach((r, i) => {
+    const c = pending[i];
+    c.candidates = r.candidates;
+    if (r.sure) { c.chosen = r.name; c.name = r.name; }
+  });
+  renderUnsure(); recalc();
+}
+$("#unsure").onclick = e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.undo) return choose(b.dataset.k, undefined);
+  if (b.dataset.skip) {
+    (unsureGroups().get(b.dataset.k) || []).forEach(c => { c.chosen = null; });
+    renderUnsure(); recalc(); return;
+  }
+  if (b.dataset.other) {
+    const inp = b.parentElement.querySelector("input");
+    if (inp.value.trim()) choose(b.dataset.k, resolveName(inp.value));
+    return;
+  }
+  choose(b.dataset.k, b.dataset.n);
+};
+$("#unsure").addEventListener("keydown", e => {
+  if (e.key === "Enter" && e.target.matches(".other input") && e.target.value.trim())
+    choose(e.target.dataset.k, resolveName(e.target.value));
+});
+
+// ---- инвентарь: одна ячейка может попасть на два скриншота, объединяем пары (имя, кол-во) как мультимножества
+function inventory() {
+  const merged = {};
+  for (const s of state.shots) {
+    const local = {};
+    for (const c of s.cells) if (c.chosen && c.chosen !== NONFOOD) {
+      const k = c.chosen + "\u0000" + c.count; local[k] = (local[k] || 0) + 1;
+    }
+    for (const [k, v] of Object.entries(local)) merged[k] = Math.max(merged[k] || 0, v);
+  }
+  const inv = {};
+  for (const [k, v] of Object.entries(merged)) {
+    const [n, cnt] = k.split("\u0000"); inv[n] = (inv[n] || 0) + (+cnt) * v;
+  }
+  for (const [n, v] of Object.entries(state.extras)) inv[n] = (inv[n] || 0) + v;
+  for (const [n, v] of Object.entries(state.overrides)) if (n in inv) inv[n] = v;
+  for (const [n, v] of Object.entries(state.used)) if (n in inv) inv[n] = Math.max(0, inv[n] - v);
+  return inv;
+}
+function renderInventory(inv) {
+  const kindOf = n => (nameInfo.get(n) || {}).kind || (n in state.extras ? "food" : "material");
+  const food = Object.entries(inv).filter(([n]) => !state.invKind || kindOf(n) === state.invKind);
+  food.sort((a, b) => label(a[0]).localeCompare(label(b[0]), "ru"));
+  const cnt = {}; Object.keys(inv).forEach(n => { cnt[kindOf(n)] = (cnt[kindOf(n)] || 0) + 1; });
+  $("#invNote").textContent = `— еда ${cnt.food || 0}, существа ${cnt.creature || 0}, материалы ${cnt.material || 0}` + (cnt.dish ? `, блюда ${cnt.dish}` : "");
+  $("#inv").innerHTML = food.map(([n, c]) => `
+    <div class="it"><img src="${iconUrl(n)}" onerror="this.style.visibility='hidden'">
+    <span title="${esc(n)}">${esc(label(n))}</span>
+    <input type="number" min="0" value="${c}" data-n="${esc(n)}" aria-label="Количество: ${esc(label(n))}"></div>`).join("") || `<div class="empty">пусто</div>`;
+}
+$("#invFilter").onclick = e => {
+  const b = e.target.closest("button"); if (!b) return;
+  state.invKind = b.dataset.k;
+  document.querySelectorAll("#invFilter button").forEach(x => x.classList.toggle("on", x === b));
+  renderInventory(inventory());
+};
+$("#inv").onchange = e => {
+  const n = e.target.dataset.n; if (!n) return;
+  const v = Math.max(0, +e.target.value || 0) + (state.used[n] || 0);
+  if (n in state.extras) state.extras[n] = v; else state.overrides[n] = v;
+  recalc();
+};
+function addExtra(n, c) {
+  if (!n) return;
+  state.extras[n] = (state.extras[n] || 0) + c;
+  $("#invBox").open = true; recalc();
+}
+$("#addBtn").onclick = () => {
+  addExtra(resolveName($("#addName").value), Math.max(1, +$("#addCount").value || 1));
+  $("#addName").value = "";
+};
+document.querySelectorAll("[data-quick]").forEach(b => b.onclick = () => addExtra(b.dataset.quick, 1));
+$("#reset").onclick = () => {
+  const prev = {shots: state.shots, extras: state.extras, overrides: state.overrides, used: state.used, history: state.history};
+  toast("Всё очищено.", () => { Object.assign(state, prev); renderShots(); renderUnsure(); recalc(); });
+  Object.assign(state, {shots: [], extras: {}, overrides: {}, used: {}, history: []});
+  renderShots(); renderUnsure(); recalc();
+};
+
+// ---- расчёт
+let recalcTimer = 0, seq = 0;
+function recalc() {
+  clearTimeout(recalcTimer);
+  recalcTimer = setTimeout(async () => {
+    const inv = inventory(), my = ++seq;
+    renderInventory(inv);
+    save();
+    const data = await (await fetch("/cook", {method: "POST", body: JSON.stringify({
+      inventory: inv, level: +state.level || null, missing_neighbors: state.missingNeighbors})})).json();
+    if (my !== seq) return;
+    data.hasInv = Object.keys(inv).length > 0;
+    lastResult = data; render();
+    if (state.tab === "compost") loadCompost();
+    if (state.tab === "gifts") loadGifts();
+    if (state.tab === "triage") loadTriage();
+    if (!$("#menuPanel").classList.contains("hidden")) loadMenu();
+  }, 120);
+}
+const cookable = d => !d.freestyle && !d.hidden_slots;
+const mine = d => !state.onlyLearned || state.learned.has(d.name);
+const canCook = d => cookable(d) && !d.blocked && d.picks;
+const almostCook = d => cookable(d) && !d.blocked && !d.picks && d.missing.length === 1;
+function setLearned(name, on) {
+  if (on) state.learned.add(name); else state.learned.delete(name);
+  localStorage.setItem("learned", JSON.stringify([...state.learned]));
+  render();
+}
+$("#onlyLearned").checked = state.onlyLearned;
+$("#onlyLearned").onchange = e => { state.onlyLearned = e.target.checked; localStorage.setItem("onlyLearned", state.onlyLearned ? "1" : "0"); render(); };
+$("#sortBy").value = state.sortBy;
+$("#sortBy").onchange = e => { state.sortBy = e.target.value; localStorage.setItem("sortBy", state.sortBy); render(); };
+const learnBox = d => `<label class="learn" data-learn="${esc(d.name)}"><input type="checkbox" ${state.learned.has(d.name) ? "checked" : ""}> рецепт есть в книге</label>`;
+function sortDishes(list) {
+  const nm = d => norm(d.ru || d.name);
+  const by = {strength: (a, b) => (b.strength || 0) - (a.strength || 0), times: (a, b) => (b.times || 0) - (a.times || 0),
+              name: (a, b) => nm(a).localeCompare(nm(b), "ru")}[state.sortBy];
+  return list.slice().sort(by);
+}
+
+const picksHtml = picks => picks.map(p => `<span class="ing">${p.icon ? `<img src="${iconUrl(p.name)}">` : ""}${esc(label(p.name))}</span>`).join("");
+function dishHead(d) {
+  const meta = [d.kitchen, d.level ? `ур. ${d.level}` : "", d.strength ? `сила ${d.strength}` : "", d.quality_ru || ""].filter(Boolean).join(" · ");
+  return `${d.icon ? `<img src="/dish?name=${encodeURIComponent(d.name)}">` : `<div class="noimg"></div>`}
+    <div class="nm">${esc(d.ru || d.name)}${d.ru ? `<span class="en">${esc(d.name)}</span>` : ""}</div>`
+    + (canCook(d) ? `<span class="times" title="сколько раз хватит, если готовить только это">×${d.times}</span>` : `<span></span>`)
+    + `<div class="meta">${esc(meta)}</div>`;
+}
+function statusLine(d) {
+  if (d.freestyle) return `<div class="status">свободная готовка — любые подходящие продукты</div>`;
+  if (d.blocked) return `<div class="status block">${esc(d.blocked)}</div>`;
+  if (d.picks) return `<div class="status ok">можно приготовить ×${d.times}</div>`;
+  const extra = d.hidden_slots ? " + неизвестный ингредиент (???)" : "";
+  return `<div class="status warn">не хватает: ${esc(d.missing.join(", "))}${extra}</div>`;
+}
+const idx = d => lastResult.all.indexOf(d);
+
+function render() {
+  renderCooked();
+  if (!lastResult) return;
+  const k = state.kitchen, f = d => !k || d.kitchen === k;
+  if (!lastResult.hasInv) {
+    $("#can").innerHTML = `<div class="empty">Вставь скриншот инвентаря.</div>`;
+    $("#almost").innerHTML = `<div class="empty">—</div>`; $("#canNote").textContent = $("#almostNote").textContent = "";
+  } else {
+    const can = sortDishes(lastResult.all.filter(d => canCook(d) && mine(d) && f(d)));
+    const almost = sortDishes(lastResult.all.filter(d => almostCook(d) && mine(d) && f(d)));
+    $("#learnedNote").textContent = state.learned.size ? `(отмечено ${state.learned.size})` : "(отметь их во вкладке «Все рецепты»)";
+    $("#canNote").textContent = `— ${can.length}; ×N — сколько раз хватит, если готовить только это блюдо`;
+    $("#almostNote").textContent = `— ${almost.length}`;
+    $("#can").innerHTML = can.map(d => `<div class="dish q-${d.quality}" data-i="${idx(d)}" tabindex="0" role="button">${dishHead(d)}
+      <div class="ings">${picksHtml(d.picks)}</div>
+      <button class="cook" data-cook="${idx(d)}">✓ Готово</button></div>`).join("")
+      || `<div class="empty">Пока ничего не готовится — загляни в «Не хватает одного» ниже или добавь мясо, молоко и яйца из магазина в «Инвентаре».</div>`;
+    $("#almost").innerHTML = almost.map(d => `<div class="dish q-${d.quality}" data-i="${idx(d)}" tabindex="0" role="button">${dishHead(d)}
+      <div class="need">не хватает: ${esc(d.missing[0])}</div></div>`).join("") || `<div class="empty">—</div>`;
+  }
+  renderSearch();
+}
+
+// ---- поиск по всем рецептам
+const norm = s => String(s || "").toLowerCase().replace(/ё/g, "е");
+$("#search").oninput = e => { state.search = e.target.value; renderSearch(); };
+$("#searchFilter").onclick = e => {
+  const b = e.target.closest("button"); if (!b) return;
+  state.searchFilter = b.dataset.f;
+  document.querySelectorAll("#searchFilter button").forEach(x => x.classList.toggle("on", x === b));
+  renderSearch();
+};
+function renderSearch() {
+  if (state.tab !== "search" || !lastResult) return;
+  const words = norm(state.search).split(/\s+/).filter(Boolean), k = state.kitchen;
+  const ff = {"": () => true, can: canCook, almost: almostCook, blocked: d => !!d.blocked,
+              learned: d => state.learned.has(d.name), unlearned: d => !state.learned.has(d.name)}[state.searchFilter];
+  const list = lastResult.all.filter(d => {
+    if (k && d.kitchen !== k) return false;
+    if (!ff(d)) return false;
+    const hay = norm([d.ru, d.name, d.category, d.kitchen, ...d.slots].join(" "));
+    return words.every(w => hay.includes(w));
+  });
+  list.sort((a, b) => norm(a.ru || a.name).localeCompare(norm(b.ru || b.name), "ru"));
+  $("#searchList").innerHTML = list.map(d => `<div class="dish q-${d.quality}" data-i="${idx(d)}" tabindex="0" role="button">${dishHead(d)}
+    <div class="status" style="color:var(--ink)">${esc(d.slots.join(" + "))}</div>
+    ${statusLine(d)}${learnBox(d)}</div>`).join("") || `<div class="empty">Ничего не найдено.</div>`;
+}
+
+// ---- компостер
+const BAR_RU = {yield: "урожайность", vigor: "качество", maturity: "скорость"};
+let compostPlan = null, compostMsg = "";
+$("#fert").onclick = e => {
+  const b = e.target.closest("button"); if (!b) return;
+  state.compostTarget = b.dataset.t;
+  document.querySelectorAll("#fert button").forEach(x => x.classList.toggle("on", x === b));
+  saveCompostSettings();
+  compostMsg = ""; loadCompost();
+};
+const CP_KEYS = ["#cpFarm", "#cpSize", "#cpKeep", "#cpNoRare", "#cpProtect"];
+const cpSaved = JSON.parse(localStorage.getItem("compost") || "{}");
+CP_KEYS.forEach(id => { if (id in cpSaved) $(id)[$(id).type === "checkbox" ? "checked" : "value"] = cpSaved[id]; });
+if (cpSaved.target) {
+  state.compostTarget = cpSaved.target;
+  document.querySelectorAll("#fert button").forEach(x => x.classList.toggle("on", x.dataset.t === cpSaved.target));
+}
+function saveCompostSettings() {
+  const o = {target: state.compostTarget};
+  CP_KEYS.forEach(id => { o[id] = $(id).type === "checkbox" ? $(id).checked : $(id).value; });
+  localStorage.setItem("compost", JSON.stringify(o));
+}
+CP_KEYS.forEach(id => $(id).onchange = () => { compostMsg = ""; saveCompostSettings(); loadCompost(); });
+async function loadCompost() {
+  const inv = inventory();
+  if (!Object.keys(inv).length) { $("#cpResult").innerHTML = `<div class="empty">Вставь скриншоты инвентаря во вкладке «Что приготовить».</div>`; return; }
+  const res = await (await fetch("/compost", {method: "POST", body: JSON.stringify({
+    inventory: inv, target: state.compostTarget, size: Math.min(50, Math.max(1, +$("#cpSize").value || 50)),
+    keep: Math.max(0, +$("#cpKeep").value || 0), no_rare: $("#cpNoRare").checked, protect_food: $("#cpProtect").checked,
+    level: +state.level || null, missing_neighbors: state.missingNeighbors, farm_level: +$("#cpFarm").value || 6})})).json();
+  compostPlan = res;
+  const t = state.compostTarget, ib = res.inventory_by_bar;
+  const msg = compostMsg ? `<p class="status ok">✓ ${esc(compostMsg)} <button id="cpUndo">отменить</button></p>` : "";
+  const head = msg + `<p>В инвентаре материалов: урожайность — ${ib.yield}, качество — ${ib.vigor}, скорость — ${ib.maturity}.
+    ${res.protected ? `Защищено продуктов для готовки: ${res.protected}.` : ""}</p>`;
+  if (!res.picks.length) {
+    $("#cpResult").innerHTML = head + `<p class="status warn">Подходящих свободных материалов для «${BAR_RU[t]}» нет — сними ограничения выше.</p>`;
+    bindUndo(); return;
+  }
+  $("#cpResult").innerHTML = head + `
+    <div class="cp-list">${res.picks.map(p => `<div class="it"><img src="${iconUrl(p.name)}" onerror="this.style.visibility='hidden'">
+      <span title="${esc(p.name)}"><b>×${p.count}</b> ${esc(p.ru || p.name)} <span class="empty">· ${esc(p.kind_ru)}</span></span></div>`).join("")}</div>
+    <p><b>Заложить ${res.count} шт.</b> → <b>${res.bags} мешков</b> за ${Math.floor(res.minutes / 60)} ч ${res.minutes % 60 ? (res.minutes % 60) + " мин" : ""}
+      (вес ${Math.round(res.score * 10) / 10}${res.bags < res.cap ? `, до потолка ${res.cap} мешков нужно ${res.score_goal}` : ", потолок уровня"})</p>
+    <p>Ожидаемо: «Крупноплод» ${res.shares.yield}% · «Суперкачество» ${res.shares.vigor}% · «Суперскорость» ${res.shares.maturity}%
+      — нужного удобрения ≈ <b>${res.expected}</b> мешков.
+      <span class="empty">N ${Math.round(res.totals.vigor * 10) / 10} · P ${Math.round(res.totals.maturity * 10) / 10} · K ${Math.round(res.totals.yield * 10) / 10}</span></p>
+    ${!res.bonus_ok ? `<p class="status warn">Не хватает материалов, чтобы набрать порог бонуса — доля нужного удобрения останется 25%.</p>` : ""}
+    ${res.farm_level < res.unlock_level ? `<p class="status warn">Это удобрение открывается с ${res.unlock_level} уровня фермерства — до этого его мешки не выпадают.</p>` : ""}
+    <button class="primary" id="cpDone">✓ Заложено в компостер</button>`;
+  $("#cpDone").onclick = () => {
+    const picks = [];
+    compostPlan.picks.forEach(p => { for (let i = 0; i < p.count; i++) picks.push(p.name); });
+    picks.forEach(n => { state.used[n] = (state.used[n] || 0) + 1; });
+    state.history.push({dish: `компостер ${compostPlan.count} шт.`, picks});
+    compostMsg = `Заложено ${compostPlan.count} шт., вычтено из инвентаря.`;
+    recalc();
+  };
+  bindUndo();
+}
+function bindUndo() {
+  const b = $("#cpUndo"); if (!b) return;
+  b.onclick = () => { compostMsg = ""; $("#undoCook").click(); };
+}
+
+// ---- подарки
+let giftDay = "", lastGiftPlan = [];
+function renderGiftPlan(plan) {
+  lastGiftPlan = plan;
+  const done = plan.filter(e => state.gifted[e.neighbor] === giftDay).length;
+  $("#giftDay").textContent = `— подарено ${done} из ${plan.length}`;
+  $("#giftPlan").innerHTML = plan.map((e, i) => {
+    const c = e.choice, gifted = state.gifted[e.neighbor] === giftDay;
+    const img = c && c.icon ? `<img src="${iconUrl(c.name)}" alt="">` : `<span class="noimg"></span>`;
+    const what = c ? `${c.verdict === "love" ? "❤" : "👍"} ${esc(c.ru || label(c.name))}${c.cook ? " <small>· сначала приготовь</small>" : ""}${
+        c.why && c.why.length ? ` <small>· ${esc(c.why.join(", "))}</small>` : ""}` : `<span class="empty">подходящего в инвентаре нет</span>`;
+    return `<div class="pl ${gifted ? "done" : ""}">${img}<div class="txt"><div class="who">${e.birthday_today ? "🎂 " : ""}${esc(e.ru || e.neighbor)}</div>
+      <div class="what">${what}</div></div>
+      ${gifted ? `<button class="sm" data-ungift="${i}">✓ подарено</button>` : (c ? `<button class="sm primary" data-gift="${i}">Подарил</button>` : "")}</div>`;
+  }).join("");
+}
+$("#giftPlan").onclick = e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.gift !== undefined) {
+    const p = lastGiftPlan[+b.dataset.gift], c = p.choice;
+    state.gifted[p.neighbor] = giftDay; localStorage.setItem("gifted", JSON.stringify(state.gifted));
+    if (c && !c.cook) { state.used[c.name] = (state.used[c.name] || 0) + 1; state.history.push({dish: `подарок: ${p.ru || p.neighbor}`, picks: [c.name]}); }
+    toast(`Подарено ${p.ru || p.neighbor}: ${c ? (c.ru || c.name) : ""}.`, () => {
+      delete state.gifted[p.neighbor]; localStorage.setItem("gifted", JSON.stringify(state.gifted));
+      if (c && !c.cook) $("#undoCook").click(); else recalc();
+    });
+    recalc();
+  } else if (b.dataset.ungift !== undefined) {
+    const p = lastGiftPlan[+b.dataset.ungift];
+    delete state.gifted[p.neighbor]; localStorage.setItem("gifted", JSON.stringify(state.gifted)); recalc();
+  }
+};
+
+async function loadGifts() {
+  const inv = inventory();
+  if (!Object.keys(inv).length) { $("#giftList").innerHTML = `<div class="empty">Вставь скриншоты инвентаря во вкладке «Что приготовить».</div>`; return; }
+  const res = await (await fetch("/gifts", {method: "POST", body: JSON.stringify({
+    inventory: inv, level: +state.level || null, missing_neighbors: state.missingNeighbors,
+    gifted: Object.keys(state.gifted).filter(n => state.gifted[n] === giftDay)})})).json();
+  if (res.day !== giftDay && giftDay) { giftDay = res.day; return loadGifts(); }
+  giftDay = res.day;
+  renderGiftPlan(res.plan);
+  const chip = (x, cls, cook) => `<span class="ing ${cls}" title="${esc(x.name)}">${
+      x.dish ? `<img src="/dish?name=${encodeURIComponent(x.name)}" onerror="this.remove()">` : (x.icon ? `<img src="${iconUrl(x.name)}">` : "")
+    }${esc(x.ru || label(x.name))}${x.count ? ` ×${x.count}` : ""}${cook ? " <small>(приготовить)</small>" : ""}${
+      x.why && x.why.length ? ` <small>· ${esc(x.why.join(", "))}</small>` : ""}</span>`;
+  const block = (title, items) => items ? `<div><h4>${title}</h4><div class="chips">${items}</div></div>` : "";
+  $("#giftList").innerHTML = res.neighbors.map(n => {
+    const love = n.love_have.map(x => chip(x, "love")).join("") + n.love_cook.map(x => chip(x, "love", true)).join("");
+    const like = n.like_have.slice(0, 12).map(x => chip(x, "like")).join("") + n.like_cook.slice(0, 8).map(x => chip(x, "like", true)).join("");
+    const bad = n.dislike_have.slice(0, 10).map(x => chip(x, "bad")).join("");
+    const empty = !love && !like ? `<div class="empty">Из инвентаря подходящего нет.</div>` : "";
+    return `<div class="nb">
+      <div class="nm">${esc(n.ru || n.name)} ${n.ru ? `<small>${esc(n.name)}</small>` : ""}
+        ${n.birthday ? `<small>· 🎂 ${esc(n.birthday)}</small>` : ""}</div>
+      ${block("❤ Обожает — есть или можно приготовить", love)}
+      ${block("👍 Нравится", like)}
+      ${empty}
+      ${block("✗ Лучше не дарить", bad)}
+      <div class="pref">Любит вообще: ${esc(n.loves.map(l => l.ru || l.name).join(", ") || "—")}<br>
+        Нравится: ${esc(n.likes.join(", ") || "—")}<br>Не нравится: ${esc(n.dislikes.join(", ") || "—")}</div>
+    </div>`;
+  }).join("");
+}
+
+// ---- меню на весь инвентарь
+let lastMenu = null;
+$("#menuBtn").onclick = () => {
+  const p = $("#menuPanel");
+  if (!p.classList.contains("hidden")) { p.classList.add("hidden"); return; }
+  p.classList.remove("hidden"); loadMenu();
+};
+$("#menuMax").onchange = loadMenu;
+async function loadMenu() {
+  const inv = inventory();
+  if (!Object.keys(inv).length) { $("#menuPanel").innerHTML = `<div class="empty">Сначала вставь скриншоты инвентаря.</div>`; return; }
+  const res = await (await fetch("/menu", {method: "POST", body: JSON.stringify({
+    inventory: inv, level: +state.level || null, missing_neighbors: state.missingNeighbors, kitchen: state.kitchen,
+    only_learned: state.onlyLearned, learned: [...state.learned], max_same: +$("#menuMax").value || null})})).json();
+  lastMenu = res;
+  if (!res.count) { $("#menuPanel").innerHTML = `<div class="empty">Из этого инвентаря ничего не готовится.</div>`; return; }
+  $("#menuPanel").innerHTML = `<div><b>Меню: ${res.count} блюд, сила +${res.strength}</b>
+      <span class="empty">— блюда не делят продукты между собой; сначала самые «сильные» на один ингредиент</span></div>
+    ${res.dishes.map(d => `<div class="menu-row">${d.icon ? `<img src="/dish?name=${encodeURIComponent(d.name)}" alt="">` : ""}
+      <b class="cnt">×${d.count}</b><span><b>${esc(d.ru || d.name)}</b> <span class="empty">· ${esc(d.kitchen || "")} · сила ${d.strength}</span></span>
+      <span class="chips">${picksHtml(d.picks[0])}${d.count > 1 && JSON.stringify(d.picks[0]) !== JSON.stringify(d.picks[d.count - 1]) ? " <small class=empty>(состав может меняться)</small>" : ""}</span></div>`).join("")}
+    <div><button class="primary" id="menuDone">✓ Приготовлено всё по меню</button> <button id="menuClose">свернуть</button></div>`;
+  $("#menuClose").onclick = () => $("#menuPanel").classList.add("hidden");
+  $("#menuDone").onclick = () => {
+    const picks = [];
+    lastMenu.dishes.forEach(d => d.picks.forEach(p => p.forEach(x => picks.push(x.name))));
+    picks.forEach(n => { state.used[n] = (state.used[n] || 0) + 1; });
+    state.history.push({dish: `меню: ${lastMenu.count} блюд`, picks});
+    $("#menuPanel").classList.add("hidden");
+    toast(`Приготовлено по меню: ${lastMenu.count} блюд. Ингредиенты вычтены.`, () => $("#undoCook").click());
+    recalc();
+  };
+}
+
+// ---- разбор инвентаря
+let lastTriage = null;
+$("#triFilter").onclick = e => {
+  const b = e.target.closest("button"); if (!b) return;
+  state.triFilter = b.dataset.f;
+  document.querySelectorAll("#triFilter button").forEach(x => x.classList.toggle("on", x === b));
+  renderTriage();
+};
+async function loadTriage() {
+  const inv = inventory();
+  if (!Object.keys(inv).length) { $("#triList").innerHTML = `<div class="empty">Вставь скриншоты инвентаря во вкладке «Что приготовить».</div>`; return; }
+  lastTriage = await (await fetch("/triage", {method: "POST", body: JSON.stringify({
+    inventory: inv, level: +state.level || null, missing_neighbors: state.missingNeighbors,
+    only_learned: state.onlyLearned, learned: [...state.learned]})})).json();
+  renderTriage();
+}
+const REC_RU = {gift: "подарить", cook: "готовить", craft: "мастерская", keep: "оставить", sell: "продать", compost: "компостер"};
+function renderTriage() {
+  if (!lastTriage) return;
+  const rows = lastTriage.items.filter(r => !state.triFilter || r.rec === state.triFilter);
+  const total = lastTriage.items.reduce((a, r) => a + r.value, 0);
+  $("#triList").innerHTML = `<p class="empty" style="margin:0 0 8px">Всего ${lastTriage.items.length} позиций · стоимость у Гленна ≈ ${total} Dough</p>
+    <table class="tri"><thead><tr><th>Предмет</th><th>Совет</th><th>Ещё</th><th style="text-align:right">Цена</th></tr></thead><tbody>
+    ${rows.map(r => {
+      const more = [r.cook.length ? `готовка: ${r.cook.slice(0, 3).join(", ")}` : "", r.likes.length ? `нравится: ${r.likes.slice(0, 3).join(", ")}` : "",
+        r.diy ? `мастерская: ${r.diy} рец.` : "", r.compost ? `компост: ${r.compost}` : "",
+        r.aleo.length ? `Алео (базар): ${r.aleo.join(", ")}` : ""].filter(Boolean).join(" · ");
+      return `<tr><td>${r.icon ? `<img src="${iconUrl(r.name)}" alt="">` : ""}<b>${esc(r.ru || r.name)}</b> ×${r.count}</td>
+        <td><span class="rec rec-${r.rec}">${REC_RU[r.rec]}</span><span class="sub">${esc(r.rec_text.replace(/^[^:]+: /, ""))}</span></td>
+        <td class="sub">${esc(more)}</td><td class="num">${r.value ? r.value : "—"}</td></tr>`;
+    }).join("")}</tbody></table>`;
+}
+
+// ---- «Приготовил»
+let toastTimer = 0;
+function toast(text, undo) {
+  $("#toast span").textContent = text;
+  $("#toastUndo").classList.toggle("hidden", !undo);
+  $("#toastUndo").onclick = () => { $("#toast").classList.add("hidden"); undo && undo(); };
+  $("#toast").classList.remove("hidden");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => $("#toast").classList.add("hidden"), 7000);
+}
+function cookDish(d) {
+  d.picks.forEach(p => { state.used[p.name] = (state.used[p.name] || 0) + 1; });
+  state.history.push({dish: d.ru || d.name, picks: d.picks.map(p => p.name)});
+  recalc();
+  toast(`Приготовлено: ${d.ru || d.name}. Ингредиенты вычтены.`, () => $("#undoCook").click());
+}
+async function ping() {
+  try { await fetch("/ping", {cache: "no-store"}); $("#offline").classList.add("hidden"); }
+  catch { $("#offline").classList.remove("hidden"); }
+}
+setInterval(ping, 60000);
+function renderCooked() {
+  $("#cooked").classList.toggle("hidden", !state.history.length);
+  const c = {};
+  state.history.forEach(h => { c[h.dish] = (c[h.dish] || 0) + 1; });
+  $("#cooked .list").textContent = Object.entries(c).map(([n, k]) => k > 1 ? `${n} ×${k}` : n).join(", ");
+}
+$("#undoCook").onclick = () => {
+  const h = state.history.pop(); if (!h) return;
+  h.picks.forEach(n => { state.used[n] = Math.max(0, (state.used[n] || 0) - 1); });
+  recalc();
+};
+
+// ---- окно блюда
+function openDish(d) {
+  const rows = [];
+  rows.push(`<div class="dlg-head q-${d.quality}">${d.icon ? `<img src="/dish?name=${encodeURIComponent(d.name)}">` : `<div class="noimg"></div>`}
+    <div><div class="nm">${esc(d.ru || d.name)}</div>${d.ru ? `<div class="empty">${esc(d.name)}</div>` : ""}</div>
+    <button id="dlgClose" title="закрыть">✕</button></div>`);
+  const meta = [d.category && d.category + " блюдо", d.kitchen, d.level ? `уровень ${d.level}` : "", d.strength ? `сила +${d.strength}` : "", d.quality_ru && `качество: ${d.quality_ru}`].filter(Boolean);
+  rows.push(`<p>${esc(meta.join(" · "))}${d.effect ? `<br>Эффект: <b>${esc(d.effect)}</b>` : ""}</p>`);
+  if (d.blocked) rows.push(`<div class="blockmsg">Сейчас недоступно: ${esc(d.blocked)}</div>`);
+  rows.push(learnBox(d).replace('class="learn"', 'class="learn" style="font-size:15px;color:var(--ink)"'));
+  rows.push(`<div class="src"><h3>Где взять рецепт</h3><p>${esc(d.source)}</p></div>`);
+  rows.push(`<div><h3>Состав</h3><ul>${d.slots.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`);
+  if (d.freestyle) rows.push(`<p>Это блюдо свободной готовки: подойдут любые продукты нужного типа.</p>`);
+  else if (d.picks) rows.push(`<div><h3>Возьмёшь из инвентаря</h3><div class="chips">${picksHtml(d.picks)}</div></div>
+    <div><button class="primary" id="dlgCook">✓ Приготовлено</button> <span class="empty">хватит на ×${d.times}</span></div>`);
+  else rows.push(`<p class="status warn">Не хватает: ${esc(d.missing.join(", "))}${d.hidden_slots ? " + неизвестный ингредиент (???)" : ""}</p>`);
+  if (d.description) rows.push(`<p class="desc">${esc(d.description)}</p>`);
+  $("#dlgBody").innerHTML = rows.join("");
+  $("#dlgClose").onclick = () => $("#dlg").close();
+  if (d.picks && !d.freestyle) $("#dlgCook").onclick = () => { cookDish(d); $("#dlg").close(); };
+  $("#dlg").showModal();
+}
+$("#dlg").addEventListener("click", e => { if (e.target === $("#dlg")) $("#dlg").close(); });
+document.body.addEventListener("keydown", e => {
+  const card = e.target.closest && e.target.closest(".dish[data-i]");
+  if (card && e.target === card && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openDish(lastResult.all[+card.dataset.i]); }
+});
+document.body.addEventListener("change", e => {
+  const lb = e.target.closest("[data-learn]");
+  if (lb) setLearned(lb.dataset.learn, e.target.checked);
+});
+document.body.addEventListener("click", e => {
+  if (e.target.closest("[data-learn]")) { e.stopPropagation(); return; }
+  if (!lastResult || e.target.closest("dialog")) return;
+  const cookBtn = e.target.closest("[data-cook]");
+  if (cookBtn) { cookDish(lastResult.all[+cookBtn.dataset.cook]); return; }
+  const card = e.target.closest(".dish[data-i]");
+  if (card) openDish(lastResult.all[+card.dataset.i]);
+});
+</script>
+</body>
+</html>

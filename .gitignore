@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+data/custom_icons*/
+research/
+vendor/
+build/
+data/game.new/
+data/game.old/
+data/ru_game.json.new
+tools/pipeline/cache/**/*.tmp

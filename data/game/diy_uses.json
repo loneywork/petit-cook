@@ -1,0 +1,3239 @@
+{
+ "Broken Wood": [
+  {
+   "recipe": "DIY Bench",
+   "ru": "Верстак",
+   "qty": 5
+  },
+  {
+   "recipe": "Ol' Trusty Scarecrow",
+   "ru": "Старое доброе пугало",
+   "qty": 10
+  },
+  {
+   "recipe": "Glowspire Round Side Table",
+   "ru": "Круглый столик «Центр сияния»",
+   "qty": 5
+  },
+  {
+   "recipe": "Grainharvester's Bench",
+   "ru": "Скамья «Сбор урожая»",
+   "qty": 10
+  },
+  {
+   "recipe": "Wildwinds Terrarium",
+   "ru": "Террариум «Вольный ветер»",
+   "qty": 15
+  },
+  {
+   "recipe": "Wildwinds Artwork Set",
+   "ru": "Набор картин «Вольный ветер»",
+   "qty": 15
+  },
+  {
+   "recipe": "Wildwinds Reedgrass Flooring",
+   "ru": "Тростниковый пол «Вольный ветер»",
+   "qty": 15
+  },
+  {
+   "recipe": "Harvestsong Bamboo Bed",
+   "ru": "Бамбуковая кровать «Песня урожая»",
+   "qty": 10
+  },
+  {
+   "recipe": "Harvestsong Window",
+   "ru": "Окно «Песня урожая»",
+   "qty": 4
+  },
+  {
+   "recipe": "Harvestsong Bamboo Chair",
+   "ru": "Бамбуковый стул «Песня урожая»",
+   "qty": 10
+  },
+  {
+   "recipe": "Harvestsong Green Bamboo Wall",
+   "ru": "Бамбуковые панели «Песня урожая»",
+   "qty": 10
+  },
+  {
+   "recipe": "Cloudherder's Lounger",
+   "ru": "Шезлонг «Парящее облако»",
+   "qty": 10
+  },
+  {
+   "recipe": "Cloudherder's Hatmaking Chest",
+   "ru": "Шляпная коробка «Парящее облако»",
+   "qty": 15
+  },
+  {
+   "recipe": "Cloudherder's Veil Window",
+   "ru": "Окно с занавесками «Парящее облако»",
+   "qty": 15
+  },
+  {
+   "recipe": "Ginkgo Leaf Bench",
+   "ru": "Скамья «Лист гинкго»",
+   "qty": 5
+  },
+  {
+   "recipe": "Maizeglow Floor Mirror",
+   "ru": "Зеркало в раме соломенного цвета",
+   "qty": 3
+  },
+  {
+   "recipe": "Maizeglow Square Stool",
+   "ru": "Табурет соломенного цвета",
+   "qty": 3
+  },
+  {
+   "recipe": "Maizeglow Wooden Square Table",
+   "ru": "Квадратный столик соломенного цвета",
+   "qty": 5
+  },
+  {
+   "recipe": "Maizeglow Wooden Wall Clock",
+   "ru": "Настенные часы соломенного цвета",
+   "qty": 3
+  },
+  {
+   "recipe": "Maizeglow Round Table",
+   "ru": "Круглый стол соломенного цвета",
+   "qty": 5
+  },
+  {
+   "recipe": "Maizeglow Wooden Desk",
+   "ru": "Письменный стол соломенного цвета",
+   "qty": 5
+  },
+  {
+   "recipe": "Maizeglow Wooden Chair",
+   "ru": "Стул соломенного цвета",
+   "qty": 3
+  },
+  {
+   "recipe": "Maizeglow Wooden Bedside Table",
+   "ru": "Тумбочка соломенного цвета",
+   "qty": 4
+  },
+  {
+   "recipe": "Grainharvester's Golden Field Flooring",
+   "ru": "Соломенный пол «Сбор урожая»",
+   "qty": 5
+  },
+  {
+   "recipe": "Cloudherder's Tashi Wallpaper",
+   "ru": "Счастливые обои «Парящее облако»",
+   "qty": 10
+  },
+  {
+   "recipe": "Pink Toolbox",
+   "ru": "Розовый набор инструментов",
+   "qty": 5
+  },
+  {
+   "recipe": "Baridi Macrame Mirror",
+   "ru": "Зеркало в оправе макраме «Бариди»",
+   "qty": 3
+  },
+  {
+   "recipe": "Baridi Credenza",
+   "ru": "Комод «Бариди»",
+   "qty": 4
+  },
+  {
+   "recipe": "Baridi Woven Armchair",
+   "ru": "Плетёное кресло «Бариди»",
+   "qty": 5
+  },
+  {
+   "recipe": "Baridi Woven Round Table",
+   "ru": "Плетёный круглый столик «Бариди»",
+   "qty": 5
+  },
+  {
+   "recipe": "Baridi Woven Flooring",
+   "ru": "Плетёный пол «Бариди»",
+   "qty": 5
+  },
+  {
+   "recipe": "Large Eco Aquarium",
+   "ru": "Большой Эко-аквариум",
+   "qty": 5
+  },
+  {
+   "recipe": "Small Eco Terrarium",
+   "ru": "Маленький Эко-инсектарий",
+   "qty": 5
+  },
+  {
+   "recipe": "Medium Eco Terrarium",
+   "ru": "Средний Эко-инсектарий",
+   "qty": 5
+  },
+  {
+   "recipe": "Small Tidepool Aquarium",
+   "ru": "Маленький аквариум прибрежных существ",
+   "qty": 3
+  },
+  {
+   "recipe": "Rustic Wooden Fence",
+   "ru": "Деревенский забор из досок",
+   "qty": 3
+  },
+  {
+   "recipe": "Harvest Cart",
+   "ru": "Тележка для сбора урожая",
+   "qty": 10
+  },
+  {
+   "recipe": "Grainharvester's Golden Stalk Fence",
+   "ru": "Соломенная ограда «Сбор урожая»",
+   "qty": 1
+  },
+  {
+   "recipe": "Food Stall",
+   "ru": "Стойка с едой",
+   "qty": 10
+  },
+  {
+   "recipe": "Cuddly Nook Wallpaper",
+   "ru": "Обои «Плюшевый уют»",
+   "qty": 15
+  },
+  {
+   "recipe": "Nelumbra Sofa",
+   "ru": "Диван «Нелумбра»",
+   "qty": 3
+  },
+  {
+   "recipe": "Nelumbra Scroll Stand",
+   "ru": "Мольберт «Нелумбра»",
+   "qty": 4
+  },
+  {
+   "recipe": "Nelumbra Shelf",
+   "ru": "Стеллаж «Нелумбра»",
+   "qty": 5
+  },
+  {
+   "recipe": "Nelumbra Round Table",
+   "ru": "Круглый стол «Нелумбра»",
+   "qty": 4
+  },
+  {
+   "recipe": "Nelumbra Bench",
+   "ru": "Скамья «Нелумбра»",
+   "qty": 4
+  },
+  {
+   "recipe": "Nelumbra Tea Table",
+   "ru": "Чайный столик «Нелумбра»",
+   "qty": 3
+  },
+  {
+   "recipe": "Nelumbra Screen",
+   "ru": "Ширма «Нелумбра»",
+   "qty": 4
+  },
+  {
+   "recipe": "Nelumbra Octagonal Lattice Window",
+   "ru": "Восьмиугольное окно «Нелумбра»",
+   "qty": 4
+  },
+  {
+   "recipe": "Fish-Shaped Punching Bag",
+   "ru": "Боксёрская груша в форме рыбы",
+   "qty": 5
+  },
+  {
+   "recipe": "Radiant Star Bench",
+   "ru": "Скамья «Сияющие звёзды»",
+   "qty": 10
+  },
+  {
+   "recipe": "Grainharvester's Wheat Barrel",
+   "ru": "Бочонок с колосьями «Сбор урожая»",
+   "qty": 10
+  },
+  {
+   "recipe": "Golden Savanna Wallpaper",
+   "ru": "Обои «Золотая саванна»",
+   "qty": 15
+  },
+  {
+   "recipe": "Golden Savanna Campfire Fish Rack",
+   "ru": "Гриль для рыбы «Золотая саванна»",
+   "qty": 10
+  },
+  {
+   "recipe": "Golden Savanna Tent",
+   "ru": "Палатка «Золотая саванна»",
+   "qty": 10
+  },
+  {
+   "recipe": "Harborlight Charging Bookcase",
+   "ru": "Книжный шкаф с зарядкой «Гавань света»",
+   "qty": 10
+  },
+  {
+   "recipe": "Harborlight Patrol Chair",
+   "ru": "Стул инспектора «Гавань света»",
+   "qty": 15
+  },
+  {
+   "recipe": "Harborlight Louvered Wallpaper",
+   "ru": "Обои «Гавань света»",
+   "qty": 15
+  },
+  {
+   "recipe": "Harvestsong Grow Bed",
+   "ru": "Стеллаж для растений «Песня урожая»",
+   "qty": 10
+  },
+  {
+   "recipe": "Bright Skies Tea Set",
+   "ru": "Чайный сервиз «Ясное небо»",
+   "qty": 5
+  },
+  {
+   "recipe": "Aquaponics Grow Bed",
+   "ru": "Аквапонный стеллаж",
+   "qty": 5
+  },
+  {
+   "recipe": "Peach Grove Master Wooden Dummy",
+   "ru": "Манекен «Персиковый сад»",
+   "qty": 10
+  },
+  {
+   "recipe": "Peach Grove Master Plum Blossom Poles",
+   "ru": "Столбы «Персиковый сад»",
+   "qty": 15
+  },
+  {
+   "recipe": "Peach Grove Master Wallpaper",
+   "ru": "Обои «Персиковый сад»",
+   "qty": 15
+  },
+  {
+   "recipe": "Avocuddle Lounge Chair",
+   "ru": "Кресло «Авокадовость»",
+   "qty": 10
+  },
+  {
+   "recipe": "Avocuddle Corner Cabinet",
+   "ru": "Угловой шкаф «Авокадовость»",
+   "qty": 15
+  },
+  {
+   "recipe": "Avocuddle Flooring",
+   "ru": "Пол «Авокадовость»",
+   "qty": 15
+  },
+  {
+   "recipe": "Spring Meadow Patch",
+   "ru": "Весенняя лужайка",
+   "qty": 5
+  },
+  {
+   "recipe": "Breezy Bloom Dining Table",
+   "ru": "Стол «Свежие цветы»",
+   "qty": 10
+  },
+  {
+   "recipe": "Rounded Wooden Stand",
+   "ru": "Стойка из бревна",
+   "qty": 10
+  },
+  {
+   "recipe": "Reading Room Large Bookcase",
+   "ru": "Большой книжный шкаф «Читальный зал»",
+   "qty": 6
+  },
+  {
+   "recipe": "Reading Room Desk",
+   "ru": "Стол из читального зала",
+   "qty": 5
+  },
+  {
+   "recipe": "Reading Room Lounge Chair",
+   "ru": "Кресло «Читальный зал»",
+   "qty": 5
+  },
+  {
+   "recipe": "Reading Room Wall",
+   "ru": "Стенная панель «Читальный зал»",
+   "qty": 10
+  },
+  {
+   "recipe": "Reading Room Flooring",
+   "ru": "Пол «Читальный зал»",
+   "qty": 2
+  },
+  {
+   "recipe": "Art Studio Ceiling Light",
+   "ru": "Светильник «Арт-студия»",
+   "qty": 3
+  },
+  {
+   "recipe": "Art Studio Landscape Easel",
+   "ru": "Мольберт с пейзажем «Арт-студия»",
+   "qty": 3
+  },
+  {
+   "recipe": "Art Studio Doodle Board",
+   "ru": "Доска для зарисовок «Арт-студия»",
+   "qty": 3
+  },
+  {
+   "recipe": "Art Studio Focus Wallpaper",
+   "ru": "Обои арт-студии «Концентрация»",
+   "qty": 15
+  },
+  {
+   "recipe": "Winter Plum Desk",
+   "ru": "Столик «Зимняя слива»",
+   "qty": 15
+  },
+  {
+   "recipe": "Winter Plum Wall",
+   "ru": "Стеновые панели «Зимняя слива»",
+   "qty": 15
+  },
+  {
+   "recipe": "Fluffy Snowdrift Pine",
+   "ru": "Сосна «Пушистый сугроб»",
+   "qty": 10
+  },
+  {
+   "recipe": "10-in-1 Tool Rack",
+   "ru": "Стойка для инструментов «10 в 1»",
+   "qty": 10
+  },
+  {
+   "recipe": "Cooking Counter",
+   "ru": "Кухонная стойка",
+   "qty": 10
+  },
+  {
+   "recipe": "Wishing Star Wrap",
+   "ru": "Звёздная бумага для подарков",
+   "qty": 1
+  },
+  {
+   "recipe": "Wooden Dummy",
+   "ru": "Деревянный манекен",
+   "qty": 2
+  },
+  {
+   "recipe": "Simple Wooden Bridge",
+   "ru": "Простой деревянный мост",
+   "qty": 10
+  },
+  {
+   "recipe": "Simple Wooden Ramp",
+   "ru": "Простой деревянный пандус",
+   "qty": 10
+  },
+  {
+   "recipe": "Teak Garden Bridge",
+   "ru": "Садовый мостик из тика",
+   "qty": 40
+  },
+  {
+   "recipe": "Teak Garden Steps",
+   "ru": "Садовая лестница из тика",
+   "qty": 40
+  },
+  {
+   "recipe": "Simple Wooden Suspension Bridge",
+   "ru": "Простой деревянный подвесной мост",
+   "qty": 30
+  },
+  {
+   "recipe": "Secret Family Remedy",
+   "ru": "Чудесный отвар по фамильному рецепту",
+   "qty": 2
+  },
+  {
+   "recipe": "Repaired Book Crate",
+   "ru": "Отремонтированный книжный ящик",
+   "qty": 10
+  },
+  {
+   "recipe": "Vine",
+   "ru": "Лоза",
+   "qty": 2
+  },
+  {
+   "recipe": "Retro Fill Light",
+   "ru": "Ретро-лампа",
+   "qty": 2
+  },
+  {
+   "recipe": "Professional Camera",
+   "ru": "Профессиональная видеокамера",
+   "qty": 5
+  },
+  {
+   "recipe": "Repaired Hot Spring Inn Chair",
+   "ru": "Отремонтированный стул для купален",
+   "qty": 5
+  },
+  {
+   "recipe": "Leisurely Pause Tea Table",
+   "ru": "Чайный столик «Блаженная нега»",
+   "qty": 4
+  },
+  {
+   "recipe": "Hot Spring Inn Pingfeng",
+   "ru": "Ширма для купален",
+   "qty": 10
+  },
+  {
+   "recipe": "Fitting Room",
+   "ru": "Раздевалка",
+   "qty": 10
+  }
+ ],
+ "Meteorite Ore": [
+  {
+   "recipe": "Radiant Moon Chair",
+   "ru": "Ярколунное кресло",
+   "qty": 10
+  },
+  {
+   "recipe": "Starburst Pendant",
+   "ru": "Подвеска «Звёздочка»",
+   "qty": 10
+  },
+  {
+   "recipe": "Sprouting Star Fence",
+   "ru": "Забор «Росток Луки»",
+   "qty": 1
+  },
+  {
+   "recipe": "Radiant Star Campfire",
+   "ru": "Звёздный костёр",
+   "qty": 6
+  },
+  {
+   "recipe": "Radiant Star Camp Crate",
+   "ru": "Звёздный ящик для кемпинга",
+   "qty": 8
+  },
+  {
+   "recipe": "Radiant Star Jar",
+   "ru": "Звёздная лампа-бутылка",
+   "qty": 2
+  },
+  {
+   "recipe": "Radiant Star Fence",
+   "ru": "Забор «Сияющие звёзды»",
+   "qty": 1
+  },
+  {
+   "recipe": "Radiant Star Bench",
+   "ru": "Скамья «Сияющие звёзды»",
+   "qty": 10
+  },
+  {
+   "recipe": "Radiant Star Streetlamp",
+   "ru": "Фонарь «Сияющие звёзды»",
+   "qty": 5
+  },
+  {
+   "recipe": "Radiant Star Tent",
+   "ru": "Палатка «Сияющие звёзды»",
+   "qty": 10
+  },
+  {
+   "recipe": "Radiant Star Camp Table",
+   "ru": "Походный стол «Сияющие звёзды»",
+   "qty": 8
+  },
+  {
+   "recipe": "Radiant Star Camp Chair",
+   "ru": "Походный стул «Сияющие звёзды»",
+   "qty": 6
+  },
+  {
+   "recipe": "Radiant Star Camp Wagon",
+   "ru": "Походная тележка «Сияющие звёзды»",
+   "qty": 5
+  },
+  {
+   "recipe": "Radiant Star Rug",
+   "ru": "Ковёр «Сияющие звёзды»",
+   "qty": 2
+  }
+ ],
+ "Wheat": [
+  {
+   "recipe": "Ol' Trusty Scarecrow",
+   "ru": "Старое доброе пугало",
+   "qty": 5
+  },
+  {
+   "recipe": "Grainharvester's Haystacks",
+   "ru": "Сноп соломы «Сбор урожая»",
+   "qty": 8
+  },
+  {
+   "recipe": "Grainharvester's Heart-Shaped Charm",
+   "ru": "Сердечко из колосьев",
+   "qty": 8
+  },
+  {
+   "recipe": "Grainharvester's Chair",
+   "ru": "Стул «Сбор урожая»",
+   "qty": 8
+  },
+  {
+   "recipe": "Grainharvester's Bench",
+   "ru": "Скамья «Сбор урожая»",
+   "qty": 8
+  },
+  {
+   "recipe": "Grainharvester's Table",
+   "ru": "Квадратный стол «Сбор урожая»",
+   "qty": 8
+  },
+  {
+   "recipe": "Grainharvester's Streetlamp",
+   "ru": "Фонарь «Сбор урожая»",
+   "qty": 8
+  },
+  {
+   "recipe": "Grainharvester's Parasol",
+   "ru": "Зонт «Сбор урожая»",
+   "qty": 8
+  },
+  {
+   "recipe": "Grainharvester's Sundown Wallpaper",
+   "ru": "Обои «Закат над полем»",
+   "qty": 8
+  },
+  {
+   "recipe": "Grainharvester's Golden Field Flooring",
+   "ru": "Соломенный пол «Сбор урожая»",
+   "qty": 8
+  },
+  {
+   "recipe": "Grainharvester's Golden Stalk Fence",
+   "ru": "Соломенная ограда «Сбор урожая»",
+   "qty": 1
+  },
+  {
+   "recipe": "Grainharvester's Wheat Barrel",
+   "ru": "Бочонок с колосьями «Сбор урожая»",
+   "qty": 8
+  }
+ ],
+ "Pure Snowflake": [
+  {
+   "recipe": "Red Oak Cushioned Chair",
+   "ru": "Красное кресло из дуба",
+   "qty": 2
+  },
+  {
+   "recipe": "1502",
+   "ru": null,
+   "qty": 1
+  },
+  {
+   "recipe": "Fluffy Yeti",
+   "ru": "Пушистый йети",
+   "qty": 2
+  },
+  {
+   "recipe": "Fluffy Yeti Standee",
+   "ru": "Фоторамка с пушистым йети",
+   "qty": 2
+  },
+  {
+   "recipe": "Fluffy Snowdrift Lantern",
+   "ru": "Светильник «Пушистый сугроб»",
+   "qty": 2
+  },
+  {
+   "recipe": "Fluffy Snowdrift Arch",
+   "ru": "Арка «Пушистый сугроб»",
+   "qty": 4
+  },
+  {
+   "recipe": "Fluffy Snowdrift Pine",
+   "ru": "Сосна «Пушистый сугроб»",
+   "qty": 2
+  },
+  {
+   "recipe": "Fluffy Snowdrift Fountain",
+   "ru": "Фонтан «Пушистый сугроб»",
+   "qty": 4
+  },
+  {
+   "recipe": "Fluffy Snow Funguys",
+   "ru": "Грибок «Пушистый снег»",
+   "qty": 2
+  },
+  {
+   "recipe": "Fluffy Snow Ducky",
+   "ru": "Пушистая снежная уточка",
+   "qty": 2
+  },
+  {
+   "recipe": "Fluffy Snow Birdies",
+   "ru": "Пушистый снежный птенчик",
+   "qty": 2
+  },
+  {
+   "recipe": "Fluffy Sled",
+   "ru": "Сани «Пушистый снег»",
+   "qty": 2
+  },
+  {
+   "recipe": "Fluffy Snowdrift Flooring",
+   "ru": "Пол «Пушистый сугроб»",
+   "qty": 2
+  }
+ ],
+ "Snow Crystal": [
+  {
+   "recipe": "Red Oak Cushioned Chair",
+   "ru": "Красное кресло из дуба",
+   "qty": 5
+  },
+  {
+   "recipe": "1502",
+   "ru": null,
+   "qty": 3
+  },
+  {
+   "recipe": "Fluffy Yeti",
+   "ru": "Пушистый йети",
+   "qty": 5
+  },
+  {
+   "recipe": "Fluffy Yeti Standee",
+   "ru": "Фоторамка с пушистым йети",
+   "qty": 8
+  },
+  {
+   "recipe": "Fluffy Snowdrift Wall",
+   "ru": "Ограда «Пушистый сугроб»",
+   "qty": 2
+  },
+  {
+   "recipe": "Fluffy Snowdrift Lantern",
+   "ru": "Светильник «Пушистый сугроб»",
+   "qty": 5
+  },
+  {
+   "recipe": "Fluffy Snowdrift Arch",
+   "ru": "Арка «Пушистый сугроб»",
+   "qty": 8
+  },
+  {
+   "recipe": "Fluffy Snowdrift Fountain",
+   "ru": "Фонтан «Пушистый сугроб»",
+   "qty": 8
+  },
+  {
+   "recipe": "Fluffy Snow Funguys",
+   "ru": "Грибок «Пушистый снег»",
+   "qty": 5
+  },
+  {
+   "recipe": "Fluffy Snow Ducky",
+   "ru": "Пушистая снежная уточка",
+   "qty": 5
+  },
+  {
+   "recipe": "Fluffy Snow Birdies",
+   "ru": "Пушистый снежный птенчик",
+   "qty": 5
+  },
+  {
+   "recipe": "Fluffy Sled",
+   "ru": "Сани «Пушистый снег»",
+   "qty": 10
+  },
+  {
+   "recipe": "Fluffy Snowdrift Flooring",
+   "ru": "Пол «Пушистый сугроб»",
+   "qty": 8
+  }
+ ],
+ "Wildgrass": [
+  {
+   "recipe": "Grainharvester's Haystacks",
+   "ru": "Сноп соломы «Сбор урожая»",
+   "qty": 20
+  },
+  {
+   "recipe": "Harvestsong Bamboo Leaves Curtain",
+   "ru": "Бамбуковая занавесь «Песня урожая»",
+   "qty": 20
+  },
+  {
+   "recipe": "Cloudherder's Veil Drapery",
+   "ru": "Ламбрекен «Парящее облако»",
+   "qty": 20
+  },
+  {
+   "recipe": "Maizeglow Potted Plant",
+   "ru": "Растение в горшке соломенного цвета",
+   "qty": 10
+  },
+  {
+   "recipe": "March Plum Rug",
+   "ru": "Ковёр «Мартовские сливы»",
+   "qty": 20
+  },
+  {
+   "recipe": "Maizeglow Square Stool",
+   "ru": "Табурет соломенного цвета",
+   "qty": 5
+  },
+  {
+   "recipe": "Maizeglow Bed",
+   "ru": "Кровать соломенного цвета",
+   "qty": 5
+  },
+  {
+   "recipe": "Baridi Woven Wall Art",
+   "ru": "Плетёное настенное украшение «Бариди»",
+   "qty": 20
+  },
+  {
+   "recipe": "Baridi Woven Armchair",
+   "ru": "Плетёное кресло «Бариди»",
+   "qty": 8
+  },
+  {
+   "recipe": "Baridi Crochet Rug",
+   "ru": "Плетёный коврик «Бариди»",
+   "qty": 20
+  },
+  {
+   "recipe": "Baridi Woven Side Table",
+   "ru": "Плетёный приставной столик «Бариди»",
+   "qty": 10
+  },
+  {
+   "recipe": "Nelumbra Sofa",
+   "ru": "Диван «Нелумбра»",
+   "qty": 10
+  },
+  {
+   "recipe": "Nelumbra Screen",
+   "ru": "Ширма «Нелумбра»",
+   "qty": 5
+  },
+  {
+   "recipe": "Nelumbra Rug",
+   "ru": "Ковёр «Нелумбра»",
+   "qty": 20
+  },
+  {
+   "recipe": "Sprouting Star Fence",
+   "ru": "Забор «Росток Луки»",
+   "qty": 5
+  },
+  {
+   "recipe": "Radiant Star Tent",
+   "ru": "Палатка «Сияющие звёзды»",
+   "qty": 15
+  },
+  {
+   "recipe": "Radiant Star Rug",
+   "ru": "Ковёр «Сияющие звёзды»",
+   "qty": 15
+  },
+  {
+   "recipe": "Golden Savanna Expedition Pack",
+   "ru": "Экспедиционный набор «Золотая саванна»",
+   "qty": 15
+  },
+  {
+   "recipe": "Golden Savanna Tumbleweed",
+   "ru": "Перекати-поле Золотой саванны",
+   "qty": 15
+  },
+  {
+   "recipe": "Icy Fluorite Flooring",
+   "ru": "Пол «Снежное свечение»",
+   "qty": 15
+  },
+  {
+   "recipe": "Peach Grove Master Potted Plant",
+   "ru": "Растение в горшке «Персиковый сад»",
+   "qty": 10
+  },
+  {
+   "recipe": "Spring Meadow Patch",
+   "ru": "Весенняя лужайка",
+   "qty": 20
+  },
+  {
+   "recipe": "Reading Room Desk",
+   "ru": "Стол из читального зала",
+   "qty": 20
+  },
+  {
+   "recipe": "Reading Room Flooring",
+   "ru": "Пол «Читальный зал»",
+   "qty": 20
+  },
+  {
+   "recipe": "Art Studio Fabric Chair",
+   "ru": "Стул с обивкой «Арт-студия»",
+   "qty": 20
+  },
+  {
+   "recipe": "Winter Plum Miniature Landscape",
+   "ru": "Бонсай с зимней сливой",
+   "qty": 10
+  },
+  {
+   "recipe": "Winter Plum Floor Cushion",
+   "ru": "Подушка «Зимняя слива»",
+   "qty": 20
+  },
+  {
+   "recipe": "Wishing Star Wrap",
+   "ru": "Звёздная бумага для подарков",
+   "qty": 10
+  },
+  {
+   "recipe": "Friendship Surprise Box",
+   "ru": "Подарочный сюрприз-бокс",
+   "qty": 5
+  },
+  {
+   "recipe": "Wooden Dummy",
+   "ru": "Деревянный манекен",
+   "qty": 3
+  },
+  {
+   "recipe": "Secret Family Remedy",
+   "ru": "Чудесный отвар по фамильному рецепту",
+   "qty": 2
+  },
+  {
+   "recipe": "Vine",
+   "ru": "Лоза",
+   "qty": 3
+  },
+  {
+   "recipe": "Retro Fill Light",
+   "ru": "Ретро-лампа",
+   "qty": 3
+  }
+ ],
+ "Strange Wheat": [
+  {
+   "recipe": "Grainharvester's Sundown Swing",
+   "ru": "Качели «Сбор урожая»",
+   "qty": 3
+  }
+ ],
+ "Fir Wood": [
+  {
+   "recipe": "Grainharvester's Sundown Swing",
+   "ru": "Качели «Сбор урожая»",
+   "qty": 5
+  },
+  {
+   "recipe": "Grainharvester's Chair",
+   "ru": "Стул «Сбор урожая»",
+   "qty": 8
+  },
+  {
+   "recipe": "Grainharvester's Table",
+   "ru": "Квадратный стол «Сбор урожая»",
+   "qty": 8
+  },
+  {
+   "recipe": "Wildwinds Sofa",
+   "ru": "Диван «Вольный ветер»",
+   "qty": 10
+  },
+  {
+   "recipe": "Wildwinds Bed",
+   "ru": "Кровать «Вольный ветер»",
+   "qty": 10
+  },
+  {
+   "recipe": "Wildwinds Wall",
+   "ru": "Деревянные панели «Вольный ветер»",
+   "qty": 10
+  },
+  {
+   "recipe": "Large Eco Terrarium",
+   "ru": "Большой Эко-инсектарий",
+   "qty": 5
+  },
+  {
+   "recipe": "Cuddly Nook Plushie Basket",
+   "ru": "Корзина для игрушек «Плюшевый уют»",
+   "qty": 10
+  },
+  {
+   "recipe": "Cuddly Nook Stuffing Machine",
+   "ru": "Устройство для набивки игрушек",
+   "qty": 10
+  },
+  {
+   "recipe": "Handcrafted Bug Lamp",
+   "ru": "Самодельный жучиный фонарик",
+   "qty": 10
+  },
+  {
+   "recipe": "Reading Room Book Stack",
+   "ru": "Стопка книг «Читальный зал»",
+   "qty": 6
+  },
+  {
+   "recipe": "Reading Room Notebook",
+   "ru": "Тетрадь «Читальный зал»",
+   "qty": 6
+  },
+  {
+   "recipe": "Reading Room Desk Clock",
+   "ru": "Настольные часы «Читальный зал»",
+   "qty": 8
+  },
+  {
+   "recipe": "Reading Room Bookends",
+   "ru": "Подставка для книг «Читальный зал»",
+   "qty": 3
+  }
+ ],
+ "Ginkgo Wood": [
+  {
+   "recipe": "Grainharvester's Heart-Shaped Charm",
+   "ru": "Сердечко из колосьев",
+   "qty": 3
+  },
+  {
+   "recipe": "Grainharvester's Parasol",
+   "ru": "Зонт «Сбор урожая»",
+   "qty": 10
+  },
+  {
+   "recipe": "Grainharvester's Sundown Wallpaper",
+   "ru": "Обои «Закат над полем»",
+   "qty": 5
+  },
+  {
+   "recipe": "Wildwinds Sofa",
+   "ru": "Диван «Вольный ветер»",
+   "qty": 10
+  },
+  {
+   "recipe": "Wildwinds Bed",
+   "ru": "Кровать «Вольный ветер»",
+   "qty": 10
+  },
+  {
+   "recipe": "Wildwinds Terrarium",
+   "ru": "Террариум «Вольный ветер»",
+   "qty": 10
+  },
+  {
+   "recipe": "Wildwinds Artwork Set",
+   "ru": "Набор картин «Вольный ветер»",
+   "qty": 10
+  },
+  {
+   "recipe": "Wildwinds Reedgrass Flooring",
+   "ru": "Тростниковый пол «Вольный ветер»",
+   "qty": 10
+  },
+  {
+   "recipe": "Wildwinds Wall",
+   "ru": "Деревянные панели «Вольный ветер»",
+   "qty": 10
+  },
+  {
+   "recipe": "Handcrafted Bug Lamp",
+   "ru": "Самодельный жучиный фонарик",
+   "qty": 10
+  },
+  {
+   "recipe": "Peach Grove Master Pond",
+   "ru": "Пруд «Персиковый сад»",
+   "qty": 10
+  },
+  {
+   "recipe": "Peach Grove Master Plum Blossom Poles",
+   "ru": "Столбы «Персиковый сад»",
+   "qty": 10
+  },
+  {
+   "recipe": "Peach Grove Master Potted Plant",
+   "ru": "Растение в горшке «Персиковый сад»",
+   "qty": 10
+  },
+  {
+   "recipe": "Peach Grove Master Bench",
+   "ru": "Скамья «Персиковый сад»",
+   "qty": 10
+  },
+  {
+   "recipe": "Peach Grove Master Vat",
+   "ru": "Чан для воды «Персиковый сад»",
+   "qty": 10
+  },
+  {
+   "recipe": "Peach Grove Master Wallpaper",
+   "ru": "Обои «Персиковый сад»",
+   "qty": 10
+  },
+  {
+   "recipe": "Peach Grove Master Flooring",
+   "ru": "Пол «Персиковый сад»",
+   "qty": 10
+  }
+ ],
+ "Iron Ore": [
+  {
+   "recipe": "Grainharvester's Streetlamp",
+   "ru": "Фонарь «Сбор урожая»",
+   "qty": 5
+  },
+  {
+   "recipe": "Harvest Cart",
+   "ru": "Тележка для сбора урожая",
+   "qty": 5
+  },
+  {
+   "recipe": "Food Stall",
+   "ru": "Стойка с едой",
+   "qty": 5
+  },
+  {
+   "recipe": "Sunflower Streetlamp",
+   "ru": "Уличный фонарь «Подсолнух»",
+   "qty": 5
+  },
+  {
+   "recipe": "Cuddly Nook Sewing Machine",
+   "ru": "Швейная машинка «Плюшевый уют»",
+   "qty": 8
+  },
+  {
+   "recipe": "Cuddly Nook Camper",
+   "ru": "Кемпер «Плюшевый уют»",
+   "qty": 8
+  },
+  {
+   "recipe": "Sprouting Star Flooring",
+   "ru": "Пол «Росток Луки»",
+   "qty": 10
+  },
+  {
+   "recipe": "Radiant Star Camp Wagon",
+   "ru": "Походная тележка «Сияющие звёзды»",
+   "qty": 5
+  },
+  {
+   "recipe": "Golden Savanna Map Stand",
+   "ru": "Стенд с картой Золотой саванны",
+   "qty": 3
+  },
+  {
+   "recipe": "Golden Savanna Camping Lantern",
+   "ru": "Кемпинговый фонарь «Золотая саванна»",
+   "qty": 8
+  },
+  {
+   "recipe": "Harborlight Signal Mood Light",
+   "ru": "Амбиентная лампа «Гавань света»",
+   "qty": 8
+  },
+  {
+   "recipe": "Icy Fluorite Armchair",
+   "ru": "Диван «Снежное свечение»",
+   "qty": 5
+  },
+  {
+   "recipe": "Icy Fluorite Fireplace",
+   "ru": "Камин «Снежное свечение»",
+   "qty": 3
+  },
+  {
+   "recipe": "Iron Daikabutomaru Statue",
+   "ru": "Железная статуя Дайкабутомару",
+   "qty": 3
+  },
+  {
+   "recipe": "Everfortune Fence",
+   "ru": "Забор «Праздничное изобилие»",
+   "qty": 1
+  },
+  {
+   "recipe": "Avocuddle Wind Chime",
+   "ru": "Музыка ветра «Авокадовость»",
+   "qty": 5
+  },
+  {
+   "recipe": "Avocuddle Wall Lamp",
+   "ru": "Настенный светильник «Авокадовость»",
+   "qty": 5
+  },
+  {
+   "recipe": "Pepper Streetlamp",
+   "ru": "Уличный фонарь «Перчик»",
+   "qty": 5
+  },
+  {
+   "recipe": "Reading Room Book Stack",
+   "ru": "Стопка книг «Читальный зал»",
+   "qty": 1
+  },
+  {
+   "recipe": "Reading Room Notebook",
+   "ru": "Тетрадь «Читальный зал»",
+   "qty": 1
+  },
+  {
+   "recipe": "Reading Room Desk Clock",
+   "ru": "Настольные часы «Читальный зал»",
+   "qty": 1
+  },
+  {
+   "recipe": "Reading Room Lounge Chair",
+   "ru": "Кресло «Читальный зал»",
+   "qty": 1
+  },
+  {
+   "recipe": "Art Studio Ceiling Light",
+   "ru": "Светильник «Арт-студия»",
+   "qty": 3
+  },
+  {
+   "recipe": "Art Studio Greenery Wall Decor",
+   "ru": "Природное украшение «Арт-студия»",
+   "qty": 2
+  },
+  {
+   "recipe": "Art Studio Fabric Chair",
+   "ru": "Стул с обивкой «Арт-студия»",
+   "qty": 1
+  },
+  {
+   "recipe": "10-in-1 Tool Rack",
+   "ru": "Стойка для инструментов «10 в 1»",
+   "qty": 5
+  },
+  {
+   "recipe": "Green Iron Bridge",
+   "ru": "Зелёный железный мост",
+   "qty": 30
+  },
+  {
+   "recipe": "Plushie's Drifting Star",
+   "ru": "Дрейфующая звезда для игрушки",
+   "qty": 1
+  },
+  {
+   "recipe": "Hot Spring Inn Lamppost",
+   "ru": "Стойка светильника для купален",
+   "qty": 5
+  }
+ ],
+ "Ground Beetle": [
+  {
+   "recipe": "Golden Daikabutomaru Statue",
+   "ru": "Золотая статуя Дайкабутомару",
+   "qty": 1
+  },
+  {
+   "recipe": "Wooden Daikabutomaru Statue",
+   "ru": "Деревянная статуя Дайкабутомару",
+   "qty": 2
+  },
+  {
+   "recipe": "Secret Family Remedy",
+   "ru": "Чудесный отвар по фамильному рецепту",
+   "qty": 1
+  }
+ ],
+ "Indigo Beetle": [
+  {
+   "recipe": "Golden Daikabutomaru Statue",
+   "ru": "Золотая статуя Дайкабутомару",
+   "qty": 1
+  },
+  {
+   "recipe": "Wooden Daikabutomaru Statue",
+   "ru": "Деревянная статуя Дайкабутомару",
+   "qty": 2
+  },
+  {
+   "recipe": "Mysterious Substance",
+   "ru": "Чудодейная субстанция",
+   "qty": 1
+  }
+ ],
+ "Stone": [
+  {
+   "recipe": "Golden Daikabutomaru Statue",
+   "ru": "Золотая статуя Дайкабутомару",
+   "qty": 3
+  },
+  {
+   "recipe": "Harvestsong Tea Table",
+   "ru": "Чайный столик «Песня урожая»",
+   "qty": 10
+  },
+  {
+   "recipe": "Harvestsong Window",
+   "ru": "Окно «Песня урожая»",
+   "qty": 5
+  },
+  {
+   "recipe": "Icy Fluorite Crystal Set",
+   "ru": "Набор минералов «Снежное свечение»",
+   "qty": 10
+  },
+  {
+   "recipe": "Ginkgo Leaf Bench",
+   "ru": "Скамья «Лист гинкго»",
+   "qty": 5
+  },
+  {
+   "recipe": "Maizeglow Floor Mirror",
+   "ru": "Зеркало в раме соломенного цвета",
+   "qty": 2
+  },
+  {
+   "recipe": "Maizeglow Table Lamp",
+   "ru": "Настольная лампа соломенного цвета",
+   "qty": 2
+  },
+  {
+   "recipe": "Maizeglow Wooden Chair",
+   "ru": "Стул соломенного цвета",
+   "qty": 2
+  },
+  {
+   "recipe": "Maizeglow Wooden Bedside Table",
+   "ru": "Тумбочка соломенного цвета",
+   "qty": 2
+  },
+  {
+   "recipe": "Harvestsong Green Bamboo Flooring",
+   "ru": "Бамбуковый пол «Песня урожая»",
+   "qty": 10
+  },
+  {
+   "recipe": "Baridi Macrame Mirror",
+   "ru": "Зеркало в оправе макраме «Бариди»",
+   "qty": 2
+  },
+  {
+   "recipe": "Baridi Credenza",
+   "ru": "Комод «Бариди»",
+   "qty": 2
+  },
+  {
+   "recipe": "Baridi Woven Round Table",
+   "ru": "Плетёный круглый столик «Бариди»",
+   "qty": 2
+  },
+  {
+   "recipe": "Small Eco Aquarium",
+   "ru": "Маленький Эко-аквариум",
+   "qty": 3
+  },
+  {
+   "recipe": "Medium Eco Aquarium",
+   "ru": "Средний Эко-аквариум",
+   "qty": 5
+  },
+  {
+   "recipe": "Large Eco Aquarium",
+   "ru": "Большой Эко-аквариум",
+   "qty": 10
+  },
+  {
+   "recipe": "Medium Eco Terrarium",
+   "ru": "Средний Эко-инсектарий",
+   "qty": 5
+  },
+  {
+   "recipe": "Small Tidepool Aquarium",
+   "ru": "Маленький аквариум прибрежных существ",
+   "qty": 3
+  },
+  {
+   "recipe": "Baridi Woven Lamp",
+   "ru": "Плетёный абажур «Бариди»",
+   "qty": 5
+  },
+  {
+   "recipe": "Sunflower Coffee Table",
+   "ru": "Чайный столик «Подсолнух»",
+   "qty": 10
+  },
+  {
+   "recipe": "Cuddly Nook Flooring",
+   "ru": "Пол «Плюшевый уют»",
+   "qty": 10
+  },
+  {
+   "recipe": "Nelumbra Scroll Stand",
+   "ru": "Мольберт «Нелумбра»",
+   "qty": 3
+  },
+  {
+   "recipe": "Nelumbra Round Table",
+   "ru": "Круглый стол «Нелумбра»",
+   "qty": 2
+  },
+  {
+   "recipe": "Nelumbra Tea Table",
+   "ru": "Чайный столик «Нелумбра»",
+   "qty": 2
+  },
+  {
+   "recipe": "Nelumbra Floor Lamp",
+   "ru": "Торшер «Нелумбра»",
+   "qty": 2
+  },
+  {
+   "recipe": "Nelumbra Octagonal Lattice Window",
+   "ru": "Восьмиугольное окно «Нелумбра»",
+   "qty": 2
+  },
+  {
+   "recipe": "Nelumbra Flooring",
+   "ru": "Пол «Нелумбра»",
+   "qty": 5
+  },
+  {
+   "recipe": "Fish-Shaped Punching Bag",
+   "ru": "Боксёрская груша в форме рыбы",
+   "qty": 5
+  },
+  {
+   "recipe": "Floradise Fence",
+   "ru": "Ограда «Цветочная обитель»",
+   "qty": 1
+  },
+  {
+   "recipe": "Radiant Star Campfire",
+   "ru": "Звёздный костёр",
+   "qty": 10
+  },
+  {
+   "recipe": "Radiant Star Jar",
+   "ru": "Звёздная лампа-бутылка",
+   "qty": 5
+  },
+  {
+   "recipe": "Golden Savanna Flooring",
+   "ru": "Пол «Золотая саванна»",
+   "qty": 10
+  },
+  {
+   "recipe": "Harborlight Plush Flooring",
+   "ru": "Пушистый пол «Гавань света»",
+   "qty": 10
+  },
+  {
+   "recipe": "Icy Fluorite Lapidary Bench",
+   "ru": "Рабочий стол «Снежное свечение»",
+   "qty": 10
+  },
+  {
+   "recipe": "Icy Fluorite Wallpaper",
+   "ru": "Обои «Снежное свечение»",
+   "qty": 10
+  },
+  {
+   "recipe": "Bright Skies Tea Set",
+   "ru": "Чайный сервиз «Ясное небо»",
+   "qty": 5
+  },
+  {
+   "recipe": "Everfortune Courtyard Wall",
+   "ru": "Ограда двора «Праздничное изобилие»",
+   "qty": 2
+  },
+  {
+   "recipe": "Everfortune Fence",
+   "ru": "Забор «Праздничное изобилие»",
+   "qty": 1
+  },
+  {
+   "recipe": "Peach Grove Master Pond",
+   "ru": "Пруд «Персиковый сад»",
+   "qty": 10
+  },
+  {
+   "recipe": "Peach Grove Master Flooring",
+   "ru": "Пол «Персиковый сад»",
+   "qty": 10
+  },
+  {
+   "recipe": "Avocuddle Wallpaper",
+   "ru": "Обои «Авокадовость»",
+   "qty": 10
+  },
+  {
+   "recipe": "Good Eats Lightbox Sign",
+   "ru": "Вывеска бистро",
+   "qty": 10
+  },
+  {
+   "recipe": "Art Studio Wall Organizer",
+   "ru": "Настенный органайзер «Арт-студия»",
+   "qty": 3
+  },
+  {
+   "recipe": "Art Studio Palette",
+   "ru": "Палитра «Арт-студия»",
+   "qty": 5
+  },
+  {
+   "recipe": "Art Studio Paint Jar Set",
+   "ru": "Набор красок «Арт-студия»",
+   "qty": 3
+  },
+  {
+   "recipe": "Art Studio Storage Cart",
+   "ru": "Тележка-органайзер «Арт-студия»",
+   "qty": 5
+  },
+  {
+   "recipe": "Art Studio Focus Flooring",
+   "ru": "Пол арт-студии «Концентрация»",
+   "qty": 10
+  },
+  {
+   "recipe": "Winter Plum Bathtub",
+   "ru": "Ванна «Зимняя слива»",
+   "qty": 15
+  },
+  {
+   "recipe": "Winter Plum Flooring",
+   "ru": "Полы «Зимняя слива»",
+   "qty": 10
+  },
+  {
+   "recipe": "Simple Wooden Bridge",
+   "ru": "Простой деревянный мост",
+   "qty": 5
+  },
+  {
+   "recipe": "Simple Wooden Ramp",
+   "ru": "Простой деревянный пандус",
+   "qty": 5
+  },
+  {
+   "recipe": "Retro Block Arch Bridge",
+   "ru": "Арочный мост старого квартала",
+   "qty": 30
+  },
+  {
+   "recipe": "Retro Block Stone Steps",
+   "ru": "Каменная лестница старого квартала",
+   "qty": 30
+  },
+  {
+   "recipe": "Park Arch Bridge",
+   "ru": "Парковый арочный мост",
+   "qty": 20
+  },
+  {
+   "recipe": "Park Stone Steps",
+   "ru": "Парковая каменная лестница",
+   "qty": 40
+  },
+  {
+   "recipe": "Green Iron Steps",
+   "ru": "Зелёная лестница",
+   "qty": 30
+  },
+  {
+   "recipe": "Mossy Stone Slope",
+   "ru": "Мшистый подъём",
+   "qty": 30
+  },
+  {
+   "recipe": "Professional Camera",
+   "ru": "Профессиональная видеокамера",
+   "qty": 3
+  },
+  {
+   "recipe": "Repaired Hot Spring Inn Chair",
+   "ru": "Отремонтированный стул для купален",
+   "qty": 3
+  },
+  {
+   "recipe": "Azure Fluorite Steps",
+   "ru": "Лестница «Лазурный флюорит»",
+   "qty": 3
+  },
+  {
+   "recipe": "Hot Spring Inn Lamppost",
+   "ru": "Стойка светильника для купален",
+   "qty": 10
+  },
+  {
+   "recipe": "Hot Spring Inn Pingfeng",
+   "ru": "Ширма для купален",
+   "qty": 3
+  }
+ ],
+ "Bamboo Log": [
+  {
+   "recipe": "Harvestsong Bamboo Bed",
+   "ru": "Бамбуковая кровать «Песня урожая»",
+   "qty": 10
+  },
+  {
+   "recipe": "Harvestsong Tea Table",
+   "ru": "Чайный столик «Песня урожая»",
+   "qty": 10
+  },
+  {
+   "recipe": "Harvestsong Bamboo Leaves Curtain",
+   "ru": "Бамбуковая занавесь «Песня урожая»",
+   "qty": 10
+  },
+  {
+   "recipe": "Harvestsong Bamboo Chair",
+   "ru": "Бамбуковый стул «Песня урожая»",
+   "qty": 10
+  },
+  {
+   "recipe": "Harvestsong Green Bamboo Wall",
+   "ru": "Бамбуковые панели «Песня урожая»",
+   "qty": 10
+  },
+  {
+   "recipe": "Harvestsong Green Bamboo Flooring",
+   "ru": "Бамбуковый пол «Песня урожая»",
+   "qty": 10
+  },
+  {
+   "recipe": "Harvestsong Grow Bed",
+   "ru": "Стеллаж для растений «Песня урожая»",
+   "qty": 10
+  },
+  {
+   "recipe": "Leisurely Pause Bamboo Chair",
+   "ru": "Бамбуковое кресло «Блаженная нега»",
+   "qty": 4
+  },
+  {
+   "recipe": "Leisurely Pause Tea Table",
+   "ru": "Чайный столик «Блаженная нега»",
+   "qty": 4
+  },
+  {
+   "recipe": "Fitting Room",
+   "ru": "Раздевалка",
+   "qty": 10
+  }
+ ],
+ "Goldflux Ore": [
+  {
+   "recipe": "Icy Fluorite Crystal Set",
+   "ru": "Набор минералов «Снежное свечение»",
+   "qty": 2
+  },
+  {
+   "recipe": "Icy Fluorite Armchair",
+   "ru": "Диван «Снежное свечение»",
+   "qty": 2
+  },
+  {
+   "recipe": "Icy Fluorite Gem Set",
+   "ru": "Комплект камней «Снежное свечение»",
+   "qty": 2
+  },
+  {
+   "recipe": "Icy Fluorite Lapidary Bench",
+   "ru": "Рабочий стол «Снежное свечение»",
+   "qty": 2
+  },
+  {
+   "recipe": "Icy Fluorite Rug",
+   "ru": "Ковёр «Снежное свечение»",
+   "qty": 2
+  },
+  {
+   "recipe": "Icy Fluorite Wallpaper",
+   "ru": "Обои «Снежное свечение»",
+   "qty": 2
+  },
+  {
+   "recipe": "Icy Fluorite Flooring",
+   "ru": "Пол «Снежное свечение»",
+   "qty": 2
+  },
+  {
+   "recipe": "Silver Daikabutomaru Statue",
+   "ru": "Серебряная статуя Дайкабутомару",
+   "qty": 1
+  }
+ ],
+ "Tree Sap": [
+  {
+   "recipe": "Cloudherder's Lounger",
+   "ru": "Шезлонг «Парящее облако»",
+   "qty": 3
+  },
+  {
+   "recipe": "Cloudherder's Handicraft Table",
+   "ru": "Верстак «Парящее облако»",
+   "qty": 3
+  },
+  {
+   "recipe": "Cloudherder's Hatmaking Chest",
+   "ru": "Шляпная коробка «Парящее облако»",
+   "qty": 3
+  },
+  {
+   "recipe": "Cloudherder's Chair",
+   "ru": "Стул «Парящее облако»",
+   "qty": 3
+  },
+  {
+   "recipe": "Cloudherder's Veil Window",
+   "ru": "Окно с занавесками «Парящее облако»",
+   "qty": 3
+  },
+  {
+   "recipe": "Cloudherder's Veil Drapery",
+   "ru": "Ламбрекен «Парящее облако»",
+   "qty": 3
+  },
+  {
+   "recipe": "Cloudherder's Delek Flooring",
+   "ru": "Приносящий удачу пол «Парящее облако»",
+   "qty": 3
+  },
+  {
+   "recipe": "Cloudherder's Tashi Wallpaper",
+   "ru": "Счастливые обои «Парящее облако»",
+   "qty": 3
+  },
+  {
+   "recipe": "Cuddly Nook Tufted Wall Art",
+   "ru": "Картина «Плюшевый уют»",
+   "qty": 3
+  },
+  {
+   "recipe": "Cuddly Nook Plushie Stand",
+   "ru": "Подставка для игрушек «Плюшевый уют»",
+   "qty": 3
+  },
+  {
+   "recipe": "Cuddly Nook Plushie Basket",
+   "ru": "Корзина для игрушек «Плюшевый уют»",
+   "qty": 3
+  },
+  {
+   "recipe": "Cuddly Nook Stuffing Machine",
+   "ru": "Устройство для набивки игрушек",
+   "qty": 3
+  },
+  {
+   "recipe": "Cuddly Nook Sewing Machine",
+   "ru": "Швейная машинка «Плюшевый уют»",
+   "qty": 3
+  },
+  {
+   "recipe": "Cuddly Nook Camper",
+   "ru": "Кемпер «Плюшевый уют»",
+   "qty": 3
+  },
+  {
+   "recipe": "Cuddly Nook Wallpaper",
+   "ru": "Обои «Плюшевый уют»",
+   "qty": 3
+  },
+  {
+   "recipe": "Cuddly Nook Flooring",
+   "ru": "Пол «Плюшевый уют»",
+   "qty": 3
+  },
+  {
+   "recipe": "Sprouting Star Wallpaper",
+   "ru": "Обои «Росток Луки»",
+   "qty": 10
+  },
+  {
+   "recipe": "Sprouting Star Flooring",
+   "ru": "Пол «Росток Луки»",
+   "qty": 10
+  },
+  {
+   "recipe": "Harborlight Charging Bookcase",
+   "ru": "Книжный шкаф с зарядкой «Гавань света»",
+   "qty": 3
+  },
+  {
+   "recipe": "Peach Grove Master Wooden Dummy",
+   "ru": "Манекен «Персиковый сад»",
+   "qty": 3
+  },
+  {
+   "recipe": "Avocuddle Experimental Planter Box",
+   "ru": "Набор для экспериментов «Авокадовость»",
+   "qty": 2
+  },
+  {
+   "recipe": "Avocuddle Lounge Chair",
+   "ru": "Кресло «Авокадовость»",
+   "qty": 3
+  },
+  {
+   "recipe": "Avocuddle Toolkit",
+   "ru": "Набор инструментов «Авокадовость»",
+   "qty": 2
+  },
+  {
+   "recipe": "Breezy Bloom Dining Table",
+   "ru": "Стол «Свежие цветы»",
+   "qty": 3
+  },
+  {
+   "recipe": "Good Eats Lightbox Sign",
+   "ru": "Вывеска бистро",
+   "qty": 2
+  },
+  {
+   "recipe": "Pepper Streetlamp",
+   "ru": "Уличный фонарь «Перчик»",
+   "qty": 3
+  },
+  {
+   "recipe": "Rounded Wooden Stand",
+   "ru": "Стойка из бревна",
+   "qty": 3
+  },
+  {
+   "recipe": "Flashing Tire Lamp",
+   "ru": "Фонарь из покрышки",
+   "qty": 3
+  }
+ ],
+ "Flamewood": [
+  {
+   "recipe": "Cloudherder's Handicraft Table",
+   "ru": "Верстак «Парящее облако»",
+   "qty": 10
+  },
+  {
+   "recipe": "Cloudherder's Chair",
+   "ru": "Стул «Парящее облако»",
+   "qty": 10
+  },
+  {
+   "recipe": "Cloudherder's Delek Flooring",
+   "ru": "Приносящий удачу пол «Парящее облако»",
+   "qty": 10
+  },
+  {
+   "recipe": "Baridi Loveseat",
+   "ru": "Двухместный диван «Бариди»",
+   "qty": 3
+  },
+  {
+   "recipe": "Baridi Shelf",
+   "ru": "Стеллаж «Бариди»",
+   "qty": 4
+  },
+  {
+   "recipe": "Baridi Woven Wall Panel",
+   "ru": "Плетёные стеновые панели «Бариди»",
+   "qty": 5
+  },
+  {
+   "recipe": "Baridi Woven Side Table",
+   "ru": "Плетёный приставной столик «Бариди»",
+   "qty": 2
+  },
+  {
+   "recipe": "Baridi Woven Lamp",
+   "ru": "Плетёный абажур «Бариди»",
+   "qty": 3
+  },
+  {
+   "recipe": "Cuddly Nook Tufted Wall Art",
+   "ru": "Картина «Плюшевый уют»",
+   "qty": 10
+  },
+  {
+   "recipe": "Radiant Star Camp Chair",
+   "ru": "Походный стул «Сияющие звёзды»",
+   "qty": 6
+  },
+  {
+   "recipe": "Golden Savanna Map Stand",
+   "ru": "Стенд с картой Золотой саванны",
+   "qty": 5
+  },
+  {
+   "recipe": "Art Studio Desk",
+   "ru": "Стол «Арт-студия»",
+   "qty": 6
+  },
+  {
+   "recipe": "Art Studio Wall Organizer",
+   "ru": "Настенный органайзер «Арт-студия»",
+   "qty": 6
+  },
+  {
+   "recipe": "Art Studio Landscape Easel",
+   "ru": "Мольберт с пейзажем «Арт-студия»",
+   "qty": 3
+  },
+  {
+   "recipe": "Art Studio Palette",
+   "ru": "Палитра «Арт-студия»",
+   "qty": 5
+  },
+  {
+   "recipe": "Art Studio Storage Cart",
+   "ru": "Тележка-органайзер «Арт-студия»",
+   "qty": 5
+  },
+  {
+   "recipe": "Crane of Longevity Calligraphy Set",
+   "ru": "Каллиграфический набор «Журавль долголетия»",
+   "qty": 4
+  },
+  {
+   "recipe": "Lightwood Garden Steps",
+   "ru": "Садовая лестница из светлого дерева",
+   "qty": 30
+  }
+ ],
+ "Purple Stock": [
+  {
+   "recipe": "Stock Wall Art",
+   "ru": "Картина с фиалкой",
+   "qty": 5
+  }
+ ],
+ "Frostpine Wood": [
+  {
+   "recipe": "Stock Wall Art",
+   "ru": "Картина с фиалкой",
+   "qty": 5
+  },
+  {
+   "recipe": "Yellow Dwarf Dahlia Wall Art",
+   "ru": "Картина с жёлтым георгином",
+   "qty": 5
+  },
+  {
+   "recipe": "White Bellflower Wall Art",
+   "ru": "Картина с белым колокольчиком",
+   "qty": 5
+  },
+  {
+   "recipe": "Teal Bellflower Wall Art",
+   "ru": "Картина с голубым колокольчиком",
+   "qty": 5
+  },
+  {
+   "recipe": "Pink Mooncycle Rose Wall Art",
+   "ru": "Картина с розовой чайной розой",
+   "qty": 5
+  },
+  {
+   "recipe": "Azure Metallic Hedge Blue Wall Art",
+   "ru": "Картина с весенней голубянкой",
+   "qty": 5
+  },
+  {
+   "recipe": "Common Bluebottle Wall Art",
+   "ru": "Картина с синим графиумом",
+   "qty": 5
+  },
+  {
+   "recipe": "Crimson Tip Wall Art",
+   "ru": "Картина с белянкой",
+   "qty": 5
+  },
+  {
+   "recipe": "Redbase Jezebel Wall Art",
+   "ru": "Картина с краснобокой делией",
+   "qty": 5
+  },
+  {
+   "recipe": "Winter Plum Miniature Landscape",
+   "ru": "Бонсай с зимней сливой",
+   "qty": 10
+  },
+  {
+   "recipe": "Winter Plum Crane Incense Burner",
+   "ru": "Курильница «Журавль и слива»",
+   "qty": 10
+  },
+  {
+   "recipe": "Winter Plum Floor Cushion",
+   "ru": "Подушка «Зимняя слива»",
+   "qty": 10
+  },
+  {
+   "recipe": "Winter Plum Bath Towel Rack",
+   "ru": "Полотенцедержатель «Зимняя слива»",
+   "qty": 10
+  },
+  {
+   "recipe": "Winter Plum Desk",
+   "ru": "Столик «Зимняя слива»",
+   "qty": 10
+  },
+  {
+   "recipe": "Crane of Longevity Calligraphy Set",
+   "ru": "Каллиграфический набор «Журавль долголетия»",
+   "qty": 10
+  },
+  {
+   "recipe": "Winter Plum Bathtub",
+   "ru": "Ванна «Зимняя слива»",
+   "qty": 10
+  },
+  {
+   "recipe": "Winter Plum Wall",
+   "ru": "Стеновые панели «Зимняя слива»",
+   "qty": 10
+  },
+  {
+   "recipe": "Winter Plum Flooring",
+   "ru": "Полы «Зимняя слива»",
+   "qty": 10
+  }
+ ],
+ "Yellow Dwarf Dahlia": [
+  {
+   "recipe": "Yellow Dwarf Dahlia Wall Art",
+   "ru": "Картина с жёлтым георгином",
+   "qty": 5
+  },
+  {
+   "recipe": "Potted Dahlia",
+   "ru": "Георгин в горшке",
+   "qty": 5
+  }
+ ],
+ "White Bellflower": [
+  {
+   "recipe": "White Bellflower Wall Art",
+   "ru": "Картина с белым колокольчиком",
+   "qty": 5
+  }
+ ],
+ "Teal Bellflower": [
+  {
+   "recipe": "Teal Bellflower Wall Art",
+   "ru": "Картина с голубым колокольчиком",
+   "qty": 5
+  }
+ ],
+ "Pink Mooncycle Rose": [
+  {
+   "recipe": "Pink Mooncycle Rose Wall Art",
+   "ru": "Картина с розовой чайной розой",
+   "qty": 5
+  },
+  {
+   "recipe": "Potted Mooncycle Rose",
+   "ru": "Чайная роза в горшке",
+   "qty": 5
+  }
+ ],
+ "Azure Metallic Hedge Blue": [
+  {
+   "recipe": "Azure Metallic Hedge Blue Wall Art",
+   "ru": "Картина с весенней голубянкой",
+   "qty": 1
+  }
+ ],
+ "Common Bluebottle": [
+  {
+   "recipe": "Common Bluebottle Wall Art",
+   "ru": "Картина с синим графиумом",
+   "qty": 1
+  }
+ ],
+ "Red False Acraea": [
+  {
+   "recipe": "Crimson Tip Wall Art",
+   "ru": "Картина с белянкой",
+   "qty": 1
+  }
+ ],
+ "Redbase Jezebel": [
+  {
+   "recipe": "Redbase Jezebel Wall Art",
+   "ru": "Картина с краснобокой делией",
+   "qty": 1
+  }
+ ],
+ "Raw Timber": [
+  {
+   "recipe": "Maizeglow Bed",
+   "ru": "Кровать соломенного цвета",
+   "qty": 4
+  },
+  {
+   "recipe": "Maizeglow Table Lamp",
+   "ru": "Настольная лампа соломенного цвета",
+   "qty": 3
+  },
+  {
+   "recipe": "Nelumbra Floor Lamp",
+   "ru": "Торшер «Нелумбра»",
+   "qty": 3
+  },
+  {
+   "recipe": "Nelumbra Wallpaper",
+   "ru": "Обои «Нелумбра»",
+   "qty": 5
+  },
+  {
+   "recipe": "Radiant Star Camp Table",
+   "ru": "Походный стол «Сияющие звёзды»",
+   "qty": 8
+  },
+  {
+   "recipe": "Wooden Daikabutomaru Statue",
+   "ru": "Деревянная статуя Дайкабутомару",
+   "qty": 5
+  },
+  {
+   "recipe": "Peach Grove Master Bench",
+   "ru": "Скамья «Персиковый сад»",
+   "qty": 8
+  },
+  {
+   "recipe": "Reading Room Bookshelf",
+   "ru": "Книжная полка «Читальный зал»",
+   "qty": 6
+  },
+  {
+   "recipe": "Reading Room Small Bookcase",
+   "ru": "Книжный шкафчик «Читальный зал»",
+   "qty": 6
+  },
+  {
+   "recipe": "Reading Room Locker Unit",
+   "ru": "Шкафчик «Читальный зал»",
+   "qty": 6
+  },
+  {
+   "recipe": "Winter Plum Bath Towel Rack",
+   "ru": "Полотенцедержатель «Зимняя слива»",
+   "qty": 8
+  },
+  {
+   "recipe": "Lightwood Garden Bridge",
+   "ru": "Садовый мостик из светлого дерева",
+   "qty": 30
+  },
+  {
+   "recipe": "Park Arch Bridge",
+   "ru": "Парковый арочный мост",
+   "qty": 20
+  }
+ ],
+ "White Daisy": [
+  {
+   "recipe": "Potted Daisy",
+   "ru": "Маргаритка в горшке",
+   "qty": 5
+  },
+  {
+   "recipe": "Fragrant Flowerbox #1",
+   "ru": "Цветочный ящик «Аромат» №1",
+   "qty": 10
+  },
+  {
+   "recipe": "Fragrant Flowerbox #4",
+   "ru": "Цветочный ящик «Аромат» №4",
+   "qty": 10
+  }
+ ],
+ "White Lily": [
+  {
+   "recipe": "Potted Lily",
+   "ru": "Лилия в горшке",
+   "qty": 5
+  }
+ ],
+ "Pink Stock": [
+  {
+   "recipe": "Potted Stock",
+   "ru": "Фиалка в горшке",
+   "qty": 5
+  }
+ ],
+ "Yellow Bellflower": [
+  {
+   "recipe": "Potted Bellflower",
+   "ru": "Колокольчик в горшке",
+   "qty": 5
+  }
+ ],
+ "Pastel Pink Daisy": [
+  {
+   "recipe": "Two-Tone Potted Daisies",
+   "ru": "Двухцветная композиция из маргариток",
+   "qty": 2
+  },
+  {
+   "recipe": "Colorful Daisy Box",
+   "ru": "Ящик с разноцветными маргаритками",
+   "qty": 1
+  }
+ ],
+ "Lime Daisy": [
+  {
+   "recipe": "Two-Tone Potted Daisies",
+   "ru": "Двухцветная композиция из маргариток",
+   "qty": 2
+  },
+  {
+   "recipe": "Colorful Daisy Box",
+   "ru": "Ящик с разноцветными маргаритками",
+   "qty": 1
+  }
+ ],
+ "Golden Yellow Lily": [
+  {
+   "recipe": "Two-Tone Potted Lilies",
+   "ru": "Двухцветная композиция из лилий",
+   "qty": 2
+  },
+  {
+   "recipe": "Colorful Lily Box",
+   "ru": "Ящик с разноцветными лилиями",
+   "qty": 1
+  }
+ ],
+ "Mauve Lily": [
+  {
+   "recipe": "Two-Tone Potted Lilies",
+   "ru": "Двухцветная композиция из лилий",
+   "qty": 2
+  },
+  {
+   "recipe": "Colorful Lily Box",
+   "ru": "Ящик с разноцветными лилиями",
+   "qty": 1
+  }
+ ],
+ "Mauve Mooncycle Rose": [
+  {
+   "recipe": "Two-Tone Potted Mooncycle Roses",
+   "ru": "Двухцветная композиция из чайных роз",
+   "qty": 2
+  },
+  {
+   "recipe": "Colorful Mooncycle Rose Box",
+   "ru": "Ящик с разноцветными чайными розами",
+   "qty": 1
+  }
+ ],
+ "Cream Mooncycle Rose": [
+  {
+   "recipe": "Two-Tone Potted Mooncycle Roses",
+   "ru": "Двухцветная композиция из чайных роз",
+   "qty": 2
+  },
+  {
+   "recipe": "Colorful Mooncycle Rose Box",
+   "ru": "Ящик с разноцветными чайными розами",
+   "qty": 1
+  }
+ ],
+ "Pastel Pink Dwarf Dahlia": [
+  {
+   "recipe": "Two-Tone Potted Dahlias",
+   "ru": "Двухцветная композиция из георгинов",
+   "qty": 2
+  },
+  {
+   "recipe": "Colorful Dwarf Dahlia Box",
+   "ru": "Ящик с разноцветными георгинами",
+   "qty": 1
+  }
+ ],
+ "Cream Dwarf Dahlia": [
+  {
+   "recipe": "Two-Tone Potted Dahlias",
+   "ru": "Двухцветная композиция из георгинов",
+   "qty": 2
+  },
+  {
+   "recipe": "Colorful Dwarf Dahlia Box",
+   "ru": "Ящик с разноцветными георгинами",
+   "qty": 1
+  }
+ ],
+ "Fuchsia Stock": [
+  {
+   "recipe": "Two-Tone Potted Stocks",
+   "ru": "Двухцветная композиция из фиалок",
+   "qty": 2
+  },
+  {
+   "recipe": "Colorful Stock Box",
+   "ru": "Ящик с разноцветными фиалками",
+   "qty": 1
+  }
+ ],
+ "Primrose Stock": [
+  {
+   "recipe": "Two-Tone Potted Stocks",
+   "ru": "Двухцветная композиция из фиалок",
+   "qty": 2
+  },
+  {
+   "recipe": "Colorful Stock Box",
+   "ru": "Ящик с разноцветными фиалками",
+   "qty": 1
+  }
+ ],
+ "Coral Bellflower": [
+  {
+   "recipe": "Two-Tone Potted Bellflowers",
+   "ru": "Двухцветная композиция из колокольчиков",
+   "qty": 2
+  },
+  {
+   "recipe": "Colorful Bellflower Box",
+   "ru": "Ящик с разноцветными колокольчиками",
+   "qty": 1
+  }
+ ],
+ "Sky Blue Bellflower": [
+  {
+   "recipe": "Two-Tone Potted Bellflowers",
+   "ru": "Двухцветная композиция из колокольчиков",
+   "qty": 2
+  },
+  {
+   "recipe": "Colorful Bellflower Box",
+   "ru": "Ящик с разноцветными колокольчиками",
+   "qty": 1
+  }
+ ],
+ "White Amaryllis": [
+  {
+   "recipe": "Fragrant Flowerbox #1",
+   "ru": "Цветочный ящик «Аромат» №1",
+   "qty": 10
+  },
+  {
+   "recipe": "Potted Amaryllis",
+   "ru": "Амариллис в горшке",
+   "qty": 5
+  }
+ ],
+ "Purple King Protea": [
+  {
+   "recipe": "Fragrant Flowerbox #4",
+   "ru": "Цветочный ящик «Аромат» №4",
+   "qty": 10
+  },
+  {
+   "recipe": "Potted King Protea",
+   "ru": "Протея в горшке",
+   "qty": 5
+  }
+ ],
+ "Quartz": [
+  {
+   "recipe": "Large Eco Terrarium",
+   "ru": "Большой Эко-инсектарий",
+   "qty": 3
+  },
+  {
+   "recipe": "Large Tidepool Aquarium",
+   "ru": "Большой аквариум прибрежных существ",
+   "qty": 3
+  },
+  {
+   "recipe": "Sunflower Brick Fireplace",
+   "ru": "Кирпичная печь «Подсолнух»",
+   "qty": 10
+  },
+  {
+   "recipe": "Sunflower Two-Handled Ceramic Vase",
+   "ru": "Сосуд «Подсолнух»",
+   "qty": 5
+  },
+  {
+   "recipe": "Sunflower Fountain",
+   "ru": "Водопад «Подсолнух»",
+   "qty": 10
+  },
+  {
+   "recipe": "Sunflower Garden Arbor",
+   "ru": "Арка «Подсолнух»",
+   "qty": 5
+  },
+  {
+   "recipe": "Sunflower Well",
+   "ru": "Колодец «Подсолнух»",
+   "qty": 5
+  },
+  {
+   "recipe": "Sunflower Mosaic Pool",
+   "ru": "Мозаичный бассейн «Подсолнух»",
+   "qty": 5
+  },
+  {
+   "recipe": "Sunflower Ceramic Vase",
+   "ru": "Керамический горшок «Подсолнух»",
+   "qty": 5
+  },
+  {
+   "recipe": "Cuddly Nook Plushie Stand",
+   "ru": "Подставка для игрушек «Плюшевый уют»",
+   "qty": 8
+  },
+  {
+   "recipe": "Floradise Fence",
+   "ru": "Ограда «Цветочная обитель»",
+   "qty": 1
+  },
+  {
+   "recipe": "Sprouting Star Wallpaper",
+   "ru": "Обои «Росток Луки»",
+   "qty": 10
+  },
+  {
+   "recipe": "Radiant Star Camp Crate",
+   "ru": "Звёздный ящик для кемпинга",
+   "qty": 5
+  },
+  {
+   "recipe": "Radiant Star Streetlamp",
+   "ru": "Фонарь «Сияющие звёзды»",
+   "qty": 8
+  },
+  {
+   "recipe": "Icy Fluorite Gem Set",
+   "ru": "Комплект камней «Снежное свечение»",
+   "qty": 5
+  },
+  {
+   "recipe": "Icy Fluorite Fireplace",
+   "ru": "Камин «Снежное свечение»",
+   "qty": 5
+  },
+  {
+   "recipe": "Icy Fluorite Rug",
+   "ru": "Ковёр «Снежное свечение»",
+   "qty": 5
+  },
+  {
+   "recipe": "Bronze Daikabutomaru Statue",
+   "ru": "Бронзовая статуя Дайкабутомару",
+   "qty": 3
+  },
+  {
+   "recipe": "Everfortune Courtyard Wall",
+   "ru": "Ограда двора «Праздничное изобилие»",
+   "qty": 2
+  },
+  {
+   "recipe": "Peach Grove Master Vat",
+   "ru": "Чан для воды «Персиковый сад»",
+   "qty": 5
+  },
+  {
+   "recipe": "Reading Room Large Bookcase",
+   "ru": "Большой книжный шкаф «Читальный зал»",
+   "qty": 1
+  },
+  {
+   "recipe": "Reading Room Bookends",
+   "ru": "Подставка для книг «Читальный зал»",
+   "qty": 1
+  },
+  {
+   "recipe": "Winter Plum Crane Incense Burner",
+   "ru": "Курильница «Журавль и слива»",
+   "qty": 5
+  }
+ ],
+ "Baobab Wood": [
+  {
+   "recipe": "Large Tidepool Aquarium",
+   "ru": "Большой аквариум прибрежных существ",
+   "qty": 5
+  },
+  {
+   "recipe": "Sunflower Patio Umbrella",
+   "ru": "Зонт от солнца «Подсолнух»",
+   "qty": 8
+  },
+  {
+   "recipe": "Harborlight Water Dispenser",
+   "ru": "Кулер для воды «Гавань света»",
+   "qty": 5
+  },
+  {
+   "recipe": "Harborlight Navigation Chart",
+   "ru": "Астронавигационная карта «Гавань света»",
+   "qty": 10
+  },
+  {
+   "recipe": "Harborlight Patrol Desk",
+   "ru": "Стол инспектора «Гавань света»",
+   "qty": 10
+  },
+  {
+   "recipe": "Art Studio Greenery Wall Decor",
+   "ru": "Природное украшение «Арт-студия»",
+   "qty": 3
+  },
+  {
+   "recipe": "Art Studio Doodle Board",
+   "ru": "Доска для зарисовок «Арт-студия»",
+   "qty": 5
+  },
+  {
+   "recipe": "Art Studio Paint Jar Set",
+   "ru": "Набор красок «Арт-студия»",
+   "qty": 3
+  },
+  {
+   "recipe": "Art Studio Focus Wallpaper",
+   "ru": "Обои арт-студии «Концентрация»",
+   "qty": 5
+  },
+  {
+   "recipe": "Art Studio Focus Flooring",
+   "ru": "Пол арт-студии «Концентрация»",
+   "qty": 5
+  }
+ ],
+ "Green Sunflower": [
+  {
+   "recipe": "Sunflower Brick Fireplace",
+   "ru": "Кирпичная печь «Подсолнух»",
+   "qty": 10
+  },
+  {
+   "recipe": "Sunflower Woven Hanging Chair",
+   "ru": "Плетёное подвесное кресло «Подсолнух»",
+   "qty": 10
+  },
+  {
+   "recipe": "Sunflower Patio Umbrella",
+   "ru": "Зонт от солнца «Подсолнух»",
+   "qty": 10
+  },
+  {
+   "recipe": "Sunflower Two-Handled Ceramic Vase",
+   "ru": "Сосуд «Подсолнух»",
+   "qty": 10
+  },
+  {
+   "recipe": "Sunflower Fountain",
+   "ru": "Водопад «Подсолнух»",
+   "qty": 10
+  },
+  {
+   "recipe": "Sunflower Streetlamp",
+   "ru": "Уличный фонарь «Подсолнух»",
+   "qty": 10
+  },
+  {
+   "recipe": "Sunflower Garden Arbor",
+   "ru": "Арка «Подсолнух»",
+   "qty": 10
+  },
+  {
+   "recipe": "Sunflower Well",
+   "ru": "Колодец «Подсолнух»",
+   "qty": 10
+  },
+  {
+   "recipe": "Sunflower Coffee Table",
+   "ru": "Чайный столик «Подсолнух»",
+   "qty": 10
+  },
+  {
+   "recipe": "Sunflower Mosaic Pool",
+   "ru": "Мозаичный бассейн «Подсолнух»",
+   "qty": 10
+  },
+  {
+   "recipe": "Sunflower Lounger",
+   "ru": "Шезлонг «Подсолнух»",
+   "qty": 10
+  },
+  {
+   "recipe": "Sunflower Ceramic Vase",
+   "ru": "Керамический горшок «Подсолнух»",
+   "qty": 10
+  }
+ ],
+ "Dracaena Wood": [
+  {
+   "recipe": "Sunflower Woven Hanging Chair",
+   "ru": "Плетёное подвесное кресло «Подсолнух»",
+   "qty": 8
+  },
+  {
+   "recipe": "Sunflower Lounger",
+   "ru": "Шезлонг «Подсолнух»",
+   "qty": 8
+  },
+  {
+   "recipe": "Golden Savanna Wallpaper",
+   "ru": "Обои «Золотая саванна»",
+   "qty": 10
+  },
+  {
+   "recipe": "Golden Savanna Flooring",
+   "ru": "Пол «Золотая саванна»",
+   "qty": 10
+  },
+  {
+   "recipe": "Golden Savanna Expedition Pack",
+   "ru": "Экспедиционный набор «Золотая саванна»",
+   "qty": 10
+  },
+  {
+   "recipe": "Golden Savanna Tumbleweed",
+   "ru": "Перекати-поле Золотой саванны",
+   "qty": 10
+  },
+  {
+   "recipe": "Golden Savanna Campfire Fish Rack",
+   "ru": "Гриль для рыбы «Золотая саванна»",
+   "qty": 10
+  },
+  {
+   "recipe": "Golden Savanna Tent",
+   "ru": "Палатка «Золотая саванна»",
+   "qty": 10
+  },
+  {
+   "recipe": "Golden Savanna Camping Lantern",
+   "ru": "Кемпинговый фонарь «Золотая саванна»",
+   "qty": 10
+  },
+  {
+   "recipe": "Avocuddle Experimental Planter Box",
+   "ru": "Набор для экспериментов «Авокадовость»",
+   "qty": 10
+  },
+  {
+   "recipe": "Avocuddle Wind Chime",
+   "ru": "Музыка ветра «Авокадовость»",
+   "qty": 10
+  },
+  {
+   "recipe": "Avocuddle Wall Lamp",
+   "ru": "Настенный светильник «Авокадовость»",
+   "qty": 10
+  },
+  {
+   "recipe": "Avocuddle Corner Cabinet",
+   "ru": "Угловой шкаф «Авокадовость»",
+   "qty": 10
+  },
+  {
+   "recipe": "Avocuddle Toolkit",
+   "ru": "Набор инструментов «Авокадовость»",
+   "qty": 10
+  },
+  {
+   "recipe": "Avocuddle Flooring",
+   "ru": "Пол «Авокадовость»",
+   "qty": 10
+  },
+  {
+   "recipe": "Avocuddle Wallpaper",
+   "ru": "Обои «Авокадовость»",
+   "qty": 10
+  }
+ ],
+ "Yellow Sunflower": [
+  {
+   "recipe": "Potted Sunflower",
+   "ru": "Подсолнух в горшке",
+   "qty": 5
+  }
+ ],
+ "Tangerine Sunflower": [
+  {
+   "recipe": "Two-Tone Potted Sunflowers",
+   "ru": "Двухцветная композиция из подсолнухов",
+   "qty": 2
+  },
+  {
+   "recipe": "Colorful Sunflower Box",
+   "ru": "Ящик с разноцветными подсолнухами",
+   "qty": 1
+  }
+ ],
+ "Cream Sunflower": [
+  {
+   "recipe": "Two-Tone Potted Sunflowers",
+   "ru": "Двухцветная композиция из подсолнухов",
+   "qty": 2
+  },
+  {
+   "recipe": "Colorful Sunflower Box",
+   "ru": "Ящик с разноцветными подсолнухами",
+   "qty": 1
+  }
+ ],
+ "Blush King Protea": [
+  {
+   "recipe": "Two-Tone Potted King Proteas",
+   "ru": "Двухцветная композиция из протей",
+   "qty": 2
+  },
+  {
+   "recipe": "Colorful King Protea Box",
+   "ru": "Ящик с разноцветными протеями",
+   "qty": 1
+  }
+ ],
+ "Russet King Protea": [
+  {
+   "recipe": "Two-Tone Potted King Proteas",
+   "ru": "Двухцветная композиция из протей",
+   "qty": 2
+  },
+  {
+   "recipe": "Colorful King Protea Box",
+   "ru": "Ящик с разноцветными протеями",
+   "qty": 1
+  }
+ ],
+ "Canary Amaryllis": [
+  {
+   "recipe": "Two-Tone Potted Amaryllises",
+   "ru": "Двухцветная композиция из амариллисов",
+   "qty": 2
+  },
+  {
+   "recipe": "Colorful Amaryllis Box",
+   "ru": "Ящик с разноцветными амариллисами",
+   "qty": 1
+  }
+ ],
+ "Blush Amaryllis": [
+  {
+   "recipe": "Two-Tone Potted Amaryllises",
+   "ru": "Двухцветная композиция из амариллисов",
+   "qty": 2
+  },
+  {
+   "recipe": "Colorful Amaryllis Box",
+   "ru": "Ящик с разноцветными амариллисами",
+   "qty": 1
+  }
+ ],
+ "Mosquitofish": [
+  {
+   "recipe": "Fish-Shaped Punching Bag",
+   "ru": "Боксёрская груша в форме рыбы",
+   "qty": 1
+  }
+ ],
+ "Cactus Fiber": [
+  {
+   "recipe": "Harborlight Water Dispenser",
+   "ru": "Кулер для воды «Гавань света»",
+   "qty": 10
+  },
+  {
+   "recipe": "Harborlight Navigation Chart",
+   "ru": "Астронавигационная карта «Гавань света»",
+   "qty": 10
+  },
+  {
+   "recipe": "Harborlight Signal Mood Light",
+   "ru": "Амбиентная лампа «Гавань света»",
+   "qty": 10
+  },
+  {
+   "recipe": "Harborlight Patrol Desk",
+   "ru": "Стол инспектора «Гавань света»",
+   "qty": 10
+  },
+  {
+   "recipe": "Harborlight Patrol Chair",
+   "ru": "Стул инспектора «Гавань света»",
+   "qty": 10
+  },
+  {
+   "recipe": "Harborlight Louvered Wallpaper",
+   "ru": "Обои «Гавань света»",
+   "qty": 10
+  },
+  {
+   "recipe": "Harborlight Plush Flooring",
+   "ru": "Пушистый пол «Гавань света»",
+   "qty": 10
+  },
+  {
+   "recipe": "Flashing Tire Lamp",
+   "ru": "Фонарь из покрышки",
+   "qty": 10
+  }
+ ],
+ "Green Tortoise Beetle": [
+  {
+   "recipe": "Silver Daikabutomaru Statue",
+   "ru": "Серебряная статуя Дайкабутомару",
+   "qty": 2
+  },
+  {
+   "recipe": "Bronze Daikabutomaru Statue",
+   "ru": "Бронзовая статуя Дайкабутомару",
+   "qty": 2
+  }
+ ],
+ "Bombardier Beetle": [
+  {
+   "recipe": "Silver Daikabutomaru Statue",
+   "ru": "Серебряная статуя Дайкабутомару",
+   "qty": 2
+  }
+ ],
+ "Dark Stag Beetle": [
+  {
+   "recipe": "Iron Daikabutomaru Statue",
+   "ru": "Железная статуя Дайкабутомару",
+   "qty": 2
+  }
+ ],
+ "Black Chafer Beetle": [
+  {
+   "recipe": "Iron Daikabutomaru Statue",
+   "ru": "Железная статуя Дайкабутомару",
+   "qty": 2
+  },
+  {
+   "recipe": "Bronze Daikabutomaru Statue",
+   "ru": "Бронзовая статуя Дайкабутомару",
+   "qty": 2
+  }
+ ],
+ "Black Tilapia": [
+  {
+   "recipe": "Aquaponics Grow Bed",
+   "ru": "Аквапонный стеллаж",
+   "qty": 2
+  }
+ ],
+ "Cabbage": [
+  {
+   "recipe": "Aquaponics Grow Bed",
+   "ru": "Аквапонный стеллаж",
+   "qty": 2
+  }
+ ],
+ "Spring Revel Red Envelope Cover": [
+  {
+   "recipe": "Harmony at Home Red Envelope Tower",
+   "ru": "Башня красных конвертов «Близость»",
+   "qty": 3
+  },
+  {
+   "recipe": "Carefree Red Envelope Tower",
+   "ru": "Башня красных конвертов «Безмятежность»",
+   "qty": 10
+  },
+  {
+   "recipe": "All Hearts United Red Envelope Tower",
+   "ru": "Башня красных конвертов «Единство»",
+   "qty": 20
+  }
+ ],
+ "Black Velvet Lily": [
+  {
+   "recipe": "Colorful Lily Box",
+   "ru": "Ящик с разноцветными лилиями",
+   "qty": 1
+  }
+ ],
+ "Violet Daisy": [
+  {
+   "recipe": "Colorful Daisy Box",
+   "ru": "Ящик с разноцветными маргаритками",
+   "qty": 1
+  }
+ ],
+ "Black Velvet Mooncycle Rose": [
+  {
+   "recipe": "Colorful Mooncycle Rose Box",
+   "ru": "Ящик с разноцветными чайными розами",
+   "qty": 1
+  }
+ ],
+ "Amethyst Dwarf Dahlia": [
+  {
+   "recipe": "Colorful Dwarf Dahlia Box",
+   "ru": "Ящик с разноцветными георгинами",
+   "qty": 1
+  }
+ ],
+ "Blush Dwarf Dahlia": [
+  {
+   "recipe": "Colorful Dwarf Dahlia Box",
+   "ru": "Ящик с разноцветными георгинами",
+   "qty": 1
+  }
+ ],
+ "Rose Pink Bellflower": [
+  {
+   "recipe": "Colorful Bellflower Box",
+   "ru": "Ящик с разноцветными колокольчиками",
+   "qty": 1
+  }
+ ],
+ "Starlace Bellflower": [
+  {
+   "recipe": "Colorful Bellflower Box",
+   "ru": "Ящик с разноцветными колокольчиками",
+   "qty": 1
+  }
+ ],
+ "Twilight Stock": [
+  {
+   "recipe": "Colorful Stock Box",
+   "ru": "Ящик с разноцветными фиалками",
+   "qty": 1
+  }
+ ],
+ "Dusty Stock": [
+  {
+   "recipe": "Colorful Stock Box",
+   "ru": "Ящик с разноцветными фиалками",
+   "qty": 1
+  }
+ ],
+ "Nightstar Stock": [
+  {
+   "recipe": "Colorful Stock Box",
+   "ru": "Ящик с разноцветными фиалками",
+   "qty": 1
+  }
+ ],
+ "Pastel Pink Sunflower": [
+  {
+   "recipe": "Colorful Sunflower Box",
+   "ru": "Ящик с разноцветными подсолнухами",
+   "qty": 1
+  }
+ ],
+ "Sunset King Protea": [
+  {
+   "recipe": "Colorful King Protea Box",
+   "ru": "Ящик с разноцветными протеями",
+   "qty": 1
+  }
+ ],
+ "Lime Amaryllis": [
+  {
+   "recipe": "Colorful Amaryllis Box",
+   "ru": "Ящик с разноцветными амариллисами",
+   "qty": 1
+  }
+ ],
+ "Blue Agapanthus": [
+  {
+   "recipe": "Potted Agapanthus",
+   "ru": "Агапантус в горшке",
+   "qty": 5
+  }
+ ],
+ "Blue Ice Agapanthus": [
+  {
+   "recipe": "Two-Tone Potted Agapanthus",
+   "ru": "Двухцветная композиция из агапантусов",
+   "qty": 2
+  },
+  {
+   "recipe": "Colorful Agapanthus Box",
+   "ru": "Ящик с разноцветными агапантусами",
+   "qty": 1
+  }
+ ],
+ "Blush Agapanthus": [
+  {
+   "recipe": "Two-Tone Potted Agapanthus",
+   "ru": "Двухцветная композиция из агапантусов",
+   "qty": 2
+  },
+  {
+   "recipe": "Colorful Agapanthus Box",
+   "ru": "Ящик с разноцветными агапантусами",
+   "qty": 1
+  }
+ ],
+ "Baby Blue Agapanthus": [
+  {
+   "recipe": "Colorful Agapanthus Box",
+   "ru": "Ящик с разноцветными агапантусами",
+   "qty": 1
+  }
+ ],
+ "Black Velvet Agapanthus": [
+  {
+   "recipe": "Colorful Agapanthus Box",
+   "ru": "Ящик с разноцветными агапантусами",
+   "qty": 1
+  }
+ ],
+ "Red Canna": [
+  {
+   "recipe": "Potted Canna",
+   "ru": "Канна в горшке",
+   "qty": 5
+  }
+ ],
+ "Saffron Canna": [
+  {
+   "recipe": "Two-Tone Potted Cannas",
+   "ru": "Двухцветная композиция из канн",
+   "qty": 2
+  },
+  {
+   "recipe": "Colorful Canna Box",
+   "ru": "Ящик с разноцветными каннами",
+   "qty": 1
+  }
+ ],
+ "Blush Canna": [
+  {
+   "recipe": "Two-Tone Potted Cannas",
+   "ru": "Двухцветная композиция из канн",
+   "qty": 2
+  },
+  {
+   "recipe": "Colorful Canna Box",
+   "ru": "Ящик с разноцветными каннами",
+   "qty": 1
+  }
+ ],
+ "Jade Gold Canna": [
+  {
+   "recipe": "Colorful Canna Box",
+   "ru": "Ящик с разноцветными каннами",
+   "qty": 1
+  }
+ ],
+ "Champagne Canna": [
+  {
+   "recipe": "Colorful Canna Box",
+   "ru": "Ящик с разноцветными каннами",
+   "qty": 1
+  }
+ ],
+ "Purple Moss Rose": [
+  {
+   "recipe": "Potted Moss Rose",
+   "ru": "Портулак в горшке",
+   "qty": 5
+  }
+ ],
+ "Fuchsia Moss Rose": [
+  {
+   "recipe": "Two-Tone Potted Moss Roses",
+   "ru": "Двухцветная композиция из портулаков",
+   "qty": 2
+  },
+  {
+   "recipe": "Colorful Moss Rose Box",
+   "ru": "Ящик с разноцветными портулаками",
+   "qty": 1
+  }
+ ],
+ "Tangerine Moss Rose": [
+  {
+   "recipe": "Two-Tone Potted Moss Roses",
+   "ru": "Двухцветная композиция из портулаков",
+   "qty": 2
+  },
+  {
+   "recipe": "Colorful Moss Rose Box",
+   "ru": "Ящик с разноцветными портулаками",
+   "qty": 1
+  }
+ ],
+ "Blush Moss Rose": [
+  {
+   "recipe": "Colorful Moss Rose Box",
+   "ru": "Ящик с разноцветными портулаками",
+   "qty": 1
+  }
+ ],
+ "Alpenglow Moss Rose": [
+  {
+   "recipe": "Colorful Moss Rose Box",
+   "ru": "Ящик с разноцветными портулаками",
+   "qty": 1
+  }
+ ],
+ "Amberglow Moss Rose": [
+  {
+   "recipe": "Colorful Moss Rose Box",
+   "ru": "Ящик с разноцветными портулаками",
+   "qty": 1
+  }
+ ],
+ "White Petunia": [
+  {
+   "recipe": "Potted Petunia",
+   "ru": "Петуния в горшке",
+   "qty": 5
+  }
+ ],
+ "Lavender Petunia": [
+  {
+   "recipe": "Two-Tone Potted Petunias",
+   "ru": "Двухцветная композиция из петуний",
+   "qty": 2
+  },
+  {
+   "recipe": "Colorful Petunia Box",
+   "ru": "Ящик с разноцветными петуниями",
+   "qty": 1
+  }
+ ],
+ "Dawn Petunia": [
+  {
+   "recipe": "Two-Tone Potted Petunias",
+   "ru": "Двухцветная композиция из петуний",
+   "qty": 2
+  },
+  {
+   "recipe": "Colorful Petunia Box",
+   "ru": "Ящик с разноцветными петуниями",
+   "qty": 1
+  }
+ ],
+ "Sky Blue Petunia": [
+  {
+   "recipe": "Colorful Petunia Box",
+   "ru": "Ящик с разноцветными петуниями",
+   "qty": 1
+  }
+ ],
+ "White Winter Adonis": [
+  {
+   "recipe": "Potted Winter Adonis",
+   "ru": "Горицвет в горшке",
+   "qty": 5
+  }
+ ],
+ "Cream Winter Adonis": [
+  {
+   "recipe": "Two-Toned Potted Winter Adonis",
+   "ru": "Двухцветная композиция из горицветов",
+   "qty": 2
+  },
+  {
+   "recipe": "Colorful Winter Adonis Box",
+   "ru": "Ящик с разноцветным горицветом",
+   "qty": 1
+  }
+ ],
+ "Blush Winter Adonis": [
+  {
+   "recipe": "Two-Toned Potted Winter Adonis",
+   "ru": "Двухцветная композиция из горицветов",
+   "qty": 2
+  },
+  {
+   "recipe": "Colorful Winter Adonis Box",
+   "ru": "Ящик с разноцветным горицветом",
+   "qty": 1
+  }
+ ],
+ "Sky Blue Winter Adonis": [
+  {
+   "recipe": "Colorful Winter Adonis Box",
+   "ru": "Ящик с разноцветным горицветом",
+   "qty": 1
+  }
+ ],
+ "Frostwhite Winter Adonis": [
+  {
+   "recipe": "Colorful Winter Adonis Box",
+   "ru": "Ящик с разноцветным горицветом",
+   "qty": 1
+  }
+ ],
+ "Broken Seashell": [
+  {
+   "recipe": "Friendship Surprise Box",
+   "ru": "Подарочный сюрприз-бокс",
+   "qty": 2
+  },
+  {
+   "recipe": "Mysterious Substance",
+   "ru": "Чудодейная субстанция",
+   "qty": 3
+  }
+ ],
+ "Moon Crab": [
+  {
+   "recipe": "Mysterious Substance",
+   "ru": "Чудодейная субстанция",
+   "qty": 1
+  }
+ ],
+ "Coral Branch": [
+  {
+   "recipe": "Plushie's Drifting Star",
+   "ru": "Дрейфующая звезда для игрушки",
+   "qty": 3
+  }
+ ],
+ "Pine Branch": [
+  {
+   "recipe": "Crane of Longevity Calligraphy Set",
+   "ru": "Каллиграфический набор «Журавль долголетия»",
+   "qty": 1
+  }
+ ],
+ "Reed": [
+  {
+   "recipe": "Crane of Longevity Calligraphy Set",
+   "ru": "Каллиграфический набор «Журавль долголетия»",
+   "qty": 1
+  }
+ ],
+ "Cinnabar Ore": [
+  {
+   "recipe": "Crane of Longevity Calligraphy Set",
+   "ru": "Каллиграфический набор «Журавль долголетия»",
+   "qty": 1
+  }
+ ],
+ "Special Fluorite": [
+  {
+   "recipe": "Azure Fluorite Steps",
+   "ru": "Лестница «Лазурный флюорит»",
+   "qty": 1
+  }
+ ]
+}

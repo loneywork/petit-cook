@@ -1,0 +1,8810 @@
+[
+ {
+  "name": "Blissful Floral & Fruit Tea",
+  "ru": "Нежный фруктово-цветочный чай",
+  "aliases": [],
+  "id": 2010024,
+  "category": "Simple",
+  "kitchen": "Cooking Pot",
+  "level": 1,
+  "quality": "Uncommon",
+  "strength": 30,
+  "effect": null,
+  "effect_chance": null,
+  "sell": 10,
+  "how_to_get": "Chef Level 1 discover",
+  "teacher": null,
+  "description": "A tea brewed by Mobai using local ingredients. Hoho, with this pleasant sunshine, let's take our time and enjoy a cup of tea.",
+  "dish_type": [
+   "Drink"
+  ],
+  "taste": [
+   "Sweet"
+  ],
+  "released": true,
+  "icon": "2010024.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Fruit"
+      ],
+      "quality": null
+     },
+     {
+      "tags": [
+       "Flower"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_水果|食材_鲜花"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Flower"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_鲜花"
+   }
+  ]
+ },
+ {
+  "name": "Aromatic Fruit Tea",
+  "ru": "Ароматный фруктовый чай",
+  "aliases": [],
+  "id": 2010026,
+  "category": "Simple",
+  "kitchen": "Cooking Pot",
+  "level": 1,
+  "quality": "Uncommon",
+  "strength": 30,
+  "effect": null,
+  "effect_chance": null,
+  "sell": 10,
+  "how_to_get": "Known from the start",
+  "teacher": null,
+  "description": "A simple tea brewed from common fruits. Washes away all traces of fatigue.",
+  "dish_type": [
+   "Drink"
+  ],
+  "taste": [
+   "Sweet"
+  ],
+  "released": true,
+  "icon": "2010026.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Fruit"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_水果"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Fruit"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_水果"
+   }
+  ]
+ },
+ {
+  "name": "Catch of the Day Soup",
+  "ru": "Рыбная солянка",
+  "aliases": [],
+  "id": 2010027,
+  "category": "Simple",
+  "kitchen": "Cooking Pot",
+  "level": 1,
+  "quality": "Uncommon",
+  "strength": 40,
+  "effect": null,
+  "effect_chance": null,
+  "sell": 10,
+  "how_to_get": "Chef Level 1 discover",
+  "teacher": null,
+  "description": "A simple fish soup enriched by the taste of fresh seasonal catch. It is a proud testament to the fishermen's skills.",
+  "dish_type": [
+   "Meat",
+   "Soup"
+  ],
+  "taste": [
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010027.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Fish"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_鱼"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Fish"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_鱼"
+   }
+  ]
+ },
+ {
+  "name": "Steamed Seafood",
+  "ru": "Морепродукты на пару",
+  "aliases": [],
+  "id": 2010028,
+  "category": "Simple",
+  "kitchen": "Cooking Pot",
+  "level": 2,
+  "quality": "Uncommon",
+  "strength": 45,
+  "effect": null,
+  "effect_chance": null,
+  "sell": 10,
+  "how_to_get": "Chef Level 2 discover",
+  "teacher": null,
+  "description": "Made with common beachcombing finds, this dish is bursting with flavor even with minimal seasoning.",
+  "dish_type": [
+   "Meat",
+   "Stew"
+  ],
+  "taste": [
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010028.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Seafood"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_海鲜"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Seafood"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_海鲜"
+   }
+  ]
+ },
+ {
+  "name": "Veggie Stir-Fry",
+  "ru": "Жареные овощи",
+  "aliases": [],
+  "id": 2010029,
+  "category": "Simple",
+  "kitchen": "Cooking Pot",
+  "level": 3,
+  "quality": "Uncommon",
+  "strength": 40,
+  "effect": "Power Spread I",
+  "effect_chance": 25,
+  "sell": 10,
+  "how_to_get": "Chef Level 3 discover",
+  "teacher": null,
+  "description": "A simple stir-fried vegetable dish that quickly restores your strength when you're tired.",
+  "dish_type": [
+   "Veggie",
+   "Stir-Fry"
+  ],
+  "taste": [
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010029.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Vegetable"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_蔬菜"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Vegetable"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_蔬菜"
+   }
+  ]
+ },
+ {
+  "name": "Grain Porridge",
+  "ru": "Злаковая каша",
+  "aliases": [],
+  "id": 2010030,
+  "category": "Simple",
+  "kitchen": "Cooking Pot",
+  "level": 2,
+  "quality": "Uncommon",
+  "strength": 40,
+  "effect": "Mighty Strike I",
+  "effect_chance": 25,
+  "sell": 10,
+  "how_to_get": "Chef Level 2 discover",
+  "teacher": null,
+  "description": "A simple dish made from grains, where each morsel falls like soft clouds into your stomach.",
+  "dish_type": [
+   "Veggie",
+   "Main Dish"
+  ],
+  "taste": [
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010030.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Grain"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_谷物"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Grain"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_谷物"
+   }
+  ]
+ },
+ {
+  "name": "Tomato Lobster Bisque",
+  "ru": "Томатный суп с лобстером",
+  "aliases": [],
+  "id": 2010032,
+  "category": "Simple",
+  "kitchen": "Cooking Pot",
+  "level": 3,
+  "quality": "Uncommon",
+  "strength": 40,
+  "effect": "Power Spread I",
+  "effect_chance": 25,
+  "sell": 10,
+  "how_to_get": "Chef Level 3 discover",
+  "teacher": null,
+  "description": "A beloved dish among the people of Hexia. Each ingredient holds a heartfelt meaning.",
+  "dish_type": [
+   "Mixed",
+   "Soup"
+  ],
+  "taste": [
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010032.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Tomato"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_番茄"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Lobster"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_龙虾"
+   }
+  ]
+ },
+ {
+  "name": "Country-Style Congee",
+  "ru": "Каша по-деревенски",
+  "aliases": [
+   "Country-Side Congee"
+  ],
+  "id": 2010034,
+  "category": "Simple",
+  "kitchen": "Cooking Pot",
+  "level": 3,
+  "quality": "Uncommon",
+  "strength": 40,
+  "effect": null,
+  "effect_chance": null,
+  "sell": 10,
+  "how_to_get": "Chef Level 3 discover",
+  "teacher": null,
+  "description": "A simple vegetable congee that comforts the heart like a gentle countryside breeze.",
+  "dish_type": [
+   "Veggie",
+   "Main Dish"
+  ],
+  "taste": [
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010034.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Vegetable"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_蔬菜"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Grain"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_谷物"
+   }
+  ]
+ },
+ {
+  "name": "Crab & Clam Stir-Fry",
+  "ru": "Жареный краб с моллюсками",
+  "aliases": [],
+  "id": 2010036,
+  "category": "Simple",
+  "kitchen": "Cooking Pot",
+  "level": 2,
+  "quality": "Uncommon",
+  "strength": 45,
+  "effect": null,
+  "effect_chance": null,
+  "sell": 10,
+  "how_to_get": "Chef Level 2 discover",
+  "teacher": null,
+  "description": "A steamed seafood dish with crabs and shellfish, presented as if the crustaceans are breathing in the tides.",
+  "dish_type": [
+   "Meat",
+   "Stir-Fry"
+  ],
+  "taste": [
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010036.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Crab"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_蟹"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Shellfish"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_贝类"
+   }
+  ]
+ },
+ {
+  "name": "Full Sail Shrimp & Fish Soup",
+  "ru": "Моряцкий суп",
+  "aliases": [],
+  "id": 2010037,
+  "category": "Simple",
+  "kitchen": "Cooking Pot",
+  "level": 2,
+  "quality": "Uncommon",
+  "strength": 40,
+  "effect": null,
+  "effect_chance": null,
+  "sell": 10,
+  "how_to_get": "Chef Level 2 discover",
+  "teacher": null,
+  "description": "Said to give you a great boost, this soup is fondly known in Hexia as \"Full Sail Soup.\"",
+  "dish_type": [
+   "Meat",
+   "Soup"
+  ],
+  "taste": [
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010037.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Saltwater Fish"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_海鱼"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Shrimp"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_虾"
+   }
+  ]
+ },
+ {
+  "name": "Shellfish Congee",
+  "ru": "Каша с моллюсками",
+  "aliases": [],
+  "id": 2010039,
+  "category": "Simple",
+  "kitchen": "Cooking Pot",
+  "level": 3,
+  "quality": "Uncommon",
+  "strength": 45,
+  "effect": null,
+  "effect_chance": null,
+  "sell": 10,
+  "how_to_get": "Chef Level 3 discover",
+  "teacher": null,
+  "description": "A congee made with shellfish and wheat. The aroma of grain meets the sweetness of shellfish in perfect fusion.",
+  "dish_type": [
+   "Mixed",
+   "Main Dish"
+  ],
+  "taste": [
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010039.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Shellfish"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_贝类"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Grain"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_谷物"
+   }
+  ]
+ },
+ {
+  "name": "Mushroom & Fish Broth",
+  "ru": "Рыбная похлёбка с грибами",
+  "aliases": [],
+  "id": 2010041,
+  "category": "Simple",
+  "kitchen": "Cooking Pot",
+  "level": 2,
+  "quality": "Uncommon",
+  "strength": 40,
+  "effect": null,
+  "effect_chance": null,
+  "sell": 10,
+  "how_to_get": "Chef Level 2 discover",
+  "teacher": null,
+  "description": "The mushrooms and fresh fish in this dish bring out the best in each other.",
+  "dish_type": [
+   "Mixed",
+   "Soup"
+  ],
+  "taste": [
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010041.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Mushroom"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_蘑菇"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Fish"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_鱼"
+   }
+  ]
+ },
+ {
+  "name": "Seafood Congee",
+  "ru": "Каша с морепродуктами",
+  "aliases": [],
+  "id": 2010042,
+  "category": "Simple",
+  "kitchen": "Cooking Pot",
+  "level": 2,
+  "quality": "Uncommon",
+  "strength": 45,
+  "effect": null,
+  "effect_chance": null,
+  "sell": 10,
+  "how_to_get": "Chef Level 2 discover",
+  "teacher": null,
+  "description": "This seafood congee is so incredibly tasty, it'll make your eyebrows fall off.",
+  "dish_type": [
+   "Mixed",
+   "Main Dish"
+  ],
+  "taste": [
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010042.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Seafood"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_海鲜"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Grain"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_谷物"
+   }
+  ]
+ },
+ {
+  "name": "Tomato Braised Fish",
+  "ru": "Томатный суп с рыбой",
+  "aliases": [],
+  "id": 2010046,
+  "category": "Simple",
+  "kitchen": "Cooking Pot",
+  "level": 2,
+  "quality": "Uncommon",
+  "strength": 45,
+  "effect": null,
+  "effect_chance": null,
+  "sell": 10,
+  "how_to_get": "Chef Level 2 discover",
+  "teacher": null,
+  "description": "A mouthwatering dish of slow-cooked fish in a tangy-sweet fruit broth.",
+  "dish_type": [
+   "Mixed",
+   "Stir-Fry"
+  ],
+  "taste": [
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010046.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Tomato"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_番茄"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Freshwater Fish"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_淡水鱼"
+   }
+  ]
+ },
+ {
+  "name": "Fruit-Infused Fish Stew",
+  "ru": "Рыба с фруктами в горшочке",
+  "aliases": [],
+  "id": 2010049,
+  "category": "Simple",
+  "kitchen": "Cooking Pot",
+  "level": 3,
+  "quality": "Rare",
+  "strength": 70,
+  "effect": "Angler's Strength I",
+  "effect_chance": 40,
+  "sell": 20,
+  "how_to_get": "Chef Level 3 discover",
+  "teacher": null,
+  "description": "A dish that brings out a refreshingly sweet and tangy flavor by cooking sugary snowy cantaloupe with fish.",
+  "dish_type": [
+   "Mixed",
+   "Stew"
+  ],
+  "taste": [
+   "Sweet"
+  ],
+  "released": true,
+  "icon": "2010049.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Fruit"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_水果"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Fish"
+      ],
+      "quality": "Rare"
+     }
+    ],
+    "expr": "食材_紫色&食材_鱼"
+   }
+  ]
+ },
+ {
+  "name": "Mushroom Soup",
+  "ru": "Грибной суп",
+  "aliases": [],
+  "id": 2010065,
+  "category": "Simple",
+  "kitchen": "Cooking Pot",
+  "level": 1,
+  "quality": "Uncommon",
+  "strength": 30,
+  "effect": null,
+  "effect_chance": null,
+  "sell": 10,
+  "how_to_get": "Chef Level 1 discover",
+  "teacher": null,
+  "description": "A broth made with wild mushrooms, forming the base for an exceptionally rich and savory flavor.",
+  "dish_type": [
+   "Veggie",
+   "Soup"
+  ],
+  "taste": [
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010065.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Mushroom"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_蘑菇"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Mushroom"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_蘑菇"
+   }
+  ]
+ },
+ {
+  "name": "Pineapple Risotto",
+  "ru": "Жареный рис с ананасом",
+  "aliases": [],
+  "id": 2010074,
+  "category": "Simple",
+  "kitchen": "Cooking Pot",
+  "level": 4,
+  "quality": "Rare",
+  "strength": 60,
+  "effect": "Quick Tilling I",
+  "effect_chance": 40,
+  "sell": 20,
+  "how_to_get": "Chef Level 4 discover",
+  "teacher": null,
+  "description": "Sweet, tangy pineapple wrapped around a mound of fragrant rice, plump and golden grain by grain.\nThe sweetness soaks into the rice, and one bite turns into many.",
+  "dish_type": [
+   "Veggie",
+   "Main Dish"
+  ],
+  "taste": [
+   "Sweet"
+  ],
+  "released": true,
+  "icon": "2010074.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Pineapple"
+      ],
+      "quality": "Rare"
+     }
+    ],
+    "expr": "食材_紫色&食材_菠萝"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Grain"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_谷物"
+   }
+  ]
+ },
+ {
+  "name": "Sea Urchin Lobster Bisque",
+  "ru": "Биск из морского ежа и лобстера",
+  "aliases": [],
+  "id": 2010076,
+  "category": "Simple",
+  "kitchen": "Cooking Pot",
+  "level": 2,
+  "quality": "Uncommon",
+  "strength": 40,
+  "effect": null,
+  "effect_chance": null,
+  "sell": 10,
+  "how_to_get": "Chef Level 2 discover",
+  "teacher": null,
+  "description": "A savory seafood dish made by stewing sea urchin and lobster together. Every bowl captures the fresh taste of the ocean.",
+  "dish_type": [
+   "Meat",
+   "Soup"
+  ],
+  "taste": [
+   "Sweet",
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010076.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Sea Urchin (Type)"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_海胆"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Lobster"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_龙虾"
+   }
+  ]
+ },
+ {
+  "name": "Carrot & Meat Stew",
+  "ru": "Тушёное мясо с морковью",
+  "aliases": [],
+  "id": 2010077,
+  "category": "Simple",
+  "kitchen": "Cooking Pot",
+  "level": 4,
+  "quality": "Rare",
+  "strength": 50,
+  "effect": "Mighty Strike I",
+  "effect_chance": 40,
+  "sell": 20,
+  "how_to_get": "Chef Level 4 discover",
+  "teacher": null,
+  "description": "Sweet carrots paired with tender chunks of meat. The texture is just right, making it perfect for all ages.",
+  "dish_type": [
+   "Mixed",
+   "Stew"
+  ],
+  "taste": [
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010077.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Carrot"
+      ],
+      "quality": "Rare"
+     }
+    ],
+    "expr": "食材_紫色&食材_胡萝卜"
+   },
+   {
+    "item": "Meat"
+   }
+  ]
+ },
+ {
+  "name": "Steamed Eggs with Meat Patty",
+  "ru": "Паровой омлет с котлеткой",
+  "aliases": [],
+  "id": 2010091,
+  "category": "Simple",
+  "kitchen": "Cooking Pot",
+  "level": 4,
+  "quality": "Uncommon",
+  "strength": 35,
+  "effect": null,
+  "effect_chance": null,
+  "sell": 10,
+  "how_to_get": "Chef Level 4 discover",
+  "teacher": null,
+  "description": "Silky steamed egg meets a meat patty soaked in broth.\nSavory, smooth, and good for you too!",
+  "dish_type": [
+   "Meat",
+   "Soup"
+  ],
+  "taste": [
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010091.png",
+  "slots": [
+   {
+    "item": "Meat"
+   },
+   {
+    "item": "Egg"
+   }
+  ]
+ },
+ {
+  "name": "Mount Veggie Mash",
+  "ru": "Картофельное пюре с горными овощами",
+  "aliases": [],
+  "id": 2010093,
+  "category": "Simple",
+  "kitchen": "Cooking Pot",
+  "level": 4,
+  "quality": "Rare",
+  "strength": 60,
+  "effect": null,
+  "effect_chance": null,
+  "sell": 20,
+  "how_to_get": "Chef Level 4 discover",
+  "teacher": null,
+  "description": "Creamy potatoes and crisp fresh vegetables come together\nin a smooth, savory bite that melts on your tongue.",
+  "dish_type": [
+   "Veggie",
+   "Main Dish"
+  ],
+  "taste": [
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010093.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Potato"
+      ],
+      "quality": "Rare"
+     }
+    ],
+    "expr": "食材_紫色&食材_土豆"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Vegetable"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_蔬菜"
+   }
+  ]
+ },
+ {
+  "name": "Forager's Salad",
+  "ru": "Эко-салат",
+  "aliases": [],
+  "id": 2010094,
+  "category": "Simple",
+  "kitchen": "Cooking Pot",
+  "level": 1,
+  "quality": "Uncommon",
+  "strength": 35,
+  "effect": null,
+  "effect_chance": null,
+  "sell": 10,
+  "how_to_get": "Chef Level 1 discover",
+  "teacher": null,
+  "description": "Fresh flowers, fruit, and mushrooms tossed into a clean, natural salad.\nSweet, crisp, and light, with no heavy dressing to cover it up.",
+  "dish_type": [
+   "Veggie",
+   "Main Dish"
+  ],
+  "taste": [
+   "Sweet",
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010094.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Fruit"
+      ],
+      "quality": null
+     },
+     {
+      "tags": [
+       "Flower"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_水果|食材_鲜花"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Mushroom"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_蘑菇"
+   }
+  ]
+ },
+ {
+  "name": "Fruity Seafood Laksa",
+  "ru": "Лакса с морепродуктами и свежими фруктами",
+  "aliases": [],
+  "id": 2010096,
+  "category": "Simple",
+  "kitchen": "Cooking Pot",
+  "level": 2,
+  "quality": "Uncommon",
+  "strength": 45,
+  "effect": null,
+  "effect_chance": null,
+  "sell": 10,
+  "how_to_get": "Chef Level 2 discover",
+  "teacher": null,
+  "description": "Fresh fruit and seafood, simmered low and slow into a rich, fragrant pot.\nEvery last drop of freshness stays locked in the broth.",
+  "dish_type": [
+   "Mixed",
+   "Stir-Fry"
+  ],
+  "taste": [
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010096.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Fruit"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_水果"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Seafood"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_海鲜"
+   }
+  ]
+ },
+ {
+  "name": "Dazzling Juice",
+  "ru": "Яркий сок",
+  "aliases": [],
+  "id": 2010100,
+  "category": "Simple",
+  "kitchen": "Blender",
+  "level": 3,
+  "quality": "Uncommon",
+  "strength": 30,
+  "effect": null,
+  "effect_chance": null,
+  "sell": 10,
+  "how_to_get": "Chef Level 3 discover",
+  "teacher": null,
+  "description": "A juice blend of colorful fruits. Layers of flavor mix and clash in the best ways.",
+  "dish_type": [
+   "Drink"
+  ],
+  "taste": [
+   "Sweet"
+  ],
+  "released": true,
+  "icon": "2010100.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Fruit"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_水果"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Fruit"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_水果"
+   }
+  ]
+ },
+ {
+  "name": "Tranquil Fruity Rice Brew",
+  "ru": "Фруктово-рисовое смузи",
+  "aliases": [
+   "Berry Rice Delight"
+  ],
+  "id": 2010102,
+  "category": "Simple",
+  "kitchen": "Blender",
+  "level": 3,
+  "quality": "Uncommon",
+  "strength": 35,
+  "effect": null,
+  "effect_chance": null,
+  "sell": 10,
+  "how_to_get": "Chef Level 3 discover",
+  "teacher": null,
+  "description": "Brewed from Hexia's local special rice and sweet fruits. Its gentle sweetness awakens memories of stepping into Hexia for the first time.",
+  "dish_type": [
+   "Drink"
+  ],
+  "taste": [
+   "Sweet"
+  ],
+  "released": true,
+  "icon": "2010102.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Fruit"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_水果"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Grain"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_谷物"
+   }
+  ]
+ },
+ {
+  "name": "Fruit & Veggie Juice",
+  "ru": "Фруктово-овощной сок",
+  "aliases": [],
+  "id": 2010103,
+  "category": "Simple",
+  "kitchen": "Blender",
+  "level": 3,
+  "quality": "Uncommon",
+  "strength": 35,
+  "effect": null,
+  "effect_chance": null,
+  "sell": 10,
+  "how_to_get": "Chef Level 3 discover",
+  "teacher": null,
+  "description": "A juice of fruits and vegetables infused with sunlight's energy. One can almost visualize the clear skies and clouds that produced these harvests.",
+  "dish_type": [
+   "Drink"
+  ],
+  "taste": [
+   "Sweet"
+  ],
+  "released": true,
+  "icon": "2010103.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Fruit"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_水果"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Vegetable"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_蔬菜"
+   }
+  ]
+ },
+ {
+  "name": "Cloud-Froth Wheat Milk",
+  "ru": "Пшеничное молоко с облачной пенкой",
+  "aliases": [],
+  "id": 2010104,
+  "category": "Simple",
+  "kitchen": "Blender",
+  "level": 4,
+  "quality": "Rare",
+  "strength": 50,
+  "effect": "Quick Tilling I",
+  "effect_chance": 40,
+  "sell": 20,
+  "how_to_get": "Chef Level 4 discover",
+  "teacher": null,
+  "description": "Smooth, creamy wheat milk pressed from fresh grain. Every sip tastes like the bounty of the earth.",
+  "dish_type": [
+   "Drink"
+  ],
+  "taste": [
+   "Sweet"
+  ],
+  "released": true,
+  "icon": "2010104.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Grain"
+      ],
+      "quality": "Rare"
+     }
+    ],
+    "expr": "食材_紫色&食材_谷物"
+   },
+   {
+    "item": "Milk"
+   }
+  ]
+ },
+ {
+  "name": "Veggie Rice Yogurt",
+  "ru": "Рисовый настой с овощами",
+  "aliases": [],
+  "id": 2010108,
+  "category": "Simple",
+  "kitchen": "Blender",
+  "level": 3,
+  "quality": "Uncommon",
+  "strength": 35,
+  "effect": null,
+  "effect_chance": null,
+  "sell": 10,
+  "how_to_get": "Chef Level 3 discover",
+  "teacher": null,
+  "description": "A fermented blend of vegetables and rice that combines the unique flavors of fresh produce with the sweet and tangy notes of rice yogurt.",
+  "dish_type": [
+   "Drink"
+  ],
+  "taste": [
+   "Sweet"
+  ],
+  "released": true,
+  "icon": "2010108.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Rice"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_稻米"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Vegetable"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_蔬菜"
+   }
+  ]
+ },
+ {
+  "name": "Floral Fruit Claypot Milk",
+  "ru": "Цветочно-фруктовое молоко в горшочке",
+  "aliases": [
+   "Flower Fruit Claypot Milk"
+  ],
+  "id": 2010112,
+  "category": "Simple",
+  "kitchen": "Blender",
+  "level": 4,
+  "quality": "Uncommon",
+  "strength": 35,
+  "effect": null,
+  "effect_chance": null,
+  "sell": 10,
+  "how_to_get": "Chef Level 4 discover",
+  "teacher": null,
+  "description": "Fresh from the clay pot, milky and rich, with flower and fruit folded in.\nIt warms your hands and your whole body, just right for autumn and winter.",
+  "dish_type": [
+   "Drink"
+  ],
+  "taste": [
+   "Sweet"
+  ],
+  "released": true,
+  "icon": "2010112.png",
+  "slots": [
+   {
+    "item": "Milk"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Fruit"
+      ],
+      "quality": null
+     },
+     {
+      "tags": [
+       "Flower"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_水果|食材_鲜花"
+   }
+  ]
+ },
+ {
+  "name": "Pinecarrot Blaze",
+  "ru": "Ананасово-морковный микс",
+  "aliases": [],
+  "id": 2010114,
+  "category": "Simple",
+  "kitchen": "Blender",
+  "level": 4,
+  "quality": "Uncommon",
+  "strength": 35,
+  "effect": null,
+  "effect_chance": null,
+  "sell": 10,
+  "how_to_get": "Chef Level 4 discover",
+  "teacher": null,
+  "description": "Pineapple and carrot blended into a bold, bright drink.\nThat fiery color? It's good health, burning right through.",
+  "dish_type": [
+   "Drink"
+  ],
+  "taste": [
+   "Sweet"
+  ],
+  "released": true,
+  "icon": "2010114.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Pineapple"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_菠萝"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Carrot"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_胡萝卜"
+   }
+  ]
+ },
+ {
+  "name": "Fruit-Crusted Baked Fish",
+  "ru": "Хрустящая жареная рыба с фруктами",
+  "aliases": [],
+  "id": 2010300,
+  "category": "Simple",
+  "kitchen": "Oven",
+  "level": 4,
+  "quality": "Rare",
+  "strength": 70,
+  "effect": "Angler's Strength I",
+  "effect_chance": 40,
+  "sell": 20,
+  "how_to_get": "Chef Level 4 discover",
+  "teacher": null,
+  "description": "A simple fish dish, deep-fried and then baked. The fish sizzles with natural oil when cooked to perfection.",
+  "dish_type": [
+   "Mixed",
+   "Grilled Dish"
+  ],
+  "taste": [
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010300.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Fruit"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_水果"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Fish"
+      ],
+      "quality": "Rare"
+     }
+    ],
+    "expr": "食材_紫色&食材_鱼"
+   }
+  ]
+ },
+ {
+  "name": "Pineapple Fish Skewers",
+  "ru": "Рыбный шашлычок с ананасовым дымком",
+  "aliases": [
+   "Pineapple Grilled Fish Skewers"
+  ],
+  "id": 2010302,
+  "category": "Simple",
+  "kitchen": "Oven",
+  "level": 4,
+  "quality": "Uncommon",
+  "strength": 45,
+  "effect": null,
+  "effect_chance": null,
+  "sell": 10,
+  "how_to_get": "Chef Level 4 discover",
+  "teacher": null,
+  "description": "Marinated skewers of cored fruits stuffed with fish meat, grilled until the fish is infused with a light, fruity aroma.",
+  "dish_type": [
+   "Mixed",
+   "Grilled Dish"
+  ],
+  "taste": [
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010302.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Fish"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_鱼"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Pineapple"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_菠萝"
+   }
+  ]
+ },
+ {
+  "name": "Fish Baked Clay Pot Rice",
+  "ru": "Запечённый рис с рыбой",
+  "aliases": [],
+  "id": 2010304,
+  "category": "Simple",
+  "kitchen": "Oven",
+  "level": 4,
+  "quality": "Uncommon",
+  "strength": 45,
+  "effect": null,
+  "effect_chance": null,
+  "sell": 10,
+  "how_to_get": "Chef Level 4 discover",
+  "teacher": null,
+  "description": "Fresh fish covered with marinated, juicy rice. The mixed aroma of rice and fish is completely brought out after the dish is baked to crispy perfection.",
+  "dish_type": [
+   "Mixed",
+   "Main Dish"
+  ],
+  "taste": [
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010304.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Fish"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_鱼"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Grain"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_谷物"
+   }
+  ]
+ },
+ {
+  "name": "Grilled Fish & Veggies",
+  "ru": "Рыба на гриле с овощами",
+  "aliases": [],
+  "id": 2010305,
+  "category": "Simple",
+  "kitchen": "Oven",
+  "level": 4,
+  "quality": "Uncommon",
+  "strength": 45,
+  "effect": null,
+  "effect_chance": null,
+  "sell": 10,
+  "how_to_get": "Chef Level 4 discover",
+  "teacher": null,
+  "description": "A dish of crispy vegetables and succulent roasted fish. It surges across the palate like waves, finishing in a crisp delight.",
+  "dish_type": [
+   "Mixed",
+   "Grilled Dish"
+  ],
+  "taste": [
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010305.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Freshwater Fish"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_淡水鱼"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Vegetable"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_蔬菜"
+   }
+  ]
+ },
+ {
+  "name": "Seafood Clay Pot Rice",
+  "ru": "Запечённый рис с морепродуктами",
+  "aliases": [],
+  "id": 2010309,
+  "category": "Simple",
+  "kitchen": "Oven",
+  "level": 4,
+  "quality": "Rare",
+  "strength": 70,
+  "effect": "Lightfoot I",
+  "effect_chance": 30,
+  "sell": 20,
+  "how_to_get": "Chef Level 4 discover",
+  "teacher": null,
+  "description": "Grains of rice capture the motion of ocean tides as the savory essence rides and transcends the waves.",
+  "dish_type": [
+   "Mixed",
+   "Main Dish"
+  ],
+  "taste": [
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010309.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Seafood"
+      ],
+      "quality": "Rare"
+     }
+    ],
+    "expr": "食材_紫色&食材_海鲜"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Grain"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_谷物"
+   }
+  ]
+ },
+ {
+  "name": "Sizzling Mixed Fruit Skewers",
+  "ru": "Аппетитные фруктовые шашлычки",
+  "aliases": [],
+  "id": 2010311,
+  "category": "Simple",
+  "kitchen": "Oven",
+  "level": 4,
+  "quality": "Uncommon",
+  "strength": 30,
+  "effect": null,
+  "effect_chance": null,
+  "sell": 10,
+  "how_to_get": "Chef Level 4 discover",
+  "teacher": null,
+  "description": "Simple fruit skewers. The deliciously warm fruits leave a lasting delight on the tongue.",
+  "dish_type": [
+   "Veggie",
+   "Grilled Dish"
+  ],
+  "taste": [
+   "Sweet"
+  ],
+  "released": true,
+  "icon": "2010311.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Fruit"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_水果"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Fruit"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_水果"
+   }
+  ]
+ },
+ {
+  "name": "Wheat Cake",
+  "ru": "Пшеничный пирог",
+  "aliases": [],
+  "id": 2010315,
+  "category": "Simple",
+  "kitchen": "Oven",
+  "level": 4,
+  "quality": "Uncommon",
+  "strength": 35,
+  "effect": null,
+  "effect_chance": null,
+  "sell": 10,
+  "how_to_get": "Chef Level 4 discover",
+  "teacher": null,
+  "description": "A simple cake made from wheat. Chew it slowly, and you can taste the subtle sweetness.",
+  "dish_type": [
+   "Dessert"
+  ],
+  "taste": [
+   "Sweet"
+  ],
+  "released": true,
+  "icon": "2010315.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Grain"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_谷物"
+   },
+   {
+    "item": "Egg"
+   }
+  ]
+ },
+ {
+  "name": "Baked Rice Pudding",
+  "ru": "Запечённый рисовый пудинг",
+  "aliases": [],
+  "id": 2010318,
+  "category": "Simple",
+  "kitchen": "Oven",
+  "level": 4,
+  "quality": "Uncommon",
+  "strength": 35,
+  "effect": "Mighty Strike I",
+  "effect_chance": 25,
+  "sell": 10,
+  "how_to_get": "Chef Level 4 discover",
+  "teacher": null,
+  "description": "A pudding made from rice. Sweet and refreshing on the palate.",
+  "dish_type": [
+   "Dessert"
+  ],
+  "taste": [
+   "Sweet"
+  ],
+  "released": true,
+  "icon": "2010318.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Rice"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_稻米"
+   },
+   {
+    "item": "Milk"
+   }
+  ]
+ },
+ {
+  "name": "Tomato Potato Cakes",
+  "ru": "Запечённые картофельные оладьи с помидорами",
+  "aliases": [],
+  "id": 2010324,
+  "category": "Simple",
+  "kitchen": "Oven",
+  "level": 4,
+  "quality": "Uncommon",
+  "strength": 35,
+  "effect": null,
+  "effect_chance": null,
+  "sell": 10,
+  "how_to_get": "Chef Level 4 discover",
+  "teacher": null,
+  "description": "Diced tomatoes and mashed potatoes baked together.\nSweet, tangy, soft, and at their best fresh from the oven.",
+  "dish_type": [
+   "Veggie",
+   "Fried Food"
+  ],
+  "taste": [
+   "Sweet",
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010324.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Potato"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_土豆"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Tomato"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_番茄"
+   }
+  ]
+ },
+ {
+  "name": "Seafood Combo Noodle Soup",
+  "ru": "Рамен с морепродуктами",
+  "aliases": [],
+  "id": 2010501,
+  "category": "Simple",
+  "kitchen": "Cooking Pot",
+  "level": 3,
+  "quality": "Rare",
+  "strength": 70,
+  "effect": "Lightfoot I",
+  "effect_chance": 30,
+  "sell": 20,
+  "how_to_get": "Chef Level 3 discover",
+  "teacher": null,
+  "description": "A simple ramen topped with neatly arranged seafood that looks fresh enough to jump right off the bowl.",
+  "dish_type": [
+   "Mixed",
+   "Main Dish"
+  ],
+  "taste": [
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010501.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Seafood"
+      ],
+      "quality": "Rare"
+     }
+    ],
+    "expr": "食材_紫色&食材_海鲜"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Wheat"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_小麦"
+   }
+  ]
+ },
+ {
+  "name": "Chilled Fruit Noodles",
+  "ru": "Освежающая фруктовая лапша",
+  "aliases": [],
+  "id": 2010503,
+  "category": "Simple",
+  "kitchen": "Cooking Pot",
+  "level": 4,
+  "quality": "Rare",
+  "strength": 60,
+  "effect": "Power Spread I",
+  "effect_chance": 40,
+  "sell": 20,
+  "how_to_get": "Chef Level 4 discover",
+  "teacher": null,
+  "description": "Noodles boiled then quickly cooled in fruity broth, springy to the bite and rich with fruity flavors.",
+  "dish_type": [
+   "Veggie",
+   "Main Dish"
+  ],
+  "taste": [
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010503.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Fruit"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_水果"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Wheat"
+      ],
+      "quality": "Rare"
+     }
+    ],
+    "expr": "食材_紫色&食材_小麦"
+   }
+  ]
+ },
+ {
+  "name": "Four Seasons Soup",
+  "ru": "Фруктово-овощной суп «Четыре сезона»",
+  "aliases": [],
+  "id": 2010504,
+  "category": "Simple",
+  "kitchen": "Cooking Pot",
+  "level": 4,
+  "quality": "Rare",
+  "strength": 50,
+  "effect": "Quick Tilling I",
+  "effect_chance": 40,
+  "sell": 20,
+  "how_to_get": "Chef Level 4 discover",
+  "teacher": null,
+  "description": "A soup made with seasonal fruits and vegetables. Each spoonful is steeped in the essence of the seasons.",
+  "dish_type": [
+   "Veggie",
+   "Soup"
+  ],
+  "taste": [
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010504.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Fruit"
+      ],
+      "quality": "Rare"
+     }
+    ],
+    "expr": "食材_紫色&食材_水果"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Vegetable"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_蔬菜"
+   }
+  ]
+ },
+ {
+  "name": "Spring Noodle Soup",
+  "ru": "Солнечная лапша",
+  "aliases": [],
+  "id": 2010505,
+  "category": "Simple",
+  "kitchen": "Cooking Pot",
+  "level": 3,
+  "quality": "Uncommon",
+  "strength": 40,
+  "effect": null,
+  "effect_chance": null,
+  "sell": 10,
+  "how_to_get": "Chef Level 3 discover",
+  "teacher": null,
+  "description": "A noodle soup made from sun-soaked wheat. The warmth that once touched the fields now comforts your stomach.",
+  "dish_type": [
+   "Veggie",
+   "Main Dish"
+  ],
+  "taste": [
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010505.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Wheat"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_小麦"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Wheat"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_小麦"
+   }
+  ]
+ },
+ {
+  "name": "Veggie Soba",
+  "ru": "Пшеничная лапша с овощами",
+  "aliases": [],
+  "id": 2010507,
+  "category": "Simple",
+  "kitchen": "Cooking Pot",
+  "level": 3,
+  "quality": "Uncommon",
+  "strength": 40,
+  "effect": null,
+  "effect_chance": null,
+  "sell": 10,
+  "how_to_get": "Chef Level 3 discover",
+  "teacher": null,
+  "description": "A simple wheat noodle dish made with vegetables. The vegetable juice tints the noodle strands with a healthy color, low-calorie yet filling.",
+  "dish_type": [
+   "Veggie",
+   "Main Dish"
+  ],
+  "taste": [
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010507.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Wheat"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_小麦"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Vegetable"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_蔬菜"
+   }
+  ]
+ },
+ {
+  "name": "Homestyle Claypot Medley",
+  "ru": "Домашнее ассорти в горшочке",
+  "aliases": [],
+  "id": 2010064,
+  "category": "Freestyle",
+  "kitchen": "Cooking Pot",
+  "level": null,
+  "quality": "Uncommon",
+  "strength": 30,
+  "effect": null,
+  "effect_chance": null,
+  "sell": 10,
+  "how_to_get": "Freestyle Cooking discover (Freestyle unlocks at Chef Level 3)",
+  "teacher": null,
+  "description": "A homestyle claypot dish made with fresh ingredients, brimming with comforting aromas and bringing together the rich flavors and essence of each ingredient.",
+  "dish_type": [
+   "Mixed",
+   "Stew"
+  ],
+  "taste": [
+   "Sweet",
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010064.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Produce"
+      ],
+      "quality": null
+     },
+     {
+      "tags": [
+       "Meat (Type)"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_素菜|食材_荤菜"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Produce"
+      ],
+      "quality": null
+     },
+     {
+      "tags": [
+       "Meat (Type)"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_素菜|食材_荤菜"
+   }
+  ]
+ },
+ {
+  "name": "Rare Claypot Medley",
+  "ru": "Редкое ассорти в горшочке",
+  "aliases": [],
+  "id": 2010066,
+  "category": "Freestyle",
+  "kitchen": "Cooking Pot",
+  "level": null,
+  "quality": "Rare",
+  "strength": 50,
+  "effect": "Angler's Strength I",
+  "effect_chance": 25,
+  "sell": 20,
+  "how_to_get": "Freestyle Cooking discover (Freestyle unlocks at Chef Level 3)",
+  "teacher": null,
+  "description": "A rare claypot stew, simmered with the freshest ingredients.\nWarm and fragrant, it draws the savory flavor and essence out of everything inside.",
+  "dish_type": [
+   "Mixed",
+   "Stew"
+  ],
+  "taste": [
+   "Sweet",
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010066.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Produce"
+      ],
+      "quality": "Rare"
+     },
+     {
+      "tags": [
+       "Meat (Type)"
+      ],
+      "quality": "Rare"
+     }
+    ],
+    "expr": "食材_紫色&食材_素菜|食材_紫色&食材_荤菜"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Produce"
+      ],
+      "quality": null
+     },
+     {
+      "tags": [
+       "Meat (Type)"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_素菜|食材_荤菜"
+   }
+  ]
+ },
+ {
+  "name": "Dreamy Claypot Medley",
+  "ru": "Сказочное рагу-ассорти в горшочке",
+  "aliases": [],
+  "id": 2010067,
+  "category": "Freestyle",
+  "kitchen": "Cooking Pot",
+  "level": null,
+  "quality": "Stellar",
+  "strength": 110,
+  "effect": "Lightfoot II",
+  "effect_chance": 100,
+  "sell": 50,
+  "how_to_get": "Freestyle Cooking discover (Freestyle unlocks at Chef Level 3)",
+  "teacher": null,
+  "description": "A dreamy claypot medley of top-choice ingredients,\nslow-simmered to a rich, savory depth.\nEvery spoonful lands with hearty satisfaction.",
+  "dish_type": [
+   "Mixed",
+   "Stew"
+  ],
+  "taste": [
+   "Sweet",
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010067.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Produce"
+      ],
+      "quality": "Stellar"
+     },
+     {
+      "tags": [
+       "Meat (Type)"
+      ],
+      "quality": "Stellar"
+     }
+    ],
+    "expr": "食材_金色&食材_素菜|食材_金色&食材_荤菜"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Produce"
+      ],
+      "quality": null
+     },
+     {
+      "tags": [
+       "Meat (Type)"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_素菜|食材_荤菜"
+   }
+  ]
+ },
+ {
+  "name": "Homestyle Blend",
+  "ru": "Домашний коктейль",
+  "aliases": [],
+  "id": 2040010,
+  "category": "Freestyle",
+  "kitchen": "Blender",
+  "level": null,
+  "quality": "Uncommon",
+  "strength": 30,
+  "effect": null,
+  "effect_chance": null,
+  "sell": 10,
+  "how_to_get": "Freestyle Cooking discover (Freestyle unlocks at Chef Level 3)",
+  "teacher": null,
+  "description": "A homemade drink built on fresh ingredients.\nMix and match whatever you like, and pour a little nature into your cup.",
+  "dish_type": [
+   "Drink"
+  ],
+  "taste": [
+   "Sweet",
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2040010.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Produce"
+      ],
+      "quality": null
+     },
+     {
+      "tags": [
+       "Meat (Type)"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_素菜|食材_荤菜"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Produce"
+      ],
+      "quality": null
+     },
+     {
+      "tags": [
+       "Meat (Type)"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_素菜|食材_荤菜"
+   }
+  ]
+ },
+ {
+  "name": "Rare Blend",
+  "ru": "Редкий коктейль",
+  "aliases": [],
+  "id": 2040011,
+  "category": "Freestyle",
+  "kitchen": "Blender",
+  "level": null,
+  "quality": "Rare",
+  "strength": 50,
+  "effect": "Mighty Strike I",
+  "effect_chance": 40,
+  "sell": 20,
+  "how_to_get": "Freestyle Cooking discover (Freestyle unlocks at Chef Level 3)",
+  "teacher": null,
+  "description": "A rare drink made with hand-picked fresh ingredients.\nThrow in whatever you like, and it stays healthy no matter what!",
+  "dish_type": [
+   "Drink"
+  ],
+  "taste": [
+   "Sweet",
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2040011.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Produce"
+      ],
+      "quality": "Rare"
+     },
+     {
+      "tags": [
+       "Meat (Type)"
+      ],
+      "quality": "Rare"
+     }
+    ],
+    "expr": "食材_紫色&食材_素菜|食材_紫色&食材_荤菜"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Produce"
+      ],
+      "quality": null
+     },
+     {
+      "tags": [
+       "Meat (Type)"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_素菜|食材_荤菜"
+   }
+  ]
+ },
+ {
+  "name": "Dreamy Blend",
+  "ru": "Сказочный коктейль",
+  "aliases": [],
+  "id": 2040012,
+  "category": "Freestyle",
+  "kitchen": "Blender",
+  "level": null,
+  "quality": "Stellar",
+  "strength": 110,
+  "effect": "Power Spread II",
+  "effect_chance": 100,
+  "sell": 50,
+  "how_to_get": "Freestyle Cooking discover (Freestyle unlocks at Chef Level 3)",
+  "teacher": null,
+  "description": "A dreamy blend made with hand-picked stellar ingredients.\nColors layer like a sweet dream poured into a cup,\nfull-bodied yet always refreshing.",
+  "dish_type": [
+   "Drink"
+  ],
+  "taste": [
+   "Sweet",
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2040012.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Produce"
+      ],
+      "quality": "Stellar"
+     },
+     {
+      "tags": [
+       "Meat (Type)"
+      ],
+      "quality": "Stellar"
+     }
+    ],
+    "expr": "食材_金色&食材_素菜|食材_金色&食材_荤菜"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Produce"
+      ],
+      "quality": null
+     },
+     {
+      "tags": [
+       "Meat (Type)"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_素菜|食材_荤菜"
+   }
+  ]
+ },
+ {
+  "name": "Homestyle Mixed Grill",
+  "ru": "Домашнее барбекю-ассорти",
+  "aliases": [],
+  "id": 2040013,
+  "category": "Freestyle",
+  "kitchen": "Oven",
+  "level": null,
+  "quality": "Uncommon",
+  "strength": 30,
+  "effect": null,
+  "effect_chance": null,
+  "sell": 10,
+  "how_to_get": "Freestyle Cooking discover (Freestyle unlocks at Chef Level 3)",
+  "teacher": null,
+  "description": "A home-style grill built on fresh ingredients, crisp outside and tender inside.\nNothing fancy, but that charred aroma is impossible to resist.",
+  "dish_type": [
+   "Mixed",
+   "Grilled Dish"
+  ],
+  "taste": [
+   "Sweet",
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2040013.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Produce"
+      ],
+      "quality": null
+     },
+     {
+      "tags": [
+       "Meat (Type)"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_素菜|食材_荤菜"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Produce"
+      ],
+      "quality": null
+     },
+     {
+      "tags": [
+       "Meat (Type)"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_素菜|食材_荤菜"
+   }
+  ]
+ },
+ {
+  "name": "Rare Mixed Grill",
+  "ru": "Редкое барбекю-ассорти",
+  "aliases": [],
+  "id": 2040014,
+  "category": "Freestyle",
+  "kitchen": "Oven",
+  "level": null,
+  "quality": "Rare",
+  "strength": 50,
+  "effect": "Angler's Strength I",
+  "effect_chance": 40,
+  "sell": 20,
+  "how_to_get": "Freestyle Cooking discover (Freestyle unlocks at Chef Level 3)",
+  "teacher": null,
+  "description": "A rare grill built on the finest fresh ingredients.\nStraight off the fire and still sizzling!",
+  "dish_type": [
+   "Mixed",
+   "Grilled Dish"
+  ],
+  "taste": [
+   "Sweet",
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2040014.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Produce"
+      ],
+      "quality": "Rare"
+     },
+     {
+      "tags": [
+       "Meat (Type)"
+      ],
+      "quality": "Rare"
+     }
+    ],
+    "expr": "食材_紫色&食材_素菜|食材_紫色&食材_荤菜"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Produce"
+      ],
+      "quality": null
+     },
+     {
+      "tags": [
+       "Meat (Type)"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_素菜|食材_荤菜"
+   }
+  ]
+ },
+ {
+  "name": "Dreamy Mixed Grill",
+  "ru": "Сказочное барбекю-ассорти",
+  "aliases": [],
+  "id": 2040015,
+  "category": "Freestyle",
+  "kitchen": "Oven",
+  "level": null,
+  "quality": "Stellar",
+  "strength": 110,
+  "effect": "Quick Tilling II",
+  "effect_chance": 100,
+  "sell": 50,
+  "how_to_get": "Freestyle Cooking discover (Freestyle unlocks at Chef Level 3)",
+  "teacher": null,
+  "description": "A dreamy mixed grill made with hand-picked stellar ingredients.\nEvery one of them hits its most tempting aroma over the flame,\nstrong enough to smell from a hundred meters away!",
+  "dish_type": [
+   "Mixed",
+   "Grilled Dish"
+  ],
+  "taste": [
+   "Sweet",
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2040015.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Produce"
+      ],
+      "quality": "Stellar"
+     },
+     {
+      "tags": [
+       "Meat (Type)"
+      ],
+      "quality": "Stellar"
+     }
+    ],
+    "expr": "食材_金色&食材_素菜|食材_金色&食材_荤菜"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Produce"
+      ],
+      "quality": null
+     },
+     {
+      "tags": [
+       "Meat (Type)"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_素菜|食材_荤菜"
+   }
+  ]
+ },
+ {
+  "name": "Chromabloom Melon Tea",
+  "ru": "Изысканный цветочный чай с дыней",
+  "aliases": [
+   "Floral Melon Tea"
+  ],
+  "id": 2010025,
+  "category": "Signature",
+  "kitchen": "Cooking Pot",
+  "level": 6,
+  "quality": "Rare",
+  "strength": 70,
+  "effect": "Power Spread I",
+  "effect_chance": 40,
+  "sell": 20,
+  "how_to_get": "Chef Level 6 discover",
+  "teacher": null,
+  "description": "A sweet cantaloupe tea that fills your heart with its fragrant aroma and delightful sweetness.",
+  "dish_type": [
+   "Drink"
+  ],
+  "taste": [
+   "Sweet"
+  ],
+  "released": true,
+  "icon": "2010025.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Melon"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_甜瓜"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Flower"
+      ],
+      "quality": "Rare"
+     }
+    ],
+    "expr": "食材_紫色&食材_鲜花"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Melon"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_甜瓜"
+   }
+  ]
+ },
+ {
+  "name": "Field & Orchard Salad",
+  "ru": "Фруктово-овощной салат",
+  "aliases": [],
+  "id": 2010033,
+  "category": "Signature",
+  "kitchen": "Cooking Pot",
+  "level": 7,
+  "quality": "Uncommon",
+  "strength": 60,
+  "effect": null,
+  "effect_chance": null,
+  "sell": 10,
+  "how_to_get": "Chef Level 7 discover",
+  "teacher": null,
+  "description": "A simple mix of fruits and veggies to keep you hydrated and give your body a natural vitamin boost.",
+  "dish_type": [
+   "Veggie",
+   "Main Dish"
+  ],
+  "taste": [
+   "Sweet",
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010033.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Fruit"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_水果"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Cucumber"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_黄瓜"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Carrot"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_胡萝卜"
+   }
+  ]
+ },
+ {
+  "name": "Jumbo Fish Temaki",
+  "ru": "Большие суши темаки",
+  "aliases": [],
+  "id": 2010035,
+  "category": "Signature",
+  "kitchen": "Cooking Pot",
+  "level": 5,
+  "quality": "Rare",
+  "strength": 90,
+  "effect": "Quick Tilling II",
+  "effect_chance": 40,
+  "sell": 20,
+  "how_to_get": "Chef Level 5 discover",
+  "teacher": null,
+  "description": "A delicate wrap of rice and tender fish meat that offers complete satisfaction in a single bite.",
+  "dish_type": [
+   "Mixed",
+   "Main Dish"
+  ],
+  "taste": [
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010035.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Saltwater Fish"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_海鱼"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Vegetable"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_蔬菜"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Rice"
+      ],
+      "quality": "Rare"
+     }
+    ],
+    "expr": "食材_紫色&食材_稻米"
+   }
+  ]
+ },
+ {
+  "name": "Urchin Shell Steamed Egg",
+  "ru": "Паровой омлет с морским ежом",
+  "aliases": [],
+  "id": 2010040,
+  "category": "Signature",
+  "kitchen": "Cooking Pot",
+  "level": 7,
+  "quality": "Rare",
+  "strength": 70,
+  "effect": "Lightfoot I",
+  "effect_chance": 30,
+  "sell": 20,
+  "how_to_get": "Chef Level 7 discover",
+  "teacher": null,
+  "description": "A dish made with sea urchin and crab. Due to its optimistic implication, it's also known as the \"Land Ho! Special.\"",
+  "dish_type": [
+   "Meat",
+   "Stir-Fry"
+  ],
+  "taste": [
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010040.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Sea Urchin (Type)"
+      ],
+      "quality": "Rare"
+     }
+    ],
+    "expr": "食材_紫色&食材_海胆"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Crab"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_蟹"
+   },
+   {
+    "item": "Egg"
+   }
+  ]
+ },
+ {
+  "name": "Hearty Mixed Stew",
+  "ru": "Сытное рагу",
+  "aliases": [
+   "Braised Hodgepodge"
+  ],
+  "id": 2010043,
+  "category": "Signature",
+  "kitchen": "Cooking Pot",
+  "level": 6,
+  "quality": "Rare",
+  "strength": 70,
+  "effect": "Quick Tilling I",
+  "effect_chance": 40,
+  "sell": 20,
+  "how_to_get": "Chef Level 6 discover",
+  "teacher": null,
+  "description": "A satisfying dish made with generous portions of ingredients that's sure to leave you both content and craving for more!",
+  "dish_type": [
+   "Veggie",
+   "Stir-Fry"
+  ],
+  "taste": [
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010043.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Mushroom"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_蘑菇"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Corn"
+      ],
+      "quality": "Rare"
+     }
+    ],
+    "expr": "食材_紫色&食材_玉米"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Vegetable"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_蔬菜"
+   }
+  ]
+ },
+ {
+  "name": "Crystal Fish Rice",
+  "ru": "Хрустальная рыба с рисом",
+  "aliases": [
+   "Crystal-Glazed Fish with Rice"
+  ],
+  "id": 2010045,
+  "category": "Signature",
+  "kitchen": "Cooking Pot",
+  "level": 5,
+  "quality": "Rare",
+  "strength": 90,
+  "effect": "Angler's Strength II",
+  "effect_chance": 40,
+  "sell": 20,
+  "how_to_get": "Chef Level 5 discover",
+  "teacher": null,
+  "description": "A fish steamed with crystal-like premium grains, sparkling with the vibrant energy of naturally grown food.",
+  "dish_type": [
+   "Mixed",
+   "Main Dish"
+  ],
+  "taste": [
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010045.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Freshwater Fish"
+      ],
+      "quality": "Rare"
+     }
+    ],
+    "expr": "食材_紫色&食材_淡水鱼"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Rice"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_稻米"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Vegetable"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_蔬菜"
+   }
+  ]
+ },
+ {
+  "name": "Dreamy Garden's Bounty Feast",
+  "ru": "Сказочный овощной пир-гурмэ",
+  "aliases": [],
+  "id": 2010047,
+  "category": "Signature",
+  "kitchen": "Cooking Pot",
+  "level": 7,
+  "quality": "Stellar",
+  "strength": 140,
+  "effect": "Quick Tilling II",
+  "effect_chance": 100,
+  "sell": 50,
+  "how_to_get": "Chef Level 7 discover",
+  "teacher": null,
+  "description": "Tender meat filling wrapped in flower-like leafy vegetables. Crisp to the bite and bursting with flavorful juiciness.",
+  "dish_type": [
+   "Veggie",
+   "Stir-Fry"
+  ],
+  "taste": [
+   "Sweet",
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010047.png",
+  "slots": [
+   {
+    "item": "Bamboo Shoot"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Vegetable"
+      ],
+      "quality": "Stellar"
+     }
+    ],
+    "expr": "食材_金色&食材_蔬菜"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Flower"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_鲜花"
+   }
+  ]
+ },
+ {
+  "name": "Floral Melon Pie",
+  "ru": "Цветочно-дынный пирог",
+  "aliases": [],
+  "id": 2010048,
+  "category": "Signature",
+  "kitchen": "Oven",
+  "level": 6,
+  "quality": "Rare",
+  "strength": 70,
+  "effect": "Power Spread I",
+  "effect_chance": 40,
+  "sell": 20,
+  "how_to_get": "Chef Level 6 discover",
+  "teacher": null,
+  "description": "A fruit pie made with melon and wheat. Sweet, tangy, and very filling.",
+  "dish_type": [
+   "Dessert"
+  ],
+  "taste": [
+   "Sweet"
+  ],
+  "released": true,
+  "icon": "2010048.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Melon"
+      ],
+      "quality": "Rare"
+     }
+    ],
+    "expr": "食材_紫色&食材_甜瓜"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Wheat"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_小麦"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Flower"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_鲜花"
+   }
+  ]
+ },
+ {
+  "name": "Simmered Fish and Bamboo Soup",
+  "ru": "Рыбный суп с бамбуком",
+  "aliases": [
+   "Bamboo Infused Fish Soup"
+  ],
+  "id": 2010052,
+  "category": "Signature",
+  "kitchen": "Cooking Pot",
+  "level": 6,
+  "quality": "Rare",
+  "strength": 80,
+  "effect": "Angler's Strength I",
+  "effect_chance": 40,
+  "sell": 20,
+  "how_to_get": "Chef Level 6 discover",
+  "teacher": null,
+  "description": "A fish soup made with bamboo shoots and tender fish. The fish is completely infused with the bamboo's flavorful fragrance.",
+  "dish_type": [
+   "Mixed",
+   "Soup"
+  ],
+  "taste": [
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010052.png",
+  "slots": [
+   {
+    "item": "Bamboo Shoot"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Vegetable"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_蔬菜"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Fish"
+      ],
+      "quality": "Rare"
+     }
+    ],
+    "expr": "食材_紫色&食材_鱼"
+   }
+  ]
+ },
+ {
+  "name": "Shrimp & Fish Tempura",
+  "ru": "Креветки в кляре и жареная рыба",
+  "aliases": [],
+  "id": 2010053,
+  "category": "Signature",
+  "kitchen": "Cooking Pot",
+  "level": 5,
+  "quality": "Rare",
+  "strength": 80,
+  "effect": "Angler's Strength I",
+  "effect_chance": 40,
+  "sell": 20,
+  "how_to_get": "Chef Level 5 discover",
+  "teacher": null,
+  "description": "A rare fried delicacy made with shrimp and fish, wrapped in layer after layer of crispy goodness. Bite into it for layers of crunch and savory flavor!",
+  "dish_type": [
+   "Meat",
+   "Fried Food"
+  ],
+  "taste": [
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010053.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Fish"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_鱼"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Grain"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_谷物"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Shrimp"
+      ],
+      "quality": "Rare"
+     }
+    ],
+    "expr": "食材_紫色&食材_虾"
+   }
+  ]
+ },
+ {
+  "name": "Rare Crab & Spring Bamboo Broth",
+  "ru": "Редкий томлёный суп из краба",
+  "aliases": [],
+  "id": 2010054,
+  "category": "Signature",
+  "kitchen": "Cooking Pot",
+  "level": 6,
+  "quality": "Rare",
+  "strength": 80,
+  "effect": "Mighty Strike I",
+  "effect_chance": 40,
+  "sell": 20,
+  "how_to_get": "Chef Level 6 discover",
+  "teacher": null,
+  "description": "The black crab clings tightly onto everything in front of it, even inside the cooking pot.",
+  "dish_type": [
+   "Mixed",
+   "Soup"
+  ],
+  "taste": [
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010054.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Crab"
+      ],
+      "quality": "Rare"
+     }
+    ],
+    "expr": "食材_紫色&食材_蟹"
+   },
+   {
+    "item": "Bamboo Shoot"
+   },
+   {
+    "item": "Bamboo Shoot"
+   }
+  ]
+ },
+ {
+  "name": "Dreamy Fish Trio",
+  "ru": "Сказочная тарелка морской рыбы",
+  "aliases": [],
+  "id": 2010055,
+  "category": "Signature",
+  "kitchen": "Cooking Pot",
+  "level": 7,
+  "quality": "Stellar",
+  "strength": 130,
+  "effect": "Angler's Strength III",
+  "effect_chance": 100,
+  "sell": 50,
+  "how_to_get": "Chef Level 7 discover",
+  "teacher": null,
+  "description": "A crispy mix of fried phoenix barb and mushrooms. So tasty it's hard to tell which one steals the show.",
+  "dish_type": [
+   "Mixed",
+   "Fried Food"
+  ],
+  "taste": [
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010055.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Saltwater Fish"
+      ],
+      "quality": "Stellar"
+     }
+    ],
+    "expr": "食材_金色&食材_海鱼"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Mushroom"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_蘑菇"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Tomato"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_番茄"
+   }
+  ]
+ },
+ {
+  "name": "Tomato & Bamboo Shoot Borscht",
+  "ru": "Борщ с томатами и бамбуком",
+  "aliases": [
+   "Tomato & Shoot Borscht"
+  ],
+  "id": 2010061,
+  "category": "Signature",
+  "kitchen": "Cooking Pot",
+  "level": 7,
+  "quality": "Rare",
+  "strength": 70,
+  "effect": "Quick Tilling I",
+  "effect_chance": 40,
+  "sell": 20,
+  "how_to_get": "Chef Level 7 discover",
+  "teacher": null,
+  "description": "Just put all the pretty ingredients together. Taste?... Well, who cares when it looks this good!",
+  "dish_type": [
+   "Veggie",
+   "Stew"
+  ],
+  "taste": [
+   "Sweet"
+  ],
+  "released": true,
+  "icon": "2010061.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Tomato"
+      ],
+      "quality": "Rare"
+     }
+    ],
+    "expr": "食材_紫色&食材_番茄"
+   },
+   {
+    "item": "Bamboo Shoot"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Potato"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_土豆"
+   }
+  ]
+ },
+ {
+  "name": "Spicy Smashatouille Rice",
+  "ru": "Острый рис с толчёными баклажанами и помидорами",
+  "aliases": [],
+  "id": 2010078,
+  "category": "Signature",
+  "kitchen": "Cooking Pot",
+  "level": 6,
+  "quality": "Rare",
+  "strength": 70,
+  "effect": "Power Spread I",
+  "effect_chance": 40,
+  "sell": 20,
+  "how_to_get": "Chef Level 6 discover",
+  "teacher": null,
+  "description": "Tender purple eggplants, crisp green peppers, and sweet and tangy tomatoes are simmered into a rich sauce that coats every single grain of rice.",
+  "dish_type": [
+   "Veggie",
+   "Main Dish"
+  ],
+  "taste": [
+   "Sweet"
+  ],
+  "released": true,
+  "icon": "2010078.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Eggplant"
+      ],
+      "quality": "Rare"
+     }
+    ],
+    "expr": "食材_紫色&食材_茄子"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Pepper"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_辣椒"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Rice"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_稻米"
+   }
+  ]
+ },
+ {
+  "name": "Golden Jade Salad",
+  "ru": "Полезный салат с огурцом и авокадо",
+  "aliases": [],
+  "id": 2010079,
+  "category": "Signature",
+  "kitchen": "Cooking Pot",
+  "level": 6,
+  "quality": "Rare",
+  "strength": 80,
+  "effect": "Power Spread I",
+  "effect_chance": 40,
+  "sell": 20,
+  "how_to_get": "Chef Level 6 discover",
+  "teacher": null,
+  "description": "A fresh, light mix of fruits and veggies,\nwith flavor and color in perfect balance.",
+  "dish_type": [
+   "Veggie",
+   "Main Dish"
+  ],
+  "taste": [
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010079.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Tomato"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_番茄"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Cucumber"
+      ],
+      "quality": "Rare"
+     }
+    ],
+    "expr": "食材_紫色&食材_黄瓜"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Cabbage"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_卷心菜"
+   }
+  ]
+ },
+ {
+  "name": "Pitaya Berry Bowl",
+  "ru": "Ягодный боул",
+  "aliases": [],
+  "id": 2010080,
+  "category": "Signature",
+  "kitchen": "Cooking Pot",
+  "level": 7,
+  "quality": "Uncommon",
+  "strength": 50,
+  "effect": "Spreading Joy I",
+  "effect_chance": 50,
+  "sell": 10,
+  "how_to_get": "Chef Level 7 discover",
+  "teacher": null,
+  "description": "A blend of fruits and yogurt.\nGive it a stir as you go. Word is it even helps burn fat.",
+  "dish_type": [
+   "Dessert"
+  ],
+  "taste": [
+   "Sweet"
+  ],
+  "released": true,
+  "icon": "2010080.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Dragon Fruit"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_火龙果"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Blueberry"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_蓝莓"
+   },
+   {
+    "item": "Milk"
+   }
+  ]
+ },
+ {
+  "name": "Chakalaka Clam Chowder",
+  "ru": "Суп-чаудер из морепродуктов",
+  "aliases": [],
+  "id": 2010090,
+  "category": "Signature",
+  "kitchen": "Cooking Pot",
+  "level": 5,
+  "quality": "Rare",
+  "strength": 80,
+  "effect": "Quick Tilling I",
+  "effect_chance": 40,
+  "sell": 20,
+  "how_to_get": "Chef Level 5 discover",
+  "teacher": null,
+  "description": "A shellfish soup with real fire to it.\nOne spoonful and you're swimming in a sun-scorched sea.",
+  "dish_type": [
+   "Mixed",
+   "Soup"
+  ],
+  "taste": [
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010090.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Pepper"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_辣椒"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Vegetable"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_蔬菜"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Shellfish"
+      ],
+      "quality": "Rare"
+     }
+    ],
+    "expr": "食材_紫色&食材_贝类"
+   }
+  ]
+ },
+ {
+  "name": "Spicy Salsa Wrap",
+  "ru": "Острый ролл с сальсой",
+  "aliases": [],
+  "id": 2010092,
+  "category": "Signature",
+  "kitchen": "Cooking Pot",
+  "level": 5,
+  "quality": "Rare",
+  "strength": 70,
+  "effect": "Power Spread I",
+  "effect_chance": 40,
+  "sell": 20,
+  "how_to_get": "Chef Level 5 discover",
+  "teacher": null,
+  "description": "A hearty Taffean wrap, fresh and crisp.\nThat one-of-a-kind pepper makes the whole thing, and it's gotta bring the heat to really hit.",
+  "dish_type": [
+   "Mixed",
+   "Main Dish"
+  ],
+  "taste": [
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010092.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Pepper"
+      ],
+      "quality": "Rare"
+     }
+    ],
+    "expr": "食材_紫色&食材_辣椒"
+   },
+   {
+    "item": "Meat"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Grain"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_谷物"
+   }
+  ]
+ },
+ {
+  "name": "Mille-Feuille Cabbage Pot",
+  "ru": "Бездонный котелок согревающей капустной похлёбки",
+  "aliases": [],
+  "id": 2010095,
+  "category": "Signature",
+  "kitchen": "Cooking Pot",
+  "level": 6,
+  "quality": "Rare",
+  "strength": 60,
+  "effect": "Quick Tilling I",
+  "effect_chance": 40,
+  "sell": 20,
+  "how_to_get": "Chef Level 6 discover",
+  "teacher": null,
+  "description": "A warm stew, slow-simmered with choice cuts of meat and plenty of garlic.\nBut the real star? Cabbage, piled in layer after layer, enough that it never seems to run out.",
+  "dish_type": [
+   "Mixed",
+   "Soup"
+  ],
+  "taste": [
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010095.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Cabbage"
+      ],
+      "quality": "Rare"
+     }
+    ],
+    "expr": "食材_紫色&食材_卷心菜"
+   },
+   {
+    "item": "Meat"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Garlic"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_大蒜"
+   }
+  ]
+ },
+ {
+  "name": "Fruity Wheat Milk",
+  "ru": "Ароматное фруктово-злаковое молоко",
+  "aliases": [],
+  "id": 2010101,
+  "category": "Signature",
+  "kitchen": "Blender",
+  "level": 5,
+  "quality": "Rare",
+  "strength": 60,
+  "effect": "Spreading Joy I",
+  "effect_chance": 50,
+  "sell": 20,
+  "how_to_get": "Chef Level 5 discover",
+  "teacher": null,
+  "description": "A simple juice made from fruit and wheat. It tastes like a golden tide rolling over the tongue.",
+  "dish_type": [
+   "Drink"
+  ],
+  "taste": [
+   "Sweet"
+  ],
+  "released": true,
+  "icon": "2010101.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Fruit"
+      ],
+      "quality": "Rare"
+     }
+    ],
+    "expr": "食材_紫色&食材_水果"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Wheat"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_小麦"
+   },
+   {
+    "item": "Milk"
+   }
+  ]
+ },
+ {
+  "name": "Hexian Rice & Wheat Milk",
+  "ru": "Злаковое молоко Хэся",
+  "aliases": [
+   "Hexian Rice & Wheat Juice"
+  ],
+  "id": 2010105,
+  "category": "Signature",
+  "kitchen": "Blender",
+  "level": 5,
+  "quality": "Uncommon",
+  "strength": 45,
+  "effect": null,
+  "effect_chance": null,
+  "sell": 10,
+  "how_to_get": "Chef Level 5 discover",
+  "teacher": null,
+  "description": "Brewed from Hexia's local rice and wheat. Its rich flavor recalls a countryside ballad.",
+  "dish_type": [
+   "Drink"
+  ],
+  "taste": [
+   "Sweet"
+  ],
+  "released": true,
+  "icon": "2010105.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Wheat"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_小麦"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Rice"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_稻米"
+   },
+   {
+    "item": "Milk"
+   }
+  ]
+ },
+ {
+  "name": "Prime Veggie Wheat Blend",
+  "ru": "Изысканный овощной напиток со злаками",
+  "aliases": [],
+  "id": 2010106,
+  "category": "Signature",
+  "kitchen": "Blender",
+  "level": 5,
+  "quality": "Rare",
+  "strength": 70,
+  "effect": "Power Spread I",
+  "effect_chance": 40,
+  "sell": 20,
+  "how_to_get": "Chef Level 5 discover",
+  "teacher": null,
+  "description": "A fresh juice made with fruits and wheatgrass that somehow leaves you feeling at ease.",
+  "dish_type": [
+   "Drink"
+  ],
+  "taste": [
+   "Sweet"
+  ],
+  "released": true,
+  "icon": "2010106.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Wheat"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_小麦"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Vegetable"
+      ],
+      "quality": "Rare"
+     }
+    ],
+    "expr": "食材_紫色&食材_蔬菜"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Wheat"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_小麦"
+   }
+  ]
+ },
+ {
+  "name": "Hexian Fruity Rice Drink",
+  "ru": "Фруктово-рисовый настой Хэся",
+  "aliases": [],
+  "id": 2010107,
+  "category": "Signature",
+  "kitchen": "Blender",
+  "level": 6,
+  "quality": "Uncommon",
+  "strength": 50,
+  "effect": null,
+  "effect_chance": null,
+  "sell": 10,
+  "how_to_get": "Chef Level 6 discover",
+  "teacher": null,
+  "description": "A sweet glutinous rice brew from Hexia. After a glass... you'll yearn to rest in the fields to the symphony of rustling rice.",
+  "dish_type": [
+   "Drink"
+  ],
+  "taste": [
+   "Sweet"
+  ],
+  "released": true,
+  "icon": "2010107.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Rice"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_稻米"
+   },
+   {
+    "item": "Apple"
+   },
+   {
+    "item": "Plum"
+   }
+  ]
+ },
+ {
+  "name": "Vibrant Veggie Juice",
+  "ru": "Разноцветный овощной сок",
+  "aliases": [],
+  "id": 2010109,
+  "category": "Signature",
+  "kitchen": "Blender",
+  "level": 5,
+  "quality": "Uncommon",
+  "strength": 50,
+  "effect": null,
+  "effect_chance": null,
+  "sell": 10,
+  "how_to_get": "Chef Level 5 discover",
+  "teacher": null,
+  "description": "A soothing beverage made with vegetable extracts. You could call it a gathering of veggie elites.",
+  "dish_type": [
+   "Drink"
+  ],
+  "taste": [
+   "Sweet"
+  ],
+  "released": true,
+  "icon": "2010109.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Red Fruit"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_红色水果"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Green Vegetable"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_绿色蔬菜"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Yellow Fruit"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_黄色水果"
+   }
+  ]
+ },
+ {
+  "name": "Hexian Fruit Blend",
+  "ru": "Фруктовый боул Хэся",
+  "aliases": [],
+  "id": 2010111,
+  "category": "Signature",
+  "kitchen": "Blender",
+  "level": 6,
+  "quality": "Uncommon",
+  "strength": 40,
+  "effect": null,
+  "effect_chance": null,
+  "sell": 10,
+  "how_to_get": "Chef Level 6 discover",
+  "teacher": null,
+  "description": "A juice squeezed from Hexia's specialty fruits.\nSweet, tart, refreshing, and the go-to afternoon pick-me-up for locals.",
+  "dish_type": [
+   "Drink"
+  ],
+  "taste": [
+   "Sweet"
+  ],
+  "released": true,
+  "icon": "2010111.png",
+  "slots": [
+   {
+    "item": "Apple"
+   },
+   {
+    "item": "Plum"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Melon"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_甜瓜"
+   }
+  ]
+ },
+ {
+  "name": "Dragon Fruit & Mango Yogurt",
+  "ru": "Йогурт с питахайей и манго",
+  "aliases": [],
+  "id": 2010113,
+  "category": "Signature",
+  "kitchen": "Blender",
+  "level": 7,
+  "quality": "Rare",
+  "strength": 60,
+  "effect": "Power Spread I",
+  "effect_chance": 40,
+  "sell": 20,
+  "how_to_get": "Chef Level 7 discover",
+  "teacher": null,
+  "description": "Dragon fruit and mango churned into a rich, milky ice cream.\nOne cold scoop and the tropical fruit rushes right at you.",
+  "dish_type": [
+   "Drink"
+  ],
+  "taste": [
+   "Sweet"
+  ],
+  "released": true,
+  "icon": "2010113.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Dragon Fruit"
+      ],
+      "quality": "Rare"
+     }
+    ],
+    "expr": "食材_紫色&食材_火龙果"
+   },
+   {
+    "item": "Mango"
+   },
+   {
+    "item": "Milk"
+   }
+  ]
+ },
+ {
+  "name": "Berry Bloom Milk",
+  "ru": "Цветочно-клубничное молоко",
+  "aliases": [],
+  "id": 2010115,
+  "category": "Signature",
+  "kitchen": "Blender",
+  "level": 6,
+  "quality": "Rare",
+  "strength": 60,
+  "effect": "Spreading Joy I",
+  "effect_chance": 50,
+  "sell": 20,
+  "how_to_get": "Chef Level 6 discover",
+  "teacher": null,
+  "description": "Sweet strawberry and a whisper of flowers,\nblended with rich milk into a drink that lingers. Romance in a cup!",
+  "dish_type": [
+   "Drink"
+  ],
+  "taste": [
+   "Sweet"
+  ],
+  "released": true,
+  "icon": "2010115.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Strawberry"
+      ],
+      "quality": "Rare"
+     }
+    ],
+    "expr": "食材_紫色&食材_草莓"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Flower"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_鲜花"
+   },
+   {
+    "item": "Milk"
+   }
+  ]
+ },
+ {
+  "name": "Taffean Fruit Blend",
+  "ru": "Фруктовый боул Тафиса",
+  "aliases": [],
+  "id": 2010119,
+  "category": "Signature",
+  "kitchen": "Blender",
+  "level": 6,
+  "quality": "Uncommon",
+  "strength": 40,
+  "effect": null,
+  "effect_chance": null,
+  "sell": 10,
+  "how_to_get": "Chef Level 6 discover",
+  "teacher": null,
+  "description": "A cool, refreshing drink made from Taffeh's specialty fruits.\nBursting with fruity aroma, it packs three Taffeh flavors into every sip!",
+  "dish_type": [
+   "Drink"
+  ],
+  "taste": [
+   "Sweet"
+  ],
+  "released": true,
+  "icon": "2010119.png",
+  "slots": [
+   {
+    "item": "Cactus Fruit"
+   },
+   {
+    "item": "Avocado"
+   },
+   {
+    "item": "Mango"
+   }
+  ]
+ },
+ {
+  "name": "Seared Seafood Platter",
+  "ru": "Тарелка морской рыбы и морепродуктов-гриль",
+  "aliases": [],
+  "id": 2010301,
+  "category": "Signature",
+  "kitchen": "Oven",
+  "level": 5,
+  "quality": "Rare",
+  "strength": 80,
+  "effect": "Angler's Strength I",
+  "effect_chance": 40,
+  "sell": 20,
+  "how_to_get": "Chef Level 5 discover",
+  "teacher": null,
+  "description": "Seafood grilled only at searing heat. The raw passion in this dish could boil away an entire ocean.",
+  "dish_type": [
+   "Meat",
+   "Grilled Dish"
+  ],
+  "taste": [
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010301.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Saltwater Fish"
+      ],
+      "quality": "Rare"
+     }
+    ],
+    "expr": "食材_紫色&食材_海鱼"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Shrimp"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_虾"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Shellfish"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_贝类"
+   }
+  ]
+ },
+ {
+  "name": "Fried Fish & Tomato Pizza",
+  "ru": "Пицца с жареной рыбой и помидорами",
+  "aliases": [],
+  "id": 2010303,
+  "category": "Signature",
+  "kitchen": "Oven",
+  "level": 5,
+  "quality": "Uncommon",
+  "strength": 60,
+  "effect": "Angler's Strength I",
+  "effect_chance": 25,
+  "sell": 10,
+  "how_to_get": "Chef Level 5 discover",
+  "teacher": null,
+  "description": "A baked delicacy of wheat dough topped with fish fillet. A popular choice for Starsea Voyages.",
+  "dish_type": [
+   "Mixed",
+   "Main Dish"
+  ],
+  "taste": [
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010303.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Tomato"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_番茄"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Fish"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_鱼"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Wheat"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_小麦"
+   }
+  ]
+ },
+ {
+  "name": "Seaside Skewers",
+  "ru": "Пляжные шашлычки",
+  "aliases": [],
+  "id": 2010307,
+  "category": "Signature",
+  "kitchen": "Oven",
+  "level": 5,
+  "quality": "Rare",
+  "strength": 70,
+  "effect": "Lightfoot I",
+  "effect_chance": 30,
+  "sell": 20,
+  "how_to_get": "Chef Level 5 discover",
+  "teacher": null,
+  "description": "Skewered fruits and seafood, slowly grilled over low heat. The savory flavor mixes with sweet fruit juices to create the perfect taste of summer.",
+  "dish_type": [
+   "Mixed",
+   "Grilled Dish"
+  ],
+  "taste": [
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010307.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Seafood"
+      ],
+      "quality": "Rare"
+     }
+    ],
+    "expr": "食材_紫色&食材_海鲜"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Fruit"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_水果"
+   },
+   {
+    "item": "Meat"
+   }
+  ]
+ },
+ {
+  "name": "Ocean Breeze Pizza",
+  "ru": "Пицца «Морской бриз»",
+  "aliases": [
+   "Sea Breeze Pizza"
+  ],
+  "id": 2010308,
+  "category": "Signature",
+  "kitchen": "Oven",
+  "level": 7,
+  "quality": "Rare",
+  "strength": 110,
+  "effect": "Quick Tilling II",
+  "effect_chance": 40,
+  "sell": 20,
+  "how_to_get": "Chef Level 7 discover",
+  "teacher": null,
+  "description": "A seafood pizza that captures the vigor of the sea breeze, with a hearty flavor to fill you up!",
+  "dish_type": [
+   "Mixed",
+   "Main Dish"
+  ],
+  "taste": [
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010308.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Seafood"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_海鲜"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Vegetable"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_蔬菜"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Wheat"
+      ],
+      "quality": "Rare"
+     }
+    ],
+    "expr": "食材_紫色&食材_小麦"
+   }
+  ]
+ },
+ {
+  "name": "Dreamy Miracle Garlic Lobster",
+  "ru": "Сказочный чесночный чудо-лобстер",
+  "aliases": [],
+  "id": 2010310,
+  "category": "Signature",
+  "kitchen": "Oven",
+  "level": 7,
+  "quality": "Stellar",
+  "strength": 140,
+  "effect": "Lightfoot III",
+  "effect_chance": 100,
+  "sell": 50,
+  "how_to_get": "Chef Level 7 discover",
+  "teacher": null,
+  "description": "A simple roast of vegetables and seafood. Try cooking it outdoors, and let the ocean's flavor permeate the neighborhood!",
+  "dish_type": [
+   "Mixed",
+   "Grilled Dish"
+  ],
+  "taste": [
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010310.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Lobster"
+      ],
+      "quality": "Stellar"
+     }
+    ],
+    "expr": "食材_金色&食材_龙虾"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Vegetable"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_蔬菜"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Garlic"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_大蒜"
+   }
+  ]
+ },
+ {
+  "name": "Strawberry Shortcake",
+  "ru": "Клубничный шорткейк",
+  "aliases": [],
+  "id": 2010312,
+  "category": "Signature",
+  "kitchen": "Oven",
+  "level": 6,
+  "quality": "Uncommon",
+  "strength": 50,
+  "effect": "Spreading Joy I",
+  "effect_chance": 50,
+  "sell": 10,
+  "how_to_get": "Chef Level 6 discover",
+  "teacher": null,
+  "description": "A simple fruit cake, ready to come to the rescue with its sweet flavors at any moment.",
+  "dish_type": [
+   "Dessert"
+  ],
+  "taste": [
+   "Sweet"
+  ],
+  "released": true,
+  "icon": "2010312.png",
+  "slots": [
+   {
+    "item": "Milk"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Wheat"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_小麦"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Strawberry"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_草莓"
+   }
+  ]
+ },
+ {
+  "name": "Mushroom, Fruit & Veggie Skewers",
+  "ru": "Шашлычки из грибов, овощей и фруктов",
+  "aliases": [
+   "Mushroom, Fruit, & Veggie Skewer"
+  ],
+  "id": 2010314,
+  "category": "Signature",
+  "kitchen": "Oven",
+  "level": 5,
+  "quality": "Uncommon",
+  "strength": 40,
+  "effect": null,
+  "effect_chance": null,
+  "sell": 10,
+  "how_to_get": "Chef Level 5 discover",
+  "teacher": null,
+  "description": "Skewers of huddled fruits and vegetables. Their mutual nurturing bond in the fields carried onto the tray.",
+  "dish_type": [
+   "Veggie",
+   "Grilled Dish"
+  ],
+  "taste": [
+   "Sweet"
+  ],
+  "released": true,
+  "icon": "2010314.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Mushroom"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_蘑菇"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Vegetable"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_蔬菜"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Fruit"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_水果"
+   }
+  ]
+ },
+ {
+  "name": "Steamed Rice Cake",
+  "ru": "Ароматный рисовый десерт",
+  "aliases": [],
+  "id": 2010316,
+  "category": "Signature",
+  "kitchen": "Oven",
+  "level": 5,
+  "quality": "Uncommon",
+  "strength": 50,
+  "effect": "Spreading Joy I",
+  "effect_chance": 50,
+  "sell": 10,
+  "how_to_get": "Chef Level 5 discover",
+  "teacher": null,
+  "description": "A rice cake infused with the sweet flavors of Hexia.",
+  "dish_type": [
+   "Dessert"
+  ],
+  "taste": [
+   "Sweet"
+  ],
+  "released": true,
+  "icon": "2010316.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Grain"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_谷物"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Rice"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_稻米"
+   },
+   {
+    "item": "Milk"
+   }
+  ]
+ },
+ {
+  "name": "Garden Fresh Pizza",
+  "ru": "Деревенская овощная пицца",
+  "aliases": [
+   "Rustic Veggie Pizza"
+  ],
+  "id": 2010317,
+  "category": "Signature",
+  "kitchen": "Oven",
+  "level": 6,
+  "quality": "Uncommon",
+  "strength": 60,
+  "effect": "Quick Tilling I",
+  "effect_chance": 25,
+  "sell": 10,
+  "how_to_get": "Chef Level 6 discover",
+  "teacher": null,
+  "description": "A pizza bursting with fresh garden vegetable flavors, offering a unique taste of countryside goodness.",
+  "dish_type": [
+   "Veggie",
+   "Main Dish"
+  ],
+  "taste": [
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010317.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Mushroom"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_蘑菇"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Wheat"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_小麦"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Cucumber"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_黄瓜"
+   }
+  ]
+ },
+ {
+  "name": "Fruity Popcorn",
+  "ru": "Фруктовый попкорн",
+  "aliases": [],
+  "id": 2010325,
+  "category": "Signature",
+  "kitchen": "Oven",
+  "level": 5,
+  "quality": "Uncommon",
+  "strength": 50,
+  "effect": null,
+  "effect_chance": null,
+  "sell": 10,
+  "how_to_get": "Chef Level 5 discover",
+  "teacher": null,
+  "description": "Popcorn popped in fruit juice.\nCrisp in every kernel, fruity in every bite, it's made for movie night.",
+  "dish_type": [
+   "Dessert"
+  ],
+  "taste": [
+   "Sweet"
+  ],
+  "released": true,
+  "icon": "2010325.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Corn"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_玉米"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Red Fruit"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_红色水果"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Yellow Fruit"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_黄色水果"
+   }
+  ]
+ },
+ {
+  "name": "Blueberry Souffle",
+  "ru": "Черничные панкейки со сливками",
+  "aliases": [],
+  "id": 2010327,
+  "category": "Signature",
+  "kitchen": "Oven",
+  "level": 7,
+  "quality": "Rare",
+  "strength": 70,
+  "effect": "Quick Tilling I",
+  "effect_chance": 40,
+  "sell": 20,
+  "how_to_get": "Chef Level 7 discover",
+  "teacher": null,
+  "description": "Soft pancakes, thick cream, and blueberries on top.\nFluffy and rich without weighing you down, and the blueberries take it that much further.",
+  "dish_type": [
+   "Dessert"
+  ],
+  "taste": [
+   "Sweet"
+  ],
+  "released": true,
+  "icon": "2010327.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Blueberry"
+      ],
+      "quality": "Rare"
+     }
+    ],
+    "expr": "食材_紫色&食材_蓝莓"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Wheat"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_小麦"
+   },
+   {
+    "item": "Milk"
+   }
+  ]
+ },
+ {
+  "name": "Crispy Stuffed Eggplant",
+  "ru": "Хрустящие фаршированные баклажаны",
+  "aliases": [],
+  "id": 2010335,
+  "category": "Signature",
+  "kitchen": "Oven",
+  "level": 6,
+  "quality": "Uncommon",
+  "strength": 45,
+  "effect": null,
+  "effect_chance": null,
+  "sell": 10,
+  "how_to_get": "Chef Level 6 discover",
+  "teacher": null,
+  "description": "Eggplant packed with minced meat, coated in starch, and fried until golden.\nA glossy, crispy, savory Hexian classic.",
+  "dish_type": [
+   "Mixed",
+   "Fried Food"
+  ],
+  "taste": [
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010335.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Eggplant"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_茄子"
+   },
+   {
+    "item": "Meat"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Grain"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_谷物"
+   }
+  ]
+ },
+ {
+  "name": "Cream Cheese Garlic Bun",
+  "ru": "Чесночная булочка со взбитым маслом",
+  "aliases": [],
+  "id": 2010336,
+  "category": "Signature",
+  "kitchen": "Oven",
+  "level": 7,
+  "quality": "Rare",
+  "strength": 50,
+  "effect": "Quick Tilling I",
+  "effect_chance": 40,
+  "sell": 20,
+  "how_to_get": "Chef Level 7 discover",
+  "teacher": null,
+  "description": "Rich garlic meets creamy cheese! Enjoy a gooey center and a satisfying crunch in every bite!",
+  "dish_type": [
+   "Dessert"
+  ],
+  "taste": [],
+  "released": true,
+  "icon": "2010336.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Garlic"
+      ],
+      "quality": "Rare"
+     }
+    ],
+    "expr": "食材_紫色&食材_大蒜"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Grain"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_谷物"
+   },
+   {
+    "item": "Milk"
+   }
+  ]
+ },
+ {
+  "name": "Hearty Fish & Veggie Ramen",
+  "ru": "Сытный рамен с рыбой и овощами",
+  "aliases": [],
+  "id": 2010500,
+  "category": "Signature",
+  "kitchen": "Cooking Pot",
+  "level": 5,
+  "quality": "Rare",
+  "strength": 90,
+  "effect": "Quick Tilling II",
+  "effect_chance": 40,
+  "sell": 20,
+  "how_to_get": "Chef Level 5 discover",
+  "teacher": null,
+  "description": "A simple ramen with fish. It almost summons the ocean breeze.",
+  "dish_type": [
+   "Mixed",
+   "Main Dish"
+  ],
+  "taste": [
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010500.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Fish"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_鱼"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Vegetable"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_蔬菜"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Wheat"
+      ],
+      "quality": "Rare"
+     }
+    ],
+    "expr": "食材_紫色&食材_小麦"
+   }
+  ]
+ },
+ {
+  "name": "Spicy Lobster Soup",
+  "ru": "Острый суп с лобстером",
+  "aliases": [],
+  "id": 2010502,
+  "category": "Signature",
+  "kitchen": "Cooking Pot",
+  "level": 6,
+  "quality": "Rare",
+  "strength": 90,
+  "effect": "Lightfoot II",
+  "effect_chance": 30,
+  "sell": 20,
+  "how_to_get": "Chef Level 6 discover",
+  "teacher": null,
+  "description": "Fruits, beaches, and the setting sun — all in one hearty pot of fruity seafood stew!",
+  "dish_type": [
+   "Mixed",
+   "Stew"
+  ],
+  "taste": [
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010502.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Fruit"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_水果"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Pepper"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_辣椒"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Lobster"
+      ],
+      "quality": "Rare"
+     }
+    ],
+    "expr": "食材_紫色&食材_龙虾"
+   }
+  ]
+ },
+ {
+  "name": "Seabreeze Lobster Stew",
+  "ru": "Лобстеровое рагу свежего ветра",
+  "aliases": [
+   "Dreamy Seabreeze Lobster Stew"
+  ],
+  "id": 2010031,
+  "category": "Banquet",
+  "kitchen": "Cooking Pot",
+  "level": 8,
+  "quality": "Rare",
+  "strength": 120,
+  "effect": "Angler's Strength II",
+  "effect_chance": 40,
+  "sell": 20,
+  "how_to_get": "Chef Level 8 discover",
+  "teacher": null,
+  "description": "A simple dish made with select Stellar-quality lobster, fish, and shellfish. One bite, and you'll feel as invigorated as a brisk sea breeze!",
+  "dish_type": [
+   "Meat",
+   "Stew"
+  ],
+  "taste": [
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010031.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Lobster"
+      ],
+      "quality": "Rare"
+     }
+    ],
+    "expr": "食材_紫色&食材_龙虾"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Freshwater Fish"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_淡水鱼"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Shellfish"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_贝类"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Mushroom"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_蘑菇"
+   }
+  ]
+ },
+ {
+  "name": "Dreamy Coast Seafood Feast",
+  "ru": "Сказочное пляжное креветочно-рыбное вок-ассорти",
+  "aliases": [],
+  "id": 2010038,
+  "category": "Banquet",
+  "kitchen": "Cooking Pot",
+  "level": 8,
+  "quality": "Stellar",
+  "strength": 170,
+  "effect": "Lightfoot III",
+  "effect_chance": 100,
+  "sell": 50,
+  "how_to_get": "Chef Level 8 discover",
+  "teacher": null,
+  "description": "A harvest feast packed to the brim! One bite and you're good to go!",
+  "dish_type": [
+   "Mixed",
+   "Stir-Fry"
+  ],
+  "taste": [
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010038.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Shrimp"
+      ],
+      "quality": "Stellar"
+     }
+    ],
+    "expr": "食材_金色&食材_虾"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Fish"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_鱼"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Vegetable"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_蔬菜"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Mushroom"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_蘑菇"
+   }
+  ]
+ },
+ {
+  "name": "Rainbow Fruit Rice Bowl",
+  "ru": "Боул с разноцветным рисом и фруктами",
+  "aliases": [],
+  "id": 2010044,
+  "category": "Banquet",
+  "kitchen": "Cooking Pot",
+  "level": 8,
+  "quality": "Rare",
+  "strength": 110,
+  "effect": "Spreading Joy II",
+  "effect_chance": 80,
+  "sell": 20,
+  "how_to_get": "Chef Level 8 discover",
+  "teacher": null,
+  "description": "This sweet and sour fruit rice bowl is incredibly appetizing, even on the hottest of days.",
+  "dish_type": [
+   "Veggie",
+   "Main Dish"
+  ],
+  "taste": [
+   "Sweet"
+  ],
+  "released": true,
+  "icon": "2010044.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Yellow Fruit"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_黄色水果"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Green Fruit"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_绿色水果"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Red Fruit"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_红色水果"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Grain"
+      ],
+      "quality": "Rare"
+     }
+    ],
+    "expr": "食材_紫色&食材_谷物"
+   }
+  ]
+ },
+ {
+  "name": "Dreamy Ruby & Emerald Fish Feast",
+  "ru": "Сказочное двухцветное большое рыбное ассорти",
+  "aliases": [],
+  "id": 2010050,
+  "category": "Banquet",
+  "kitchen": "Cooking Pot",
+  "level": 8,
+  "quality": "Stellar",
+  "strength": 140,
+  "effect": "Angler's Strength III",
+  "effect_chance": 100,
+  "sell": 50,
+  "how_to_get": "Chef Level 8 discover",
+  "teacher": null,
+  "description": "When the ingredients themselves are already premium delicacies, only a feast like this can do them justice.",
+  "dish_type": [
+   "Mixed",
+   "Stew"
+  ],
+  "taste": [
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010050.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Freshwater Fish"
+      ],
+      "quality": "Stellar"
+     }
+    ],
+    "expr": "食材_金色&食材_淡水鱼"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Green Vegetable"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_绿色蔬菜"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Red Vegetable"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_红色蔬菜"
+   }
+  ]
+ },
+ {
+  "name": "Dreamy Shellfish & Seafood Platter",
+  "ru": "Сказочная тарелка-ассорти морепродуктов и моллюсков",
+  "aliases": [],
+  "id": 2010051,
+  "category": "Banquet",
+  "kitchen": "Oven",
+  "level": 8,
+  "quality": "Stellar",
+  "strength": 170,
+  "effect": "Lightfoot III",
+  "effect_chance": 100,
+  "sell": 50,
+  "how_to_get": "Chef Level 8 discover",
+  "teacher": null,
+  "description": "An extraordinary seafood feast made from the rarest catches and fresh mushrooms — the ultimate celebration of beachcombing bounties.",
+  "dish_type": [
+   "Meat",
+   "Stew"
+  ],
+  "taste": [
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010051.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Lobster"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_龙虾"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Mushroom"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_蘑菇"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Crab"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_蟹"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Shellfish"
+      ],
+      "quality": "Stellar"
+     }
+    ],
+    "expr": "食材_金色&食材_贝类"
+   }
+  ]
+ },
+ {
+  "name": "Granny's Veggie Fried Rice",
+  "ru": "Рис с овощами по бабулиному рецепту",
+  "aliases": [],
+  "id": 2010062,
+  "category": "Banquet",
+  "kitchen": "Cooking Pot",
+  "level": 8,
+  "quality": "Rare",
+  "strength": 110,
+  "effect": "Quick Tilling II",
+  "effect_chance": 40,
+  "sell": 20,
+  "how_to_get": "Chef Level 8 discover",
+  "teacher": null,
+  "description": "A pot of flavorful rice made by stewing various ingredients together.",
+  "dish_type": [
+   "Veggie",
+   "Main Dish"
+  ],
+  "taste": [
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010062.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Carrot"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_胡萝卜"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Tomato"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_番茄"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Cabbage"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_卷心菜"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Grain"
+      ],
+      "quality": "Rare"
+     }
+    ],
+    "expr": "食材_紫色&食材_谷物"
+   }
+  ]
+ },
+ {
+  "name": "Dreamy Fresh-Catch Sushi",
+  "ru": "Сказочные суши со свежей рыбой",
+  "aliases": [],
+  "id": 2010063,
+  "category": "Banquet",
+  "kitchen": "Cooking Pot",
+  "level": 8,
+  "quality": "Stellar",
+  "strength": 180,
+  "effect": "Angler's Strength III",
+  "effect_chance": 100,
+  "sell": 50,
+  "how_to_get": "Chef Level 8 discover",
+  "teacher": null,
+  "description": "One knife is all it takes to bring out the fish's true flavor.",
+  "dish_type": [
+   "Mixed",
+   "Main Dish"
+  ],
+  "taste": [
+   "Sweet",
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010063.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Fish"
+      ],
+      "quality": "Stellar"
+     }
+    ],
+    "expr": "食材_金色&食材_鱼"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Rice"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_稻米"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Rice"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_稻米"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Vegetable"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_蔬菜"
+   }
+  ]
+ },
+ {
+  "name": "Dreamy Urchin Jungle Feast",
+  "ru": "Сказочное ассорти морских ежей",
+  "aliases": [],
+  "id": 2010081,
+  "category": "Banquet",
+  "kitchen": "Cooking Pot",
+  "level": 8,
+  "quality": "Stellar",
+  "strength": 150,
+  "effect": "Lightfoot II",
+  "effect_chance": 100,
+  "sell": 50,
+  "how_to_get": "Chef Level 8 discover",
+  "teacher": null,
+  "description": "Chase that stellar sea urchin through the potato swamp,\ninto a crisp world built of fruits and veggies.\nCome feast on a mouthwatering jungle spread!",
+  "dish_type": [
+   "Mixed",
+   "Main Dish"
+  ],
+  "taste": [
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010081.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Vegetable"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_蔬菜"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Fruit"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_水果"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Potato"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_土豆"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Sea Urchin (Type)"
+      ],
+      "quality": "Stellar"
+     }
+    ],
+    "expr": "食材_金色&食材_海胆"
+   }
+  ]
+ },
+ {
+  "name": "Dreamy Carrot Borscht",
+  "ru": "Сказочный морковный крем-суп",
+  "aliases": [],
+  "id": 2010082,
+  "category": "Banquet",
+  "kitchen": "Cooking Pot",
+  "level": 9,
+  "quality": "Stellar",
+  "strength": 170,
+  "effect": "Quick Tilling III",
+  "effect_chance": 100,
+  "sell": 50,
+  "how_to_get": "Chef Level 9 discover",
+  "teacher": null,
+  "description": "Dreamcrown Carrot gives this stew its soul.\nSweet tomatoes and tender potatoes melt into a rich broth,\nand every spoonful ends on a clean, sweet note of carrot.",
+  "dish_type": [
+   "Mixed",
+   "Soup"
+  ],
+  "taste": [
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010082.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Potato"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_土豆"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Tomato"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_番茄"
+   },
+   {
+    "item": "Meat"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Carrot"
+      ],
+      "quality": "Stellar"
+     }
+    ],
+    "expr": "食材_金色&食材_胡萝卜"
+   }
+  ]
+ },
+ {
+  "name": "Dreamy Eggplant Meatball Feast",
+  "ru": "Сказочные баклажаны с фрикадельками",
+  "aliases": [],
+  "id": 2010083,
+  "category": "Banquet",
+  "kitchen": "Cooking Pot",
+  "level": 9,
+  "quality": "Stellar",
+  "strength": 170,
+  "effect": "Mighty Strike III",
+  "effect_chance": 100,
+  "sell": 50,
+  "how_to_get": "Chef Level 9 discover",
+  "teacher": null,
+  "description": "Stuffed with meat and fried crisp, the eggplant soaks up all that rich, savory goodness.\nAnd a Dreamcrown Eggplant this huge?\nIt's practically begging for plenty of meat and mushrooms!",
+  "dish_type": [
+   "Mixed",
+   "Fried Food"
+  ],
+  "taste": [
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010083.png",
+  "slots": [
+   {
+    "item": "Meat"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Mushroom"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_蘑菇"
+   },
+   {
+    "item": "Bamboo Shoot"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Eggplant"
+      ],
+      "quality": "Stellar"
+     }
+    ],
+    "expr": "食材_金色&食材_茄子"
+   }
+  ]
+ },
+ {
+  "name": "Dreamy Golden Fried Rice",
+  "ru": "Сказочный золотистый жареный рис",
+  "aliases": [],
+  "id": 2010084,
+  "category": "Banquet",
+  "kitchen": "Cooking Pot",
+  "level": 9,
+  "quality": "Stellar",
+  "strength": 170,
+  "effect": "Quick Tilling III",
+  "effect_chance": 100,
+  "sell": 50,
+  "how_to_get": "Chef Level 9 discover",
+  "teacher": null,
+  "description": "Fried rice made with Dreamcrown Rice. The milky-white grains resemble tiny pearls perfectly coated in egg. Every single grain is delightfully fragrant and chewy.",
+  "dish_type": [
+   "Mixed",
+   "Main Dish"
+  ],
+  "taste": [
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010084.png",
+  "slots": [
+   {
+    "item": "Meat"
+   },
+   {
+    "item": "Egg"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Vegetable"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_蔬菜"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Rice"
+      ],
+      "quality": "Stellar"
+     }
+    ],
+    "expr": "食材_金色&食材_稻米"
+   }
+  ]
+ },
+ {
+  "name": "Dreamy Cabbage Spring Rolls",
+  "ru": "Сказочный спринг-ролл с капустой",
+  "aliases": [],
+  "id": 2010085,
+  "category": "Banquet",
+  "kitchen": "Cooking Pot",
+  "level": 9,
+  "quality": "Stellar",
+  "strength": 160,
+  "effect": "Angler's Strength III",
+  "effect_chance": 100,
+  "sell": 50,
+  "how_to_get": "Chef Level 9 discover",
+  "teacher": null,
+  "description": "Roll it all up in a giant Dreamcrown Cabbage,\nlayer after layer of vegetables and meat.\nQuick, tie that spring roll tight before the good stuff spills out!",
+  "dish_type": [
+   "Mixed",
+   "Main Dish"
+  ],
+  "taste": [
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010085.png",
+  "slots": [
+   {
+    "item": "Meat"
+   },
+   {
+    "item": "Meat"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Vegetable"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_蔬菜"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Cabbage"
+      ],
+      "quality": "Stellar"
+     }
+    ],
+    "expr": "食材_金色&食材_卷心菜"
+   }
+  ]
+ },
+ {
+  "name": "Dreamy Volcano Seafood Rice",
+  "ru": "Сказочный рис с чили и морепродуктами",
+  "aliases": [],
+  "id": 2010086,
+  "category": "Banquet",
+  "kitchen": "Cooking Pot",
+  "level": 9,
+  "quality": "Stellar",
+  "strength": 190,
+  "effect": "Power Spread III",
+  "effect_chance": 100,
+  "sell": 50,
+  "how_to_get": "Chef Level 9 discover",
+  "teacher": null,
+  "description": "Toss a Dreamcrown Pepper into the wok\nand stir-fry it into a mouthwatering, nose-tingling, fiery seafood rice!\nThe meeting of ocean flavor and heat gives birth to a blazingly delicious dish.",
+  "dish_type": [
+   "Mixed",
+   "Main Dish"
+  ],
+  "taste": [
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010086.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Seafood"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_海鲜"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Vegetable"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_蔬菜"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Rice"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_稻米"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Pepper"
+      ],
+      "quality": "Stellar"
+     }
+    ],
+    "expr": "食材_金色&食材_辣椒"
+   }
+  ]
+ },
+ {
+  "name": "Dreamy All-in-One Taco",
+  "ru": "Сказочный тако Всё-в-одном",
+  "aliases": [],
+  "id": 2010087,
+  "category": "Banquet",
+  "kitchen": "Cooking Pot",
+  "level": 9,
+  "quality": "Stellar",
+  "strength": 180,
+  "effect": "Lightfoot III",
+  "effect_chance": 100,
+  "sell": 50,
+  "how_to_get": "Chef Level 9 discover",
+  "teacher": null,
+  "description": "Dreamcrown Corn ground into the perfect shell,\nthen piled high with crisp vegetables and savory shrimp.\nWith this much variety, every bite is a whole new experience!",
+  "dish_type": [
+   "Mixed",
+   "Main Dish"
+  ],
+  "taste": [
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010087.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Shrimp"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_虾"
+   },
+   {
+    "item": "Meat"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Vegetable"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_蔬菜"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Corn"
+      ],
+      "quality": "Stellar"
+     }
+    ],
+    "expr": "食材_金色&食材_玉米"
+   }
+  ]
+ },
+ {
+  "name": "Dreamy Light Salad",
+  "ru": "Сказочный освежающий салат",
+  "aliases": [],
+  "id": 2010088,
+  "category": "Banquet",
+  "kitchen": "Cooking Pot",
+  "level": 9,
+  "quality": "Stellar",
+  "strength": 180,
+  "effect": "Power Spread III",
+  "effect_chance": 100,
+  "sell": 50,
+  "how_to_get": "Chef Level 9 discover",
+  "teacher": null,
+  "description": "A fresh salad of Dreamcrown Cucumber and crisp greens in a light dressing.\nOne bite, and that cucumber aroma fills your mouth,\nleaving you refreshed all over.",
+  "dish_type": [
+   "Mixed",
+   "Main Dish"
+  ],
+  "taste": [
+   "Sweet",
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010088.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Pepper"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_辣椒"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Shrimp"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_虾"
+   },
+   {
+    "item": "Egg"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Cucumber"
+      ],
+      "quality": "Stellar"
+     }
+    ],
+    "expr": "食材_金色&食材_黄瓜"
+   }
+  ]
+ },
+ {
+  "name": "Dreamy Chili-Garlic Crab Pot",
+  "ru": "Сказочное острое крабовое рагу с чесноком",
+  "aliases": [],
+  "id": 2010089,
+  "category": "Banquet",
+  "kitchen": "Cooking Pot",
+  "level": 8,
+  "quality": "Stellar",
+  "strength": 190,
+  "effect": "Lightfoot III",
+  "effect_chance": 100,
+  "sell": 50,
+  "how_to_get": "Chef Level 8 discover",
+  "teacher": null,
+  "description": "A stellar crab bobs in the pot,\nsimmering low until the sea itself melts into the broth,\nlending its ocean flavor to that perfect balance of spice and garlic.",
+  "dish_type": [
+   "Mixed",
+   "Stew"
+  ],
+  "taste": [
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010089.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Garlic"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_大蒜"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Pepper"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_辣椒"
+   },
+   {
+    "item": "Meat"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Crab"
+      ],
+      "quality": "Stellar"
+     }
+    ],
+    "expr": "食材_金色&食材_蟹"
+   }
+  ]
+ },
+ {
+  "name": "Dreamy Passionfruit Splash",
+  "ru": "Коктейль со сказочной маракуйей",
+  "aliases": [],
+  "id": 2010116,
+  "category": "Banquet",
+  "kitchen": "Blender",
+  "level": 9,
+  "quality": "Stellar",
+  "strength": 170,
+  "effect": "Power Spread II",
+  "effect_chance": 100,
+  "sell": 50,
+  "how_to_get": "Chef Level 9 discover",
+  "teacher": null,
+  "description": "Juice made from Dreamcrown Passion Fruit. Its sweet and tart flavors dance on your taste buds — an irresistible flavor to be enjoyed cup after cup, overflowing with fruity goodness!",
+  "dish_type": [
+   "Drink"
+  ],
+  "taste": [
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010116.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Blueberry"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_蓝莓"
+   },
+   {
+    "item": "Mango"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Melon"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_甜瓜"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Passion Fruit"
+      ],
+      "quality": "Stellar"
+     }
+    ],
+    "expr": "食材_金色&食材_百香果"
+   }
+  ]
+ },
+ {
+  "name": "Dreamy Melonberry Juice",
+  "ru": "Сказочный дынно-клубничный сок",
+  "aliases": [
+   "Dreamy Sugarberry Juice"
+  ],
+  "id": 2010117,
+  "category": "Banquet",
+  "kitchen": "Blender",
+  "level": 9,
+  "quality": "Stellar",
+  "strength": 170,
+  "effect": "Quick Tilling II",
+  "effect_chance": 100,
+  "sell": 50,
+  "how_to_get": "Chef Level 9 discover",
+  "teacher": null,
+  "description": "A drink juiced from diced Dreamcrown Melon.\nOne sip brings a lively burst of melon and strawberry bits,\nsaid to stir up beautiful, dreamlike memories.",
+  "dish_type": [
+   "Drink"
+  ],
+  "taste": [
+   "Sweet"
+  ],
+  "released": true,
+  "icon": "2010117.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Strawberry"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_草莓"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Blueberry"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_蓝莓"
+   },
+   {
+    "item": "Apple"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Melon"
+      ],
+      "quality": "Stellar"
+     }
+    ],
+    "expr": "食材_金色&食材_甜瓜"
+   }
+  ]
+ },
+ {
+  "name": "Orchard Party No. 1",
+  "ru": "Фруктовое ассорти №1",
+  "aliases": [],
+  "id": 2010118,
+  "category": "Banquet",
+  "kitchen": "Blender",
+  "level": 8,
+  "quality": "Uncommon",
+  "strength": 60,
+  "effect": null,
+  "effect_chance": null,
+  "sell": 10,
+  "how_to_get": "Chef Level 8 discover",
+  "teacher": null,
+  "description": "A sparkling drink made from fresh tree fruit.\nCool, fizzy, and refreshing. Time for an Orchard Party!",
+  "dish_type": [
+   "Drink"
+  ],
+  "taste": [
+   "Sweet"
+  ],
+  "released": true,
+  "icon": "2010118.png",
+  "slots": [
+   {
+    "item": "Mango"
+   },
+   {
+    "item": "Plum"
+   },
+   {
+    "item": "Avocado"
+   },
+   {
+    "item": "Apple"
+   }
+  ]
+ },
+ {
+  "name": "Dreamy Grilled Shrimp with Fruit",
+  "ru": "Сказочные жареные креветки с фруктами",
+  "aliases": [
+   "Grilled Shrimp & Lobster Fruit Platter"
+  ],
+  "id": 2010306,
+  "category": "Banquet",
+  "kitchen": "Oven",
+  "level": 8,
+  "quality": "Stellar",
+  "strength": 140,
+  "effect": "Lightfoot II",
+  "effect_chance": 100,
+  "sell": 50,
+  "how_to_get": "Chef Level 8 discover",
+  "teacher": null,
+  "description": "A whole pot of seafood delights! Onto the baking pan, then into the stomach!",
+  "dish_type": [
+   "Mixed",
+   "Grilled Dish"
+  ],
+  "taste": [
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010306.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Fruit"
+      ],
+      "quality": "Stellar"
+     }
+    ],
+    "expr": "食材_金色&食材_水果"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Shrimp"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_虾"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Shrimp"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_虾"
+   }
+  ]
+ },
+ {
+  "name": "Fruity Rice Cake Trio",
+  "ru": "Трёхцветный фруктово-рисовый пирог",
+  "aliases": [],
+  "id": 2010313,
+  "category": "Banquet",
+  "kitchen": "Oven",
+  "level": 8,
+  "quality": "Rare",
+  "strength": 100,
+  "effect": "Power Spread II",
+  "effect_chance": 40,
+  "sell": 20,
+  "how_to_get": "Chef Level 8 discover",
+  "teacher": null,
+  "description": "A steamed rice cake made with fruit juice. It leaves a subtle sweetness on the tongue.",
+  "dish_type": [
+   "Dessert"
+  ],
+  "taste": [
+   "Sweet"
+  ],
+  "released": true,
+  "icon": "2010313.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Rice"
+      ],
+      "quality": "Rare"
+     }
+    ],
+    "expr": "食材_紫色&食材_稻米"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Green Fruit"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_绿色水果"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Red Fruit"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_红色水果"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Yellow Fruit"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_黄色水果"
+   }
+  ]
+ },
+ {
+  "name": "Tricolor Veggie Rice Bake",
+  "ru": "Трёхцветный запечённый рис с овощами",
+  "aliases": [],
+  "id": 2010319,
+  "category": "Banquet",
+  "kitchen": "Oven",
+  "level": 8,
+  "quality": "Rare",
+  "strength": 110,
+  "effect": "Power Spread II",
+  "effect_chance": 40,
+  "sell": 20,
+  "how_to_get": "Chef Level 8 discover",
+  "teacher": null,
+  "description": "Oven-baked vegetable rice with fresh garden produce, their aromatic harmony fully unleashed.",
+  "dish_type": [
+   "Veggie",
+   "Main Dish"
+  ],
+  "taste": [
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010319.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Grain"
+      ],
+      "quality": "Rare"
+     }
+    ],
+    "expr": "食材_紫色&食材_谷物"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Green Vegetable"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_绿色蔬菜"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Red Vegetable"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_红色蔬菜"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Yellow Vegetable"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_黄色蔬菜"
+   }
+  ]
+ },
+ {
+  "name": "Seasonal Veggie BBQ Party",
+  "ru": "Вегетарианское барбекю-ассорти из сезонных овощей",
+  "aliases": [],
+  "id": 2010320,
+  "category": "Banquet",
+  "kitchen": "Oven",
+  "level": 8,
+  "quality": "Rare",
+  "strength": 100,
+  "effect": "Quick Tilling II",
+  "effect_chance": 40,
+  "sell": 20,
+  "how_to_get": "Chef Level 8 discover",
+  "teacher": null,
+  "description": "Simple roasted vegetables, crisp and pleasant to eat.",
+  "dish_type": [
+   "Veggie",
+   "Grilled Dish"
+  ],
+  "taste": [
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010320.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Potato"
+      ],
+      "quality": "Rare"
+     }
+    ],
+    "expr": "食材_紫色&食材_土豆"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Tomato"
+      ],
+      "quality": "Rare"
+     }
+    ],
+    "expr": "食材_紫色&食材_番茄"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Carrot"
+      ],
+      "quality": "Rare"
+     }
+    ],
+    "expr": "食材_紫色&食材_胡萝卜"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Cucumber"
+      ],
+      "quality": "Rare"
+     }
+    ],
+    "expr": "食材_紫色&食材_黄瓜"
+   }
+  ]
+ },
+ {
+  "name": "Dreamy Strawberry Shortcake",
+  "ru": "Сказочный клубничный шорткейк",
+  "aliases": [],
+  "id": 2010328,
+  "category": "Banquet",
+  "kitchen": "Oven",
+  "level": 9,
+  "quality": "Stellar",
+  "strength": 170,
+  "effect": "Mighty Strike III",
+  "effect_chance": 100,
+  "sell": 50,
+  "how_to_get": "Chef Level 9 discover",
+  "teacher": null,
+  "description": "A double-layered cream cake made with Dreamcrown Strawberries. It tastes just like a dream with its sweet and tart, delightfully soft strawberry flavor!",
+  "dish_type": [
+   "Dessert"
+  ],
+  "taste": [],
+  "released": true,
+  "icon": "2010328.png",
+  "slots": [
+   {
+    "item": "Egg"
+   },
+   {
+    "item": "Milk"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Wheat"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_小麦"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Strawberry"
+      ],
+      "quality": "Stellar"
+     }
+    ],
+    "expr": "食材_金色&食材_草莓"
+   }
+  ]
+ },
+ {
+  "name": "Dreamy Cottage Pie",
+  "ru": "Сказочный хрустящий картофельный пирог",
+  "aliases": [],
+  "id": 2010329,
+  "category": "Banquet",
+  "kitchen": "Oven",
+  "level": 9,
+  "quality": "Stellar",
+  "strength": 180,
+  "effect": "Power Spread III",
+  "effect_chance": 100,
+  "sell": 50,
+  "how_to_get": "Chef Level 9 discover",
+  "teacher": null,
+  "description": "An oversized pie built on Dreamcrown Potatoes.\nThe top roasts to a deep golden crisp, sitting over a juicy meat filling.\nOne scoop straight down, and the satisfaction keeps stacking up!",
+  "dish_type": [
+   "Dessert"
+  ],
+  "taste": [
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010329.png",
+  "slots": [
+   {
+    "item": "Milk"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Grain"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_谷物"
+   },
+   {
+    "item": "Meat"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Potato"
+      ],
+      "quality": "Stellar"
+     }
+    ],
+    "expr": "食材_金色&食材_土豆"
+   }
+  ]
+ },
+ {
+  "name": "Dreamy Pineapple Lava Tart",
+  "ru": "Сказочный ананасовый тарт с кремом",
+  "aliases": [],
+  "id": 2010330,
+  "category": "Banquet",
+  "kitchen": "Oven",
+  "level": 9,
+  "quality": "Stellar",
+  "strength": 180,
+  "effect": "Power Spread III",
+  "effect_chance": 100,
+  "sell": 50,
+  "how_to_get": "Chef Level 9 discover",
+  "teacher": null,
+  "description": "A grain pastry baked flaky enough to crumble at a touch,\ncrowned with roasted Dreamcrown Pineapple.\nCut inside, and a sweet, tangy pineapple lava waits at the center.",
+  "dish_type": [
+   "Dessert"
+  ],
+  "taste": [
+   "Sweet"
+  ],
+  "released": true,
+  "icon": "2010330.png",
+  "slots": [
+   {
+    "item": "Egg"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Wheat"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_小麦"
+   },
+   {
+    "item": "Milk"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Pineapple"
+      ],
+      "quality": "Stellar"
+     }
+    ],
+    "expr": "食材_金色&食材_菠萝"
+   }
+  ]
+ },
+ {
+  "name": "Dreamy Dragon Lava Cake",
+  "ru": "Сказочный фондан с питахайей",
+  "aliases": [],
+  "id": 2010331,
+  "category": "Banquet",
+  "kitchen": "Oven",
+  "level": 9,
+  "quality": "Stellar",
+  "strength": 180,
+  "effect": "Power Spread III",
+  "effect_chance": 100,
+  "sell": 50,
+  "how_to_get": "Chef Level 9 discover",
+  "teacher": null,
+  "description": "A cake hides a thick jam simmered from Dreamcrown Dragon Fruit,\nready to burst at any moment.\nThey say someone cutting into one swore a volcano erupted.",
+  "dish_type": [
+   "Dessert"
+  ],
+  "taste": [
+   "Sweet"
+  ],
+  "released": true,
+  "icon": "2010331.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Wheat"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_小麦"
+   },
+   {
+    "item": "Milk"
+   },
+   {
+    "item": "Egg"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Dragon Fruit"
+      ],
+      "quality": "Stellar"
+     }
+    ],
+    "expr": "食材_金色&食材_火龙果"
+   }
+  ]
+ },
+ {
+  "name": "Dreamy Wheatstack Burger",
+  "ru": "Сказочный слоёный бургер",
+  "aliases": [],
+  "id": 2010332,
+  "category": "Banquet",
+  "kitchen": "Oven",
+  "level": 9,
+  "quality": "Stellar",
+  "strength": 170,
+  "effect": "Power Spread III",
+  "effect_chance": 100,
+  "sell": 50,
+  "how_to_get": "Chef Level 9 discover",
+  "teacher": null,
+  "description": "Layered buns baked from Dreamcrown Wheat,\nstacked with every filling under the sun into one massive burger.\nJuicy, delicious, and a true show of Crown Crop power!",
+  "dish_type": [
+   "Mixed",
+   "Main Dish"
+  ],
+  "taste": [
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010332.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Cabbage"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_卷心菜"
+   },
+   {
+    "item": "Egg"
+   },
+   {
+    "item": "Meat"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Wheat"
+      ],
+      "quality": "Stellar"
+     }
+    ],
+    "expr": "食材_金色&食材_小麦"
+   }
+  ]
+ },
+ {
+  "name": "Dreamy Minced Garlic Seafood Platter",
+  "ru": "Сказочная тарелка-ассорти морепродуктов с чесноком",
+  "aliases": [],
+  "id": 2010333,
+  "category": "Banquet",
+  "kitchen": "Oven",
+  "level": 9,
+  "quality": "Stellar",
+  "strength": 170,
+  "effect": "Lightfoot III",
+  "effect_chance": 100,
+  "sell": 50,
+  "how_to_get": "Chef Level 9 discover",
+  "teacher": null,
+  "description": "Layered with Dreamcrown Garlic,\nthe golden mince pulls the aroma right out of the seafood.\nJuicy through and through, every bite hits like a wave crashing over your tongue.",
+  "dish_type": [
+   "Mixed",
+   "Grilled Dish"
+  ],
+  "taste": [
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010333.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Lobster"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_龙虾"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Seafood"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_海鲜"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Crab"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_蟹"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Garlic"
+      ],
+      "quality": "Stellar"
+     }
+    ],
+    "expr": "食材_金色&食材_大蒜"
+   }
+  ]
+ },
+ {
+  "name": "Dreamy Stargazy Blueberry Pie",
+  "ru": "Сказочный черничный пирог путешественника",
+  "aliases": [],
+  "id": 2010334,
+  "category": "Banquet",
+  "kitchen": "Oven",
+  "level": 9,
+  "quality": "Stellar",
+  "strength": 170,
+  "effect": "Mighty Strike III",
+  "effect_chance": 100,
+  "sell": 50,
+  "how_to_get": "Chef Level 9 discover",
+  "teacher": null,
+  "description": "A pie made with Dreamcrown Blueberries. The crust is savory, while the inside is a sweet and tempting gooey blueberry filling. For some reason, everyone who's tried it wants to recommend it to others.",
+  "dish_type": [
+   "Dessert"
+  ],
+  "taste": [],
+  "released": true,
+  "icon": "2010334.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Fish"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_鱼"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Wheat"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_小麦"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Shellfish"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_贝类"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Blueberry"
+      ],
+      "quality": "Stellar"
+     }
+    ],
+    "expr": "食材_金色&食材_蓝莓"
+   }
+  ]
+ },
+ {
+  "name": "Rice Cake Noodles with Veggies & Mushrooms",
+  "ru": "Рамен с клёцками, овощами и грибами",
+  "aliases": [],
+  "id": 2010506,
+  "category": "Banquet",
+  "kitchen": "Cooking Pot",
+  "level": 8,
+  "quality": "Uncommon",
+  "strength": 80,
+  "effect": "Mighty Strike I",
+  "effect_chance": 25,
+  "sell": 10,
+  "how_to_get": "Chef Level 8 discover",
+  "teacher": null,
+  "description": "Tiny rice cakes with wheat noodle soup — double the carbs, double the satisfaction!",
+  "dish_type": [
+   "Veggie",
+   "Main Dish"
+  ],
+  "taste": [
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010506.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Wheat"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_小麦"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Rice"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_稻米"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Mushroom"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_蘑菇"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Vegetable"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_蔬菜"
+   }
+  ]
+ },
+ {
+  "name": "Dreamy Tomato Noodle Soup",
+  "ru": "Сказочный суп-лапша с помидорами",
+  "aliases": [],
+  "id": 2010508,
+  "category": "Banquet",
+  "kitchen": "Cooking Pot",
+  "level": 9,
+  "quality": "Stellar",
+  "strength": 190,
+  "effect": "Quick Tilling III",
+  "effect_chance": 100,
+  "sell": 50,
+  "how_to_get": "Chef Level 9 discover",
+  "teacher": null,
+  "description": "Noodle soup made with Dreamcrown Tomatoes. Its rich, hearty tomato flavor is sure to work up your appetite with just a single whiff.",
+  "dish_type": [
+   "Veggie",
+   "Main Dish"
+  ],
+  "taste": [
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010508.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Garlic"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_大蒜"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Wheat"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_小麦"
+   },
+   {
+    "item": "Milk"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Tomato"
+      ],
+      "quality": "Stellar"
+     }
+    ],
+    "expr": "食材_金色&食材_番茄"
+   }
+  ]
+ },
+ {
+  "name": "Bamboo Apple Slushie",
+  "ru": "Бамбуково-яблочная гранита",
+  "aliases": [],
+  "id": 2010056,
+  "category": "Secret",
+  "kitchen": "Cooking Pot",
+  "level": null,
+  "quality": "Rare",
+  "strength": 60,
+  "effect": "Mighty Strike I",
+  "effect_chance": 40,
+  "sell": 20,
+  "how_to_get": "Taught by Yunguo (Bond Level 8 / BFF reward; Yunguo's Neighbor Events)",
+  "teacher": "Yunguo",
+  "description": "Yunguo has eighty-one favorite ways of enjoying an apple, and this is only one of them!",
+  "dish_type": [
+   "Dessert"
+  ],
+  "taste": [
+   "Sweet"
+  ],
+  "released": true,
+  "icon": "2010056.png",
+  "slots": [
+   {
+    "item": "Bamboo Shoot"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Fruit"
+      ],
+      "quality": "Rare"
+     }
+    ],
+    "expr": "食材_紫色&食材_水果"
+   }
+  ]
+ },
+ {
+  "name": "Kabuto Rice Bun",
+  "ru": "Рисовая булочка кабуто",
+  "aliases": [],
+  "id": 2010057,
+  "category": "Secret",
+  "kitchen": "Cooking Pot",
+  "level": null,
+  "quality": "Rare",
+  "strength": 80,
+  "effect": "Mighty Strike I",
+  "effect_chance": 40,
+  "sell": 20,
+  "how_to_get": "Taught by Isaki (Bond Level 8 / BFF reward; Isaki's Neighbor Events)",
+  "teacher": "Isaki",
+  "description": "A soft, delicious kabuto-shaped rice bun filled with sweet fruit filling.",
+  "dish_type": [
+   "Dessert"
+  ],
+  "taste": [
+   "Sweet"
+  ],
+  "released": true,
+  "icon": "2010057.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Rice"
+      ],
+      "quality": "Rare"
+     }
+    ],
+    "expr": "食材_紫色&食材_稻米"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Fruit"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_水果"
+   }
+  ]
+ },
+ {
+  "name": "BBQ Meatshrooms",
+  "ru": "Грибное мясо на гриле",
+  "aliases": [],
+  "id": 2010058,
+  "category": "Secret",
+  "kitchen": "Cooking Pot",
+  "level": null,
+  "quality": "Rare",
+  "strength": 90,
+  "effect": "Mighty Strike II",
+  "effect_chance": 40,
+  "sell": 20,
+  "how_to_get": "Taught by Rebella (Bond Level 8 / BFF reward; Rebella's Neighbor Events)",
+  "teacher": "Rebella",
+  "description": "A dish reminiscent of the night market's \"BBQ Megasquid.\" It looks like meat and tastes like...",
+  "dish_type": [
+   "Mixed",
+   "Fried Food"
+  ],
+  "taste": [
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010058.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Mushroom"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_蘑菇"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Seafood"
+      ],
+      "quality": "Rare"
+     }
+    ],
+    "expr": "食材_紫色&食材_海鲜"
+   }
+  ]
+ },
+ {
+  "name": "Caterpillar Fungus Herbal Remedy",
+  "ru": "Тушёный кордицепс",
+  "aliases": [],
+  "id": 2010059,
+  "category": "Secret",
+  "kitchen": "Cooking Pot",
+  "level": null,
+  "quality": "Rare",
+  "strength": 80,
+  "effect": "Power Spread I",
+  "effect_chance": 40,
+  "sell": 20,
+  "how_to_get": "Taught by Dorjelang (Bond Level 8 / BFF reward; Dorjelang's Neighbor Events)",
+  "teacher": "Dorjelang",
+  "description": "It's not the kind of caterpillar you're thinking of, nor the kind of herb...",
+  "dish_type": [
+   "Veggie",
+   "Stew"
+  ],
+  "taste": [
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010059.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Mushroom"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_蘑菇"
+   },
+   {
+    "item": "Bamboo Shoot"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Vegetable"
+      ],
+      "quality": "Rare"
+     }
+    ],
+    "expr": "食材_紫色&食材_蔬菜"
+   }
+  ]
+ },
+ {
+  "name": "Glistening Fruit Pie",
+  "ru": "Пирог с карамелизованными фруктами",
+  "aliases": [],
+  "id": 2010060,
+  "category": "Secret",
+  "kitchen": "Oven",
+  "level": null,
+  "quality": "Rare",
+  "strength": 80,
+  "effect": "Mighty Strike I",
+  "effect_chance": 40,
+  "sell": 20,
+  "how_to_get": "Neighbor Event Reward (petitplanet.wiki: Frostia)",
+  "teacher": "Frostia",
+  "description": "A delicious little cake made with fruit. It's a teatime staple.",
+  "dish_type": [
+   "Dessert"
+  ],
+  "taste": [
+   "Sweet"
+  ],
+  "released": true,
+  "icon": "2010060.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Wheat"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_小麦"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Fruit"
+      ],
+      "quality": "Rare"
+     }
+    ],
+    "expr": "食材_紫色&食材_水果"
+   },
+   {
+    "item": "Milk"
+   }
+  ]
+ },
+ {
+  "name": "Carapulcra Stew",
+  "ru": "Карапулькра",
+  "aliases": [],
+  "id": 2010068,
+  "category": "Secret",
+  "kitchen": "Cooking Pot",
+  "level": null,
+  "quality": "Rare",
+  "strength": 90,
+  "effect": "Quick Tilling II",
+  "effect_chance": 40,
+  "sell": 20,
+  "how_to_get": "Taught by Harpeno (Bond Level 8 / BFF reward; Harpeno's Neighbor Events)",
+  "teacher": "Harpeno",
+  "description": "A secret recipe passed down through Harpeno's family. Dried meats are slow-cooked with red wine and spices into a thick, reddish-brown stew. A true calorie bomb!",
+  "dish_type": [
+   "Meat",
+   "Stew"
+  ],
+  "taste": [
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010068.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Meat (Type)"
+      ],
+      "quality": "Rare"
+     }
+    ],
+    "expr": "食材_紫色&食材_荤菜"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Grain"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_谷物"
+   }
+  ]
+ },
+ {
+  "name": "Waffle Fruit Tea",
+  "ru": "Фруктовый чай с вафлей",
+  "aliases": [],
+  "id": 2010069,
+  "category": "Secret",
+  "kitchen": "Cooking Pot",
+  "level": null,
+  "quality": "Uncommon",
+  "strength": 35,
+  "effect": null,
+  "effect_chance": null,
+  "sell": 10,
+  "how_to_get": "Memo Task Reward: quest 'The Most Important Customer'",
+  "teacher": null,
+  "description": "A crispy waffle cup filled with sweet tea. Take a bite out of the cup for a rich, crunchy treat!",
+  "dish_type": [
+   "Drink"
+  ],
+  "taste": [
+   "Sweet"
+  ],
+  "released": true,
+  "icon": "2010069.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Wheat"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_小麦"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Fruit"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_水果"
+   }
+  ]
+ },
+ {
+  "name": "Spring Revel Dumplings",
+  "ru": "Весенние пельмени",
+  "aliases": [],
+  "id": 2010070,
+  "category": "Secret",
+  "kitchen": "Cooking Pot",
+  "level": null,
+  "quality": "Uncommon",
+  "strength": 60,
+  "effect": null,
+  "effect_chance": null,
+  "sell": 10,
+  "how_to_get": "Event Spring Revel: quest 'Planet Reunion Dinner'",
+  "teacher": null,
+  "description": "A Spring Revel staple dish shaped like a sycee. Take a bite of the sycee and let the festive good luck roll in!",
+  "dish_type": [
+   "Mixed",
+   "Main Dish"
+  ],
+  "taste": [
+   "Savory"
+  ],
+  "released": false,
+  "icon": null,
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Grain"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_谷物"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Fish"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_鱼"
+   }
+  ]
+ },
+ {
+  "name": "Spring Revel Tangyuan",
+  "ru": "Весенние рисовые клёцки",
+  "aliases": [],
+  "id": 2010071,
+  "category": "Secret",
+  "kitchen": "Cooking Pot",
+  "level": null,
+  "quality": "Uncommon",
+  "strength": 50,
+  "effect": null,
+  "effect_chance": null,
+  "sell": 10,
+  "how_to_get": "Event Spring Revel: quest 'Lantern Blessings'",
+  "teacher": null,
+  "description": "A Spring Revel dish made from ground rice flour. Perfectly round and delightfully plump.\nMay life in the new year be as fulfilling and satisfying as a tangyuan!",
+  "dish_type": [
+   "Veggie",
+   "Main Dish"
+  ],
+  "taste": [
+   "Savory"
+  ],
+  "released": false,
+  "icon": null,
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Rice"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_稻米"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Rice"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_稻米"
+   }
+  ]
+ },
+ {
+  "name": "Baa-rilliant Cake",
+  "ru": "Праздничный рисовый бисквит",
+  "aliases": [],
+  "id": 2010072,
+  "category": "Secret",
+  "kitchen": "Cooking Pot",
+  "level": null,
+  "quality": "Uncommon",
+  "strength": 50,
+  "effect": null,
+  "effect_chance": null,
+  "sell": 10,
+  "how_to_get": "Event Spring Revel: quest 'Spring Revel Day 4: Fire Up the Stove'",
+  "teacher": null,
+  "description": "A special Spring Revel dessert made with sticky rice and fruit. Have some baa-rilliant cake for a baa-rilliant Spring Revel!",
+  "dish_type": [
+   "Dessert"
+  ],
+  "taste": [
+   "Sweet"
+  ],
+  "released": true,
+  "icon": null,
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Fruit"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_水果"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Rice"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_稻米"
+   }
+  ]
+ },
+ {
+  "name": "Net Fortune Braised Fish",
+  "ru": "Праздничная уха",
+  "aliases": [],
+  "id": 2010073,
+  "category": "Secret",
+  "kitchen": "Cooking Pot",
+  "level": null,
+  "quality": "Uncommon",
+  "strength": 60,
+  "effect": null,
+  "effect_chance": null,
+  "sell": 10,
+  "how_to_get": "Event Spring Revel: quest 'Planet Reunion Dinner'",
+  "teacher": null,
+  "description": "A Spring Revel dish made with quality fish and vegetables. May the fish bring plenty of fortune for the new year!",
+  "dish_type": [
+   "Mixed",
+   "Soup"
+  ],
+  "taste": [
+   "Savory"
+  ],
+  "released": true,
+  "icon": null,
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Fish"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_鱼"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Rice"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_稻米"
+   }
+  ]
+ },
+ {
+  "name": "Di San Xian",
+  "ru": "Рагу из трёх овощей",
+  "aliases": [],
+  "id": 2010075,
+  "category": "Secret",
+  "kitchen": "Cooking Pot",
+  "level": null,
+  "quality": "Rare",
+  "strength": 80,
+  "effect": "Power Spread I",
+  "effect_chance": 40,
+  "sell": 20,
+  "how_to_get": "Taught by Heyu (Bond Level 8 / BFF reward; Heyu's Neighbor Events)",
+  "teacher": "Heyu",
+  "description": "The \"three flavors\" to taste for the start of summer. A simple home-cooked meal packed with savory, locally grown goodness. The three ingredients are perfectly balanced for a nutritious, wholesome meal.",
+  "dish_type": [
+   "Veggie",
+   "Stir-Fry"
+  ],
+  "taste": [
+   "Sweet",
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010075.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Potato"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_土豆"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Eggplant"
+      ],
+      "quality": "Rare"
+     }
+    ],
+    "expr": "食材_紫色&食材_茄子"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Pepper"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_辣椒"
+   }
+  ]
+ },
+ {
+  "name": "Citrus Peach Bun",
+  "ru": "Персиковая булочка с апельсином",
+  "aliases": [],
+  "id": 2010097,
+  "category": "Secret",
+  "kitchen": "Cooking Pot",
+  "level": null,
+  "quality": "Rare",
+  "strength": 80,
+  "effect": "Power Spread I",
+  "effect_chance": 40,
+  "sell": 20,
+  "how_to_get": "Taught by Manna: reward for 1 win(s) in Manna's QTE special interaction (Neighbor Special Activities)",
+  "teacher": "Manna",
+  "description": "A delicious peach-shaped bun with a sweet orange scent. Take a bite, and your wishes will come true with a little extra zest.",
+  "dish_type": [
+   "Dessert"
+  ],
+  "taste": [
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010097.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Wheat"
+      ],
+      "quality": "Rare"
+     }
+    ],
+    "expr": "食材_紫色&食材_小麦"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Yellow Fruit"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_黄色水果"
+   }
+  ]
+ },
+ {
+  "name": "Pandan Peach Bun",
+  "ru": "Пёстрая персиковая булочка",
+  "aliases": [],
+  "id": 2010098,
+  "category": "Secret",
+  "kitchen": "Cooking Pot",
+  "level": null,
+  "quality": "Rare",
+  "strength": 80,
+  "effect": "Quick Tilling I",
+  "effect_chance": 40,
+  "sell": 20,
+  "how_to_get": "Taught by Manna: reward for 14 win(s) in Manna's QTE special interaction (Neighbor Special Activities)",
+  "teacher": "Manna",
+  "description": "A delicious peach-shaped bun with a fresh herbal scent. Take a bite, and let its refreshing aroma fill your senses.",
+  "dish_type": [
+   "Dessert"
+  ],
+  "taste": [
+   "Sweet"
+  ],
+  "released": true,
+  "icon": "2010098.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Wheat"
+      ],
+      "quality": "Rare"
+     }
+    ],
+    "expr": "食材_紫色&食材_小麦"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Green Fruit"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_绿色水果"
+   }
+  ]
+ },
+ {
+  "name": "Blueberry Peach Bun",
+  "ru": "Персиковая булочка с черникой",
+  "aliases": [],
+  "id": 2010099,
+  "category": "Secret",
+  "kitchen": "Cooking Pot",
+  "level": null,
+  "quality": "Rare",
+  "strength": 80,
+  "effect": "Power Spread I",
+  "effect_chance": 40,
+  "sell": 20,
+  "how_to_get": "Taught by Manna: reward for 30 win(s) in Manna's QTE special interaction (Neighbor Special Activities)",
+  "teacher": "Manna",
+  "description": "A delicious peach-shaped bun with a sweet blueberry scent. Take a bite, and let the sweetness soothe your heart.",
+  "dish_type": [
+   "Dessert"
+  ],
+  "taste": [
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010099.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Wheat"
+      ],
+      "quality": "Rare"
+     }
+    ],
+    "expr": "食材_紫色&食材_小麦"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Blue Fruit"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_蓝色水果"
+   }
+  ]
+ },
+ {
+  "name": "Tidal Wave Yogurt",
+  "ru": "Морской йогурт",
+  "aliases": [],
+  "id": 2010110,
+  "category": "Secret",
+  "kitchen": "Blender",
+  "level": null,
+  "quality": "Rare",
+  "strength": 90,
+  "effect": "Quick Tilling II",
+  "effect_chance": 40,
+  "sell": 20,
+  "how_to_get": "Taught by Nerina (Neighbor Event Reward)",
+  "teacher": "Nerina",
+  "description": "A refreshing blend of fruit and lightly salted yogurt. The heat and thirst of a blazing day wash away like the tide, and if you listen closely, you might hear the waves.",
+  "dish_type": [
+   "Drink"
+  ],
+  "taste": [
+   "Sweet"
+  ],
+  "released": true,
+  "icon": "2010110.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Fruit"
+      ],
+      "quality": "Rare"
+     }
+    ],
+    "expr": "食材_紫色&食材_水果"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Shellfish"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_贝类"
+   }
+  ]
+ },
+ {
+  "name": "Campfire-Grilled Fish",
+  "ru": "Рыба по-походному",
+  "aliases": [],
+  "id": 2010321,
+  "category": "Secret",
+  "kitchen": "Oven",
+  "level": null,
+  "quality": "Rare",
+  "strength": 90,
+  "effect": "Angler's Strength II",
+  "effect_chance": 40,
+  "sell": 20,
+  "how_to_get": "Taught by Msafiri (Bond Level 8 / BFF reward; Msafiri's Neighbor Events)",
+  "teacher": "Msafiri",
+  "description": "A delicious baked fish dish refined after 198 experiments. The heat and timing have been perfected, ready for your enjoyment anytime, anywhere!",
+  "dish_type": [
+   "Meat",
+   "Grilled Dish"
+  ],
+  "taste": [
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2010321.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Fish"
+      ],
+      "quality": "Rare"
+     }
+    ],
+    "expr": "食材_紫色&食材_鱼"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Fish"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_鱼"
+   }
+  ]
+ },
+ {
+  "name": "Cloudlet Cookies",
+  "ru": "Облачное печенье",
+  "aliases": [],
+  "id": 2010322,
+  "category": "Secret",
+  "kitchen": "Oven",
+  "level": null,
+  "quality": "Rare",
+  "strength": 70,
+  "effect": "Spreading Joy II",
+  "effect_chance": 80,
+  "sell": 20,
+  "how_to_get": "Taught by Medowlyn (Bond Level 8 / BFF reward; Medowlyn's Neighbor Events)",
+  "teacher": "Medowlyn",
+  "description": "Cloud-shaped cookies in a soft blue-and-white gradient. Pretty to look at and perfect for taking along on a stroll.",
+  "dish_type": [
+   "Dessert"
+  ],
+  "taste": [
+   "Sweet"
+  ],
+  "released": true,
+  "icon": "2010322.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Wheat"
+      ],
+      "quality": "Rare"
+     }
+    ],
+    "expr": "食材_紫色&食材_小麦"
+   },
+   {
+    "item": "Milk"
+   }
+  ]
+ },
+ {
+  "name": "Fruit Fiesta Donut",
+  "ru": "Фруктовый пончик",
+  "aliases": [],
+  "id": 2010323,
+  "category": "Secret",
+  "kitchen": "Oven",
+  "level": null,
+  "quality": "Rare",
+  "strength": 80,
+  "effect": "Spreading Joy II",
+  "effect_chance": 80,
+  "sell": 20,
+  "how_to_get": "Taught by Tika (Bond Level 8 / BFF reward; Tika's Neighbor Events)",
+  "teacher": "Tika",
+  "description": "Stuffing all that fresh-picked fruit into a donut makes it a delicious idea both on paper and in real life! Just don't eat too many, or you'll get cavities...",
+  "dish_type": [
+   "Dessert"
+  ],
+  "taste": [
+   "Sweet"
+  ],
+  "released": true,
+  "icon": "2010323.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Wheat"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_小麦"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Fruit"
+      ],
+      "quality": "Rare"
+     }
+    ],
+    "expr": "食材_紫色&食材_水果"
+   }
+  ]
+ },
+ {
+  "name": "Crimson Tassel Peach Bun",
+  "ru": "Персиковая булочка «Алая кисть»",
+  "aliases": [],
+  "id": 2010326,
+  "category": "Secret",
+  "kitchen": "Oven",
+  "level": null,
+  "quality": "Rare",
+  "strength": 80,
+  "effect": "Power Spread I",
+  "effect_chance": 40,
+  "sell": 20,
+  "how_to_get": "Taught by Manna (Bond Level 8 / BFF reward; Manna's Neighbor Events)",
+  "teacher": "Manna",
+  "description": "A sweet bun inspired by mythical peaches said to strengthen the body. It looks the part, but captures their essence even better.",
+  "dish_type": [
+   "Dessert"
+  ],
+  "taste": [
+   "Sweet"
+  ],
+  "released": true,
+  "icon": "2010326.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Wheat"
+      ],
+      "quality": "Rare"
+     }
+    ],
+    "expr": "食材_紫色&食材_小麦"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Red Fruit"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_红色水果"
+   }
+  ]
+ },
+ {
+  "name": "Strawberry Mousse Cake",
+  "ru": "Муссовый клубничный торт",
+  "aliases": [],
+  "id": 2010337,
+  "category": "Secret",
+  "kitchen": "Oven",
+  "level": null,
+  "quality": "Rare",
+  "strength": 90,
+  "effect": null,
+  "effect_chance": null,
+  "sell": 20,
+  "how_to_get": "Birthday letter from Elsasani (sent on the player's birthday)",
+  "teacher": "Elsasani",
+  "description": "A birthday cake made with fresh strawberries and whipped cream. May every day bring you the same joy as discovering sweet and tart strawberries hidden in a blanket of white snow!",
+  "dish_type": [
+   "Dessert"
+  ],
+  "taste": [],
+  "released": false,
+  "icon": "2010337.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Strawberry"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_草莓"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Wheat"
+      ],
+      "quality": "Rare"
+     }
+    ],
+    "expr": "食材_紫色&食材_小麦"
+   },
+   {
+    "item": "Milk"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Fruit"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_水果"
+   }
+  ]
+ },
+ {
+  "name": "Sunny Pineapple Cake",
+  "ru": "Торт «Солнечный ананас»",
+  "aliases": [],
+  "id": 2010338,
+  "category": "Secret",
+  "kitchen": "Oven",
+  "level": null,
+  "quality": "Rare",
+  "strength": 90,
+  "effect": null,
+  "effect_chance": null,
+  "sell": 20,
+  "how_to_get": "Birthday letter from Glenn (sent on the player's birthday)",
+  "teacher": "Glenn",
+  "description": "A birthday cake made with pineapple and cheese. Wishing you a bright and sunny mood every day, as sweet as a pineapple!",
+  "dish_type": [
+   "Dessert"
+  ],
+  "taste": [],
+  "released": false,
+  "icon": "2010338.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Pineapple"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_菠萝"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Wheat"
+      ],
+      "quality": "Rare"
+     }
+    ],
+    "expr": "食材_紫色&食材_小麦"
+   },
+   {
+    "item": "Milk"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Fruit"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_水果"
+   }
+  ]
+ },
+ {
+  "name": "Golden Wheat Cake",
+  "ru": "Классический пшеничный пирог",
+  "aliases": [],
+  "id": 2010339,
+  "category": "Secret",
+  "kitchen": "Oven",
+  "level": null,
+  "quality": "Rare",
+  "strength": 90,
+  "effect": null,
+  "effect_chance": null,
+  "sell": 20,
+  "how_to_get": "Birthday letter from Mobai (sent on the player's birthday)",
+  "teacher": "Mobai",
+  "description": "A birthday cake made with nothing but wheat. Wishing you the sunny joy of standing at the edge of a wheat field in warm sunshine every day!",
+  "dish_type": [
+   "Dessert"
+  ],
+  "taste": [],
+  "released": false,
+  "icon": "2010339.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Wheat"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_小麦"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Wheat"
+      ],
+      "quality": "Rare"
+     }
+    ],
+    "expr": "食材_紫色&食材_小麦"
+   },
+   {
+    "item": "Milk"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Fruit"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_水果"
+   }
+  ]
+ },
+ {
+  "name": "Gingerbread Cookie",
+  "ru": "Имбирное печенье",
+  "aliases": [],
+  "id": 2010340,
+  "category": "Secret",
+  "kitchen": "Oven",
+  "level": null,
+  "quality": "Uncommon",
+  "strength": 50,
+  "effect": null,
+  "effect_chance": null,
+  "sell": 10,
+  "how_to_get": "Event Stellar Surprise Day: quest 'Happy Starry Surprise Day'",
+  "teacher": null,
+  "description": "Made with ground ginger for a crisp, comforting treat. The spirit of holiday exchanges is baked right into these cozy cookies.",
+  "dish_type": [
+   "Dessert"
+  ],
+  "taste": [],
+  "released": true,
+  "icon": "2010340.png",
+  "slots": [
+   {
+    "item": "Egg"
+   },
+   {
+    "item": "Milk"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Wheat"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_小麦"
+   }
+  ]
+ },
+ {
+  "name": "Celebration Cake",
+  "ru": "Торт «Праздничный момент»",
+  "aliases": [],
+  "id": 2010341,
+  "category": "Secret",
+  "kitchen": "Oven",
+  "level": null,
+  "quality": "Uncommon",
+  "strength": 50,
+  "effect": null,
+  "effect_chance": null,
+  "sell": 10,
+  "how_to_get": "PuffPost letter 'To Every Special Day' from Loomix Co. (Neighbor Event Reward)",
+  "teacher": null,
+  "description": "A celebration cake of fresh fruit and grain,\nwholesome and gently sweet, never heavy.\nJust right for a day worth celebrating.",
+  "dish_type": [
+   "Dessert"
+  ],
+  "taste": [
+   "Sweet"
+  ],
+  "released": false,
+  "icon": "2010341.png",
+  "slots": [
+   {
+    "alts": [
+     {
+      "tags": [
+       "Fruit"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_水果"
+   },
+   {
+    "alts": [
+     {
+      "tags": [
+       "Grain"
+      ],
+      "quality": null
+     }
+    ],
+    "expr": "食材_谷物"
+   }
+  ]
+ },
+ {
+  "name": "Miracle Feast Stew",
+  "ru": "Рагу в горшочке «Чудесный пир»",
+  "aliases": [],
+  "id": 2040020,
+  "category": "Miracle Feast",
+  "kitchen": null,
+  "level": null,
+  "quality": "Stellar",
+  "strength": 180,
+  "effect": null,
+  "effect_chance": null,
+  "sell": 200,
+  "how_to_get": "Miracle Feast: chance to get instead of any Stew dish (from Chef Level 4; chance grows with chef level and dish cook count)",
+  "teacher": null,
+  "description": "Premium ingredients, miraculous cooking, and tremendous flavor! Meatballs, vegetables, and hearty chunks of meat make for one truly authentic stew. Go ahead and pick out your favorites. Everything in the pot is piping hot.",
+  "dish_type": [
+   "Stew"
+  ],
+  "taste": [
+   "Sweet",
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2040020.png",
+  "slots": []
+ },
+ {
+  "name": "Miracle Feast Mega Skewer",
+  "ru": "Большой шашлык «Чудесный пир»",
+  "aliases": [],
+  "id": 2040021,
+  "category": "Miracle Feast",
+  "kitchen": null,
+  "level": null,
+  "quality": "Stellar",
+  "strength": 180,
+  "effect": null,
+  "effect_chance": null,
+  "sell": 200,
+  "how_to_get": "Miracle Feast: chance to get instead of any Grilled Dish dish (from Chef Level 4; chance grows with chef level and dish cook count)",
+  "teacher": null,
+  "description": "Premium ingredients, miraculous cooking, and tremendous flavor! These mouth-watering skewers are packed with generous chunks of choice meat, veggies, and fruit. They're so incredibly filling that few can finish one in a single sitting.",
+  "dish_type": [
+   "Grilled Dish"
+  ],
+  "taste": [
+   "Sweet",
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2040021.png",
+  "slots": []
+ },
+ {
+  "name": "Miracle Feast Bountiful Rice",
+  "ru": "Рисовая феерия «Чудесный пир»",
+  "aliases": [],
+  "id": 2040022,
+  "category": "Miracle Feast",
+  "kitchen": null,
+  "level": null,
+  "quality": "Stellar",
+  "strength": 180,
+  "effect": null,
+  "effect_chance": null,
+  "sell": 200,
+  "how_to_get": "Miracle Feast: chance to get instead of any Main Dish dish (from Chef Level 4; chance grows with chef level and dish cook count)",
+  "teacher": null,
+  "description": "Premium ingredients, miraculous cooking, and tremendous flavor! A mouth-watering, hearty seafood rice where one bite is pure satisfaction and a luxurious underwater tour for your taste buds.",
+  "dish_type": [
+   "Main Dish"
+  ],
+  "taste": [
+   "Sweet",
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2040022.png",
+  "slots": []
+ },
+ {
+  "name": "Miracle Feast Blazing Stir-Fry",
+  "ru": "Жаркое-вок «Чудесный пир»",
+  "aliases": [],
+  "id": 2040023,
+  "category": "Miracle Feast",
+  "kitchen": null,
+  "level": null,
+  "quality": "Stellar",
+  "strength": 180,
+  "effect": null,
+  "effect_chance": null,
+  "sell": 200,
+  "how_to_get": "Miracle Feast: chance to get instead of any Stir-Fry dish (from Chef Level 4; chance grows with chef level and dish cook count)",
+  "teacher": null,
+  "description": "Premium ingredients, miraculous cooking, and tremendous flavor! Made with the freshest seafood and vegetables. Whether fried, braised, or boiled, every dish is a delight.",
+  "dish_type": [
+   "Stir-Fry"
+  ],
+  "taste": [
+   "Sweet",
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2040023.png",
+  "slots": []
+ },
+ {
+  "name": "Miracle Feast Dessert Tower",
+  "ru": "Пирожное-пирамида «Чудесный пир»",
+  "aliases": [],
+  "id": 2040024,
+  "category": "Miracle Feast",
+  "kitchen": null,
+  "level": null,
+  "quality": "Stellar",
+  "strength": 180,
+  "effect": null,
+  "effect_chance": null,
+  "sell": 200,
+  "how_to_get": "Miracle Feast: chance to get instead of any Dessert dish (from Chef Level 4; chance grows with chef level and dish cook count)",
+  "teacher": null,
+  "description": "Premium ingredients, miraculous cooking, and tremendous flavor! Beneath its exquisite exterior of refined flour, quality fruit, and cheese, lies an even more fabulous taste.",
+  "dish_type": [
+   "Dessert"
+  ],
+  "taste": [
+   "Sweet",
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2040024.png",
+  "slots": []
+ },
+ {
+  "name": "Miracle Feast Claypot Soup",
+  "ru": "Суп в горшочке «Чудесный пир»",
+  "aliases": [],
+  "id": 2040025,
+  "category": "Miracle Feast",
+  "kitchen": null,
+  "level": null,
+  "quality": "Stellar",
+  "strength": 180,
+  "effect": null,
+  "effect_chance": null,
+  "sell": 200,
+  "how_to_get": "Miracle Feast: chance to get instead of any Soup dish (from Chef Level 4; chance grows with chef level and dish cook count)",
+  "teacher": null,
+  "description": "Premium ingredients, miraculous cooking, and tremendous flavor! The rich essence of slow-simmered vegetables and meat comes together in a mouthwatering, savory broth.",
+  "dish_type": [
+   "Soup"
+  ],
+  "taste": [
+   "Sweet",
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2040025.png",
+  "slots": []
+ },
+ {
+  "name": "Miracle Feast Golden Fry Bowl",
+  "ru": "Большое ассорти фри «Чудесный пир»",
+  "aliases": [],
+  "id": 2040026,
+  "category": "Miracle Feast",
+  "kitchen": null,
+  "level": null,
+  "quality": "Stellar",
+  "strength": 180,
+  "effect": null,
+  "effect_chance": null,
+  "sell": 200,
+  "how_to_get": "Miracle Feast: chance to get instead of any Fried Food dish (from Chef Level 4; chance grows with chef level and dish cook count)",
+  "teacher": null,
+  "description": "Premium ingredients, miraculous cooking, and tremendous flavor! Seafood and tubers are fried to a golden crisp and combined into a deliciously crunchy energy bomb!",
+  "dish_type": [
+   "Fried Food"
+  ],
+  "taste": [
+   "Sweet",
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2040026.png",
+  "slots": []
+ },
+ {
+  "name": "Miracle Feast Barrel Punch",
+  "ru": "Бочонок с напитками «Чудесный пир»",
+  "aliases": [],
+  "id": 2040027,
+  "category": "Miracle Feast",
+  "kitchen": null,
+  "level": null,
+  "quality": "Stellar",
+  "strength": 180,
+  "effect": null,
+  "effect_chance": null,
+  "sell": 200,
+  "how_to_get": "Miracle Feast: chance to get instead of any Drink dish (from Chef Level 4; chance grows with chef level and dish cook count)",
+  "teacher": null,
+  "description": "Premium ingredients, miraculous cooking, and JUMBO deliciousness!\nA giant barrel full of punch, made from a blend of various fruits.\nA party essential. Share the sweetness with your friends!",
+  "dish_type": [
+   "Drink"
+  ],
+  "taste": [
+   "Sweet",
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2040027.png",
+  "slots": []
+ },
+ {
+  "name": "Expired Food",
+  "ru": "Просроченная еда",
+  "aliases": [],
+  "id": 2040002,
+  "category": "Mysterious",
+  "kitchen": null,
+  "level": null,
+  "quality": null,
+  "strength": 10,
+  "effect": null,
+  "effect_chance": null,
+  "sell": 10,
+  "how_to_get": "Spoiled dish: any dish turns into this after its keep time runs out",
+  "teacher": null,
+  "description": "This dish is incredible! Let me finish it first, then I'll tell you just how amazing it is!",
+  "dish_type": [],
+  "taste": [
+   "Sweet",
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2040002.png",
+  "slots": []
+ },
+ {
+  "name": "Mysterious Tea",
+  "ru": "Таинственный чай",
+  "aliases": [],
+  "id": 2040000,
+  "category": "Mysterious",
+  "kitchen": null,
+  "level": null,
+  "quality": null,
+  "strength": 10,
+  "effect": null,
+  "effect_chance": null,
+  "sell": 10,
+  "how_to_get": "Failed cooking result (wrong/invalid ingredient combination)",
+  "teacher": null,
+  "description": "There's something mysterious about it... Can it even be called tea?",
+  "dish_type": [
+   "Mysterious"
+  ],
+  "taste": [
+   "Sweet",
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2040000.png",
+  "slots": []
+ },
+ {
+  "name": "Mysterious Dish",
+  "ru": "Таинственное блюдо",
+  "aliases": [],
+  "id": 2040001,
+  "category": "Mysterious",
+  "kitchen": "Cooking Pot",
+  "level": null,
+  "quality": null,
+  "strength": 10,
+  "effect": "Mysterious Flavor",
+  "effect_chance": 100,
+  "sell": 10,
+  "how_to_get": "Failed cooking result (wrong/invalid ingredient combination)",
+  "teacher": null,
+  "description": "There's something mysterious about it... Can it even be called a dish?",
+  "dish_type": [
+   "Mysterious"
+  ],
+  "taste": [
+   "Sweet",
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2040001.png",
+  "slots": []
+ },
+ {
+  "name": "Mysterious Juice",
+  "ru": "Таинственный напиток",
+  "aliases": [],
+  "id": 2040003,
+  "category": "Mysterious",
+  "kitchen": "Blender",
+  "level": null,
+  "quality": null,
+  "strength": 10,
+  "effect": "Mysterious Flavor",
+  "effect_chance": 100,
+  "sell": 10,
+  "how_to_get": "Failed cooking result (wrong/invalid ingredient combination)",
+  "teacher": null,
+  "description": "There's something mysterious about it... Can it even be called juice?",
+  "dish_type": [
+   "Mysterious"
+  ],
+  "taste": [
+   "Sweet",
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2040003.png",
+  "slots": []
+ },
+ {
+  "name": "Mysterious Baked Treat",
+  "ru": "Таинственная выпечка",
+  "aliases": [],
+  "id": 2040004,
+  "category": "Mysterious",
+  "kitchen": "Oven",
+  "level": null,
+  "quality": null,
+  "strength": 10,
+  "effect": "Mysterious Flavor",
+  "effect_chance": 100,
+  "sell": 10,
+  "how_to_get": "Failed cooking result (wrong/invalid ingredient combination)",
+  "teacher": null,
+  "description": "There's something mysterious about it... Can it even be called a dish?",
+  "dish_type": [
+   "Mysterious"
+  ],
+  "taste": [
+   "Sweet",
+   "Savory"
+  ],
+  "released": true,
+  "icon": "2040004.png",
+  "slots": []
+ }
+]
