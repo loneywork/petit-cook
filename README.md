@@ -12,6 +12,7 @@
 - **«Что приготовить»** — блюда, на которые хватает продуктов (с точными требованиями к качеству ингредиентов), и блюда, где не хватает одного продукта. Кнопка **«Собрать меню»** составляет план на весь инвентарь, чтобы блюда не делили продукты между собой. «✓ Готово» вычитает ингредиенты.
 - **«Все рецепты»** — поиск по всем 166 блюдам, включая закрытые: состав, сила, эффект и **где взять рецепт** (уровень готовки, сосед на 8 уровне дружбы, письмо на день рождения, событие…). Можно отмечать рецепты, которые уже есть в твоей книге.
 - **«Разбор»** — по каждому предмету совет: подарить, приготовить, оставить для мастерской, продать или в компостер, с ценой у Гленна.
+- **«Одежда»** — вставь скриншот вкладки «Одежда»: программа покажет, что можно сдать в «Автомат переработки» «Соседского гардероба» и за сколько соседских имидж-монет, у каких вещей есть версия для соседей и кому она подойдёт по размеру, и сколько ещё нужно нарядов, чтобы автомат открылся.
 - **«Компостер»** — подбирает партию под нужное удобрение («Крупноплод», «Суперкачество», «Суперскорость») по модели из файлов игры: пороги бонусов, число мешков и время для твоего уровня фермерства.
 - **«Подарки»** — план на сегодня: каждому соседу лучший подарок из того, что у тебя есть или можно приготовить, именинники первыми; плюс кто что обожает, любит и не любит.
 - Названия — **официальные русские** из игры. Всё, что ты отметил, сохраняется в браузере и переживает перезапуск.
@@ -43,7 +44,7 @@ cd petit-cook
 
 ## Как пользоваться
 
-1. Открой в игре инвентарь на нужной вкладке (существа, посевы и материалы, еда…).
+1. Открой в игре инвентарь на нужной вкладке (существа, посевы и материалы, еда, одежда…). Вкладку программа определяет сама.
 2. Сделай скриншот так, чтобы картинка попала в буфер обмена:
    - Windows: **Win+Shift+S** и выдели экран или **Print Screen**;
    - Linux (KDE): Print Screen → в окне Spectacle **Ctrl+C**.
@@ -81,7 +82,7 @@ cd petit-cook
 
 ## English
 
-**petit-cook** is a local helper for *Petit Planet*: paste a screenshot of your in-game inventory with **Ctrl+V** and it recognises the items (under a second per screenshot) and shows what you can cook, a whole-inventory menu plan, where to get every recipe, a per-item "gift / cook / craft / sell / compost" triage, a composter batch planner based on the game's own formulas, and today's gift plan for each neighbour. The UI is in Russian (official in-game Russian names).
+**petit-cook** is a local helper for *Petit Planet*: paste a screenshot of your in-game inventory with **Ctrl+V** and it recognises the items (under a second per screenshot) and shows what you can cook, which clothes can be traded in at the Neighbor Wardrobe, a whole-inventory menu plan, where to get every recipe, a per-item "gift / cook / craft / sell / compost" triage, a composter batch planner based on the game's own formulas, and today's gift plan for each neighbour. The UI is in Russian (official in-game Russian names).
 
 Install: Python 3.10+, then `run.bat` (Windows) or `./run.sh` (Linux/macOS); it opens <http://127.0.0.1:8765/>. Everything runs locally; nothing is uploaded and the game is never touched.
 

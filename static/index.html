@@ -16,6 +16,7 @@
     <button data-tab="cook" class="on">Что приготовить</button>
     <button data-tab="search">Все рецепты</button>
     <button data-tab="triage">Разбор</button>
+    <button data-tab="clothes">Одежда</button>
     <button data-tab="compost">Компостер</button>
     <button data-tab="gifts">Подарки</button>
     <button data-tab="nbrs">Соседи</button>
@@ -72,7 +73,7 @@
       <summary>Инвентарь <small id="invNote" style="font-weight:400;color:var(--muted)"></small></summary>
       <div class="chips invtabs" id="invFilter">
         <button data-k="food" class="on">еда</button><button data-k="creature">существа</button>
-        <button data-k="material">материалы</button><button data-k="dish">блюда</button><button data-k="">всё</button>
+        <button data-k="material">материалы</button><button data-k="dish">блюда</button><button data-k="clothing">одежда</button><button data-k="">всё</button>
       </div>
       <p class="empty" style="margin:8px 0">Число можно поправить, если прочиталось неверно. 0 — не использовать.</p>
       <div class="inv" id="inv"></div>
@@ -119,6 +120,36 @@
     <p class="empty" style="font-size:13px;margin:12px 0 0">Как считает игра (по её файлам): число мешков растёт ступенями по «весу» партии
       (от 7 — 10 мешков, дальше 15, 20, … до потолка уровня фермерства), лишний вес сгорает. Тип каждого мешка случаен:
       обычно 50% «Крупноплод» и по 25% остальных; если набрать нужный порог, доля «Суперкачества» или «Суперскорости» растёт до ~38%.</p>
+  </section>
+</main>
+
+<main data-tab="clothes" class="hidden">
+  <section>
+    <h2>Одежда и «Соседский гардероб» <small id="clNote"></small></h2>
+    <p class="empty" style="margin:-4px 0 12px">Вставь сюда (Ctrl+V) скриншот вкладки <b>«Одежда»</b> рюкзака — программа сама поймёт, что это одежда.
+      Покажет, что можно сдать в автомат переработки и за сколько соседских имидж-монет, и у каких вещей есть версия для соседей.</p>
+    <div id="clUnlock" class="menu-panel"></div>
+    <div id="clList"><div class="empty">Скриншота вкладки «Одежда» пока нет.</div></div>
+  </section>
+  <section>
+    <details id="clHow">
+      <summary>Как работает «Соседский гардероб» и почему вещь не сдаётся</summary>
+      <div class="howto">
+        <p><b>Где сдавать.</b> Кнопка «Сдать наряд» — в <b>«Автомате переработки»</b> в «Магазине Гленна». Сданная вещь пропадает,
+          взамен дают <b>соседские имидж-монеты</b>, за них в гардеробе покупают «одежду соседа» и дарят её.</p>
+        <p><b>Как открыть автомат.</b> 1) Пройди сюжетные задания «Наряд для вечеринки у костра» (купить в Люмикс-сторе халат «Сонная луна»
+          и надеть) и «Наряд соседке на вечеринку у костра» (поговорить с Гленном, купить соседскую версию халата и подарить Юньго).
+          2) Набери счётчик <b>«Разблокируйте совпадающие с вашими наряды для соседей» — не меньше 5</b>: наряд для соседа открывается,
+          когда у тебя самой есть такая же вещь. 3) Поговори с Гленном («Новые образы для соседей»).</p>
+        <p><b>Дешевле всего набрать до 5</b> в одежде «Магазина Гленна» (ассортимент меняется каждый день): круглые очки
+          (студента, для чтения, мыслителя…) и пушистые тапочки — от 200 монеток, ободки-мишки, джинсовые шорты, школьные юбки — от 230.</p>
+        <p><b>Почему вещь не сдаётся.</b> Платные вещи (Астральный призыв, Чудесариум, пропуск) автомат почти никогда не берёт;
+          у части вещей нет цены переработки; «одежду соседа» сдать нельзя — только подарить. Свою одежду подарить соседу нельзя —
+          только её соседскую версию.</p>
+        <p><b>Размеры.</b> S — Гленн, Исаки, Тика; L — Мобай и Дорджеланг (им не подходят низ, обувь и носки); остальные — M.
+          «Рекомендации по стилю» (надеть подаренное) открываются с соседом на 5 уровне доверия: «У меня к тебе дело.»</p>
+      </div>
+    </details>
   </section>
 </main>
 
@@ -206,7 +237,7 @@ function save() {
       const db = await idb();
       const data = {nextId, extras: state.extras, overrides: state.overrides, used: state.used, history: state.history,
         shots: state.shots.filter(s => s.blob && !s.status.startsWith("распозна"))
-          .map(s => ({id: s.id, blob: s.blob, time: s.time, status: s.status, cells: s.cells}))};
+          .map(s => ({id: s.id, blob: s.blob, time: s.time, cat: s.cat, status: s.status, cells: s.cells}))};
       db.transaction("kv", "readwrite").objectStore("kv").put(data, KEY);
     } catch (e) { console.warn("save failed", e); }
   }, 400);
@@ -233,6 +264,7 @@ $("#tabs").onclick = e => {
   if (state.tab === "compost") loadCompost();
   if (state.tab === "gifts") loadGifts();
   if (state.tab === "triage") loadTriage();
+  if (state.tab === "clothes") loadClothing();
 };
 for (let i = 1; i <= 10; i++) $("#level").insertAdjacentHTML("beforeend", `<option value="${i}">${i}</option>`);
 $("#level").value = state.level;
@@ -284,7 +316,7 @@ document.addEventListener("paste", e => {
   const hasText = [...(e.clipboardData?.items || [])].some(i => i.type === "text/plain");
   if (e.target.closest && e.target.closest("input") && hasText) return;
   const files = [...(e.clipboardData?.items || [])].filter(i => i.type.startsWith("image/")).map(i => i.getAsFile());
-  if (files.length) { e.preventDefault(); if (state.tab !== "cook") $("#tabs [data-tab=cook]").click(); files.forEach(addShot); }
+  if (files.length) { e.preventDefault(); if (state.tab !== "cook" && state.tab !== "clothes") $("#tabs [data-tab=cook]").click(); files.forEach(addShot); }
 });
 const drop = $("#drop");
 ["dragenter", "dragover"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add("over"); }));
@@ -293,21 +325,28 @@ drop.addEventListener("drop", e => [...e.dataTransfer.files].filter(f => f.type.
 $("#file").onchange = e => { [...e.target.files].forEach(addShot); e.target.value = ""; };
 
 async function addShot(file) {
-  const last = Math.max(0, ...state.shots.map(s => s.time || 0));
-  if (state.shots.length && Date.now() - last > SNAPSHOT_GAP) {
-    const when = last ? new Date(last).toLocaleString("ru-RU", {day: "numeric", month: "long", hour: "2-digit", minute: "2-digit"}) : "раньше";
-    if (confirm(`Скриншоты сделаны ${when}. Это новый снимок инвентаря?\n\nОК — заменить старые скриншоты (и сбросить «Готово»/добавленное вручную).\nОтмена — добавить к старым.`)) {
-      Object.assign(state, {shots: [], extras: {}, overrides: {}, used: {}, history: []});
-    }
-  }
   const shot = {id: nextId++, url: URL.createObjectURL(file), blob: file, time: Date.now(), status: "распознаю…", cells: []};
   state.shots.push(shot); renderShots();
   try {
     const data = await (await fetch("/scan", {method: "POST", body: file})).json();
     if (data.error) throw new Error(data.error);
+    shot.cat = data.tab === "clothing" ? "clothing" : "items";
     shot.cells = data.cells.map(c => ({...c, chosen: c.sure ? c.name : undefined}));
     const unsure = shot.cells.filter(c => !c.sure).length;
-    shot.status = shot.cells.length ? `${shot.cells.length} ячеек` + (unsure ? `, ${unsure} под вопросом` : "") : "ячейки не найдены";
+    shot.status = (shot.cat === "clothing" ? "одежда · " : "") +
+      (shot.cells.length ? `${shot.cells.length} ячеек` + (unsure ? `, ${unsure} под вопросом` : "") : "ячейки не найдены");
+    // новый снимок заменяет старые скриншоты того же рода (одежда — одежду, остальное — остальное)
+    const old = state.shots.filter(s => s !== shot && (s.cat || "items") === shot.cat);
+    const last = Math.max(0, ...old.map(s => s.time || 0));
+    if (old.length && Date.now() - last > SNAPSHOT_GAP) {
+      const when = new Date(last).toLocaleString("ru-RU", {day: "numeric", month: "long", hour: "2-digit", minute: "2-digit"});
+      const what = shot.cat === "clothing" ? "Скриншоты одежды" : "Скриншоты инвентаря";
+      if (confirm(`${what} сделаны ${when}. Это новый снимок?\n\nОК — заменить старые скриншоты этого вида` +
+                  (shot.cat === "items" ? " (и сбросить «Готово»/добавленное вручную)" : "") + `.\nОтмена — добавить к старым.`)) {
+        state.shots = state.shots.filter(s => !old.includes(s));
+        if (shot.cat === "items") Object.assign(state, {extras: {}, overrides: {}, used: {}, history: []});
+      }
+    }
   } catch (err) { shot.status = "ошибка: " + err.message; }
   renderShots(); renderUnsure(); recalc();
 }
@@ -470,6 +509,7 @@ function recalc() {
     if (state.tab === "compost") loadCompost();
     if (state.tab === "gifts") loadGifts();
     if (state.tab === "triage") loadTriage();
+    if (state.tab === "clothes") loadClothing();
     if (!$("#menuPanel").classList.contains("hidden")) loadMenu();
   }, 120);
 }
@@ -722,6 +762,36 @@ async function loadMenu() {
     toast(`Приготовлено по меню: ${lastMenu.count} блюд. Ингредиенты вычтены.`, () => $("#undoCook").click());
     recalc();
   };
+}
+
+// ---- одежда
+async function loadClothing() {
+  const inv = inventory();
+  const cl = Object.fromEntries(Object.entries(inv).filter(([n]) => n.startsWith("cloth:")));
+  const res = await (await fetch("/clothing", {method: "POST", body: JSON.stringify({inventory: cl})})).json();
+  const have = res.unlock_have, need = res.unlock_need;
+  $("#clNote").textContent = res.items.length ? `— ${res.items.length} вещей` : "";
+  $("#clUnlock").innerHTML = `<div><b>Наряды для соседей: ${have} из ${need}</b>
+      <span class="empty">— столько твоих вещей на скриншотах имеют соседскую версию; нужно 5, чтобы в «Магазине Гленна» открылся автомат переработки
+      (если вещь раньше была и её продали, игра, возможно, уже засчитала её).</span></div>
+    ${have < need ? `<div>Не хватает ${need - have}: купи себе любые вещи с версией для соседей — дешевле всего круглые очки или пушистые тапочки
+      в одежде «Магазина Гленна» (от 200 монеток), — потом поговори с Гленном.</div>` : `<div style="color:var(--ok)">Условие по нарядам выполнено ✓</div>`}
+    ${res.items.length ? `<div>Если сдать всё, что принимается: <b>${res.tokens_total}</b> соседских имидж-монет
+      (не трогая вещи, нужные для счётчика: ${res.tokens_spare}).</div>` : ""}`;
+  if (!res.items.length) { $("#clList").innerHTML = `<div class="empty">Скриншота вкладки «Одежда» пока нет — открой её в рюкзаке и нажми Ctrl+V здесь.</div>`; return; }
+  $("#clList").innerHTML = `<table class="tri"><thead><tr><th>Вещь</th><th>Сдать в автомат</th><th>Для соседей</th></tr></thead><tbody>
+    ${res.items.map(r => {
+      const trade = r.can_trade_in
+        ? `<span class="rec rec-${r.trade_uncertain ? "keep" : "sell"}">${r.tokens} монет</span>${r.trade_uncertain ? `<span class="sub">награда за задание — автомат может не принять</span>` : ""}`
+        : `<span class="rec rec-keep">нельзя</span><span class="sub">${esc(r.paid ? "платная вещь" : (r.trade_reason || ""))}</span>`;
+      const nb = r.neighbor_versions.length
+        ? r.neighbor_versions.map(v => `<span class="rec rec-gift">есть${v.token_price ? ` · ${v.token_price} монет` : ""}</span>
+            <span class="sub">размеры ${esc(v.sizes.join("/"))}${v.sizes.length && !v.sizes.includes("L") ? " — не для Мобая и Дорджеланга" : ""}${r.counts_for_unlock ? " · идёт в счётчик 5 нарядов" : ""}</span>`).join("")
+        : `<span class="sub">нет соседской версии</span>`;
+      return `<tr><td>${r.icon ? `<img src="${iconUrl(r.name)}" alt="">` : ""}<b>${esc(r.ru)}</b>${r.count > 1 ? ` ×${r.count}` : ""}
+          <div class="sub">${esc([r.slot, r.rarity, ...(r.sources || [])].filter(Boolean).join(" · "))}</div></td>
+        <td>${trade}</td><td>${nb}</td></tr>`;
+    }).join("")}</tbody></table>`;
 }
 
 // ---- разбор инвентаря

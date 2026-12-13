@@ -12,7 +12,7 @@ from collections import Counter
 from pathlib import Path
 
 
-from recognize import DATA, IconDB, cell_patch, find_cells, imread, read_count, ring_color
+from recognize import DATA, IconDB, cell_patch, detect_tab, find_cells, imread, read_count, ring_color
 
 GAME = DATA / "game"
 
@@ -84,13 +84,14 @@ def classify(db, patch, bg):
     return {"name": best, "sure": sure, "candidates": [n for _, n in names]}
 
 
-def scan_image(im, db):
-    """Ячейки одного скриншота: название, количество, уверенность, кандидаты, рамка и сам образец."""
+def scan_image(im, db, clothing=False):
+    """Ячейки одного скриншота: название, количество, уверенность, кандидаты, рамка и сам образец.
+    clothing=True — вкладка «Одежда»: db — база одежды, счётчиков на ячейках нет (каждая ячейка — одна вещь)."""
     out = []
     for x, y, r in find_cells(im):
         patch, bg = cell_patch(im, x, y, r), ring_color(im, x, y, r)
-        out.append({**classify(db, patch, bg), "count": int(read_count(im, x, y, r)),
-                    "box": (int(x), int(y), int(r)), "patch": patch, "bg": [float(v) for v in bg]})
+        out.append({**classify(db, patch, bg), "count": 1 if clothing else int(read_count(im, x, y, r)),
+                    "box": (int(x), int(y), int(r)), "patch": patch, "bg": [float(v) for v in bg], "clothing": clothing})
     return out
 
 
@@ -112,7 +113,7 @@ def recognize(paths, db):
         im = imread(p)
         if im is None:
             sys.exit(f"не открыть {p}")
-        cells = scan_image(im, db)
+        cells = scan_image(im, db) if detect_tab(im) != "clothing" else []
         if not cells:
             print(f"{p}: не нашёл ячеек инвентаря", file=sys.stderr)
         shots.append([(c["name"], c["count"]) for c in cells if c["sure"]])

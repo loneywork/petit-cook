@@ -84,7 +84,7 @@ def cell_patch(im, x, y, r):
 
 CUSTOM = DATA / "custom_icons"
 # цвет фона кружка (BGR) по качеству предмета; 3 (Stellar, золотой) — оценка, на скриншотах ещё не встречался
-QUALITY_BG = {0: (198, 203, 203), 1: (187, 181, 132), 2: (165, 133, 159), 3: (120, 190, 226)}
+QUALITY_BG = {0: (198, 203, 203), 1: (187, 181, 132), 2: (165, 133, 159), 3: (60, 166, 211)}  # 3 — измерено на золотых ячейках
 
 
 def _lab(bgr):
@@ -127,24 +127,35 @@ class IconDB:
     COARSE, FINE, SHIFT, BLUR = 16, 32, 2, 0.7
 
     # масштаб иконки к диаметру кружка на реальных скриншотах 0.90–1.00 (медиана 0.93)
-    def __init__(self, scales=(0.88, 0.91, 0.94, 0.97, 1.00), kinds=None, prior=0.15, K=24, coarse_scales=(0.90, 0.97)):
+    def __init__(self, scales=(0.88, 0.91, 0.94, 0.97, 1.00), kinds=None, prior=0.15, K=24, coarse_scales=(0.90, 0.97),
+                 catalog="items"):
+        """catalog: "items" — предметы и существа (data/game/items.json); "clothing" — одежда (data/game/clothing.json,
+        имена вида "cloth:<id>"). Это разные базы: вкладку одежды распознаём только второй (см. detect_tab)."""
         self.scales, self.coarse_scales, self.prior, self.K = tuple(scales), tuple(coarse_scales), prior, K
-        self.names, self.rgba = [], []
-        items = json.loads((DATA / "game" / "items.json").read_text(encoding="utf-8"))
-        self._quality = {n: v.get("quality") for n, v in items.items()}
-        # иконки из клиента игры (data/game/icons/<id>.png); квестовые двойники 48xxx нарисованы как обычные — пропускаем
-        for name, v in sorted(items.items()):
-            if not v.get("icon") or 48000 <= v["id"] < 49000 or (kinds and v["kind"] not in kinds):
-                continue
-            im = imread(DATA / "game" / "icons" / v["icon"], cv2.IMREAD_UNCHANGED)
+        self.catalog = catalog
+        self.names, self.rgba, self._quality = [], [], {}
+        if catalog == "clothing":
+            rows = json.loads((DATA / "game" / "clothing.json").read_text(encoding="utf-8"))
+            entries = [(f"cloth:{k}", v["icon"], min(int(v.get("rank") or 0), 3))
+                       for k, v in sorted(rows.items(), key=lambda t: int(t[0])) if v.get("recognize")]
+        else:
+            items = json.loads((DATA / "game" / "items.json").read_text(encoding="utf-8"))
+            # квестовые двойники 48xxx нарисованы как обычные существа — пропускаем
+            entries = [(n, v["icon"], v.get("quality")) for n, v in sorted(items.items())
+                       if v.get("icon") and not 48000 <= v["id"] < 49000 and not (kinds and v["kind"] not in kinds)]
+        for name, icon, q in entries:
+            im = imread(DATA / "game" / "icons" / icon, cv2.IMREAD_UNCHANGED)
             if im is not None and im.ndim == 3 and im.shape[2] == 4:
                 self.names.append(name)
                 self.rgba.append(im)
+                self._quality[name] = q
         self.custom = {}  # индекс -> ячейка со скриншота, подписанная пользователем
         self._build()
         index = CUSTOM / "index.json"
         if index.exists():
             for fname, name in json.loads(index.read_text(encoding="utf-8")).items():
+                if name.startswith("cloth:") != (catalog == "clothing"):
+                    continue
                 im = imread(CUSTOM / fname)
                 if im is not None:
                     self._add_custom(name, im)
@@ -309,3 +320,61 @@ if __name__ == "__main__":
             bg = ring_color(im, x, y, r)
             res = db.match(cell_patch(im, x, y, r), bg)
             print(k, (x, y), "x", read_count(im, x, y, r), " | ".join(f"{n} {d:.1f}" for d, n in res))
+
+
+# ---------- какая вкладка рюкзака открыта ----------
+# Выбранная кнопка на правой колонке вкладок — тёмный круг со светлым значком; значок сравниваем с шаблонами
+# data/tab_glyphs/<вкладка>.png. От языка интерфейса не зависит. Порядок кнопок сверху вниз:
+TAB_ORDER = ["food", "plants", "creatures", "clothing", "furniture", "misc"]
+_GLYPHS = None
+
+
+def _rail_buttons(im):
+    h, w = im.shape[:2]
+    x0, x1, y0, y1 = int(w * 0.92), int(w * 0.995), int(h * 0.22), int(h * 0.78)
+    g = cv2.medianBlur(cv2.cvtColor(im[y0:y1, x0:x1], cv2.COLOR_BGR2GRAY), 5)
+    c = cv2.HoughCircles(g, cv2.HOUGH_GRADIENT, dp=1, minDist=h * 0.06, param1=60, param2=22,
+                         minRadius=int(h * 0.025), maxRadius=int(h * 0.045))
+    if c is None:
+        return []
+    out = []
+    for x, y, r in c[0]:
+        x, y, r = int(x) + x0, int(y) + y0, int(r)
+        yy, xx = np.mgrid[-r:r + 1, -r:r + 1]
+        d2 = xx ** 2 + yy ** 2
+        ring = (d2 >= (0.82 * r) ** 2) & (d2 <= (0.95 * r) ** 2)
+        patch = cv2.cvtColor(im[y - r:y + r + 1, x - r:x + r + 1], cv2.COLOR_BGR2GRAY)
+        if patch.shape != ring.shape:
+            continue
+        bgv = float(np.median(patch[ring]))  # у выбранной кнопки фон тёмный (~74), у остальных светлый (~205)
+        out.append({"x": x, "y": y, "r": r, "ring": bgv, "dark": bgv < 128})
+    xs = np.median([b["x"] for b in out]) if out else 0
+    return sorted([b for b in out if abs(b["x"] - xs) < h * 0.02], key=lambda b: b["y"])
+
+
+def _glyph(im, b, g=32):
+    x, y, r = b["x"], b["y"], b["r"]
+    patch = cv2.cvtColor(im[y - r:y + r, x - r:x + r], cv2.COLOR_BGR2GRAY)
+    yy, xx = np.mgrid[0:2 * r, 0:2 * r]
+    inside = (xx - r) ** 2 + (yy - r) ** 2 <= (0.78 * r) ** 2
+    m = ((np.abs(patch.astype(np.float32) - b["ring"]) > 60) & inside).astype(np.float32)
+    return cv2.resize(m, (g, g), interpolation=cv2.INTER_AREA)
+
+
+def detect_tab(im):
+    """'food' | 'plants' | 'creatures' | 'clothing' | 'furniture' | 'misc' | None (колонки вкладок не видно)."""
+    global _GLYPHS
+    if _GLYPHS is None:
+        _GLYPHS = {p.stem: imread(p, cv2.IMREAD_GRAYSCALE).astype(np.float32) / 255
+                   for p in sorted((DATA / "tab_glyphs").glob("*.png"))}
+    bs = _rail_buttons(im)
+    dark = [b for b in bs if b["dark"]]
+    if len(dark) != 1:
+        return None
+    by_index = TAB_ORDER[bs.index(dark[0])] if len(bs) == len(TAB_ORDER) else None
+    if not _GLYPHS:
+        return by_index
+    g = _glyph(im, dark[0])
+    sc = {k: float(1 - np.abs(g - t).mean() / max(1e-6, (g.mean() + t.mean()) / 2) / 2) for k, t in _GLYPHS.items()}
+    best = max(sc, key=sc.get)
+    return best if sc[best] > 0.6 else by_index

@@ -16,7 +16,7 @@ import compost
 import gifts
 import planner
 import petit_cook as pc
-from recognize import IconDB
+from recognize import IconDB, detect_tab
 
 HOST, PORT = "127.0.0.1", 8765
 ROOT = Path(__file__).parent
@@ -36,6 +36,20 @@ def birthday_ru(b):
 
 DB = IconDB()
 DB_LOCK = threading.Lock()
+CLOTHING = json.loads((ROOT / "data" / "game" / "clothing.json").read_text(encoding="utf-8"))
+_CLOTH_DB = None
+
+
+def cloth_db():
+    """База одежды строится при первой вкладке «Одежда» (~1 с)."""
+    global _CLOTH_DB
+    if _CLOTH_DB is None:
+        _CLOTH_DB = IconDB(catalog="clothing")
+    return _CLOTH_DB
+
+
+def cloth(name):
+    return CLOTHING.get(name[6:]) if name.startswith("cloth:") else None
 GAME_ICONS = ROOT / "data" / "game" / "icons"
 last_request = time.time()
 
@@ -58,6 +72,8 @@ def custom_icon(name):
 
 
 def icon_path(name):
+    if (c := cloth(name)) and c.get("icon"):
+        return GAME_ICONS / c["icon"]
     v = pc.ITEMS.get(pc.canonical(name))
     if v and v.get("icon"):
         return GAME_ICONS / v["icon"]
@@ -65,6 +81,9 @@ def icon_path(name):
 
 
 def item_info(name):
+    if c := cloth(name):
+        return {"name": name, "ru": c["ru"], "food": False, "kind": "clothing", "quality": min(c["rank"], 3),
+                "icon": bool(c.get("icon"))}
     v = pc.ITEMS.get(name, {})
     return {"name": name, "ru": pc.RU.get(name) or EXTRA_FOOD.get(name), "food": pc.is_food(name),
             "kind": v.get("kind", "other"), "quality": v.get("quality", 0), "icon": icon_path(name) is not None}
@@ -82,16 +101,17 @@ def scan(body):
     im = cv2.imdecode(np.frombuffer(body, np.uint8), cv2.IMREAD_COLOR)
     if im is None:
         return {"error": "не удалось прочитать картинку"}
+    tab = detect_tab(im)
     with DB_LOCK:
-        cells = pc.scan_image(im, DB)
-    return {"cells": [{**c, "thumb": thumb(im, *c["box"]), "patch": png64(c["patch"]),
+        cells = pc.scan_image(im, cloth_db(), clothing=True) if tab == "clothing" else pc.scan_image(im, DB)
+    return {"tab": tab, "cells": [{**c, "thumb": thumb(im, *c["box"]), "patch": png64(c["patch"]),
                        "candidates": [item_info(n) for n in c["candidates"]]} for c in cells]}
 
 
 def teach(req):
     """Пользователь подписал ячейку — запоминаем её как образец."""
     with DB_LOCK:
-        DB.learn(req["name"], unpng64(req["patch"]))
+        (cloth_db() if req["name"].startswith("cloth:") else DB).learn(req["name"], unpng64(req["patch"]))
     return {"ok": True}
 
 
@@ -100,7 +120,7 @@ def rematch(req):
     out = []
     with DB_LOCK:
         for c in req["cells"]:
-            r = pc.classify(DB, unpng64(c["patch"]), np.array(c["bg"], np.float32))
+            r = pc.classify(cloth_db() if c.get("clothing") else DB, unpng64(c["patch"]), np.array(c["bg"], np.float32))
             out.append({**r, "candidates": [item_info(n) for n in r["candidates"]]})
     return {"cells": out}
 
@@ -200,12 +220,36 @@ def triage_plan(req):
                        "aleo": [gifts.TAG_RU.get(t, t) for t in r["aleo"]]} for r in rows]}
 
 
+def clothing_plan(req):
+    """Одежда из инвентаря: что можно сдать в «Соседский гардероб», у чего есть версия для соседей."""
+    inv = {k: int(v) for k, v in req.get("inventory", {}).items() if int(v) > 0 and k.startswith("cloth:")}
+    rows = []
+    for name, cnt in inv.items():
+        c = cloth(name)
+        if not c:
+            continue
+        rows.append({**item_info(name), "count": cnt, "slot": c["slot"], "rarity": c["rarity"], "paid": c["paid"],
+                     "sources": c["sources"], "can_trade_in": c["can_trade_in"], "tokens": c["trade_in_tokens"],
+                     "trade_uncertain": c.get("trade_uncertain", False),
+                     "trade_reason": c["trade_in_reason"], "counts_for_unlock": c["counts_for_unlock"],
+                     "neighbor_versions": c["neighbor_versions"], "kind_cloth": c["kind"],
+                     "style": c["style"], "color": c["color"]})
+    rows.sort(key=lambda r: (not r["can_trade_in"], -(r["tokens"] or 0)))
+    return {"items": rows,
+            "unlock_have": sum(1 for r in rows if r["counts_for_unlock"]), "unlock_need": 5,
+            "tokens_total": sum((r["tokens"] or 0) * r["count"] for r in rows if r["can_trade_in"] and not r["trade_uncertain"]),
+            "tokens_spare": sum((r["tokens"] or 0) * r["count"] for r in rows
+                                if r["can_trade_in"] and not r["trade_uncertain"] and not r["counts_for_unlock"])}
+
+
 def neighbors():
     return [{"name": n, "ru": v.get("name_ru") or pc.RU.get(n)} for n, v in gifts.G["neighbors"].items()
             if v.get("has_bond") and v.get("gifts_active_1_0")]
 
 
 def kind(name):
+    if name.startswith("cloth:"):
+        return "clothing"
     v = pc.ITEMS.get(name)
     if not v:
         return "material"
@@ -218,6 +262,9 @@ def names(all_items=False):
     """Подсказки для полей ввода: только продукты или (all) все предметы, существа и блюда."""
     pool = [n for n, v in pc.ITEMS.items() if all_items or pc.is_food(n)]
     rows = [{"name": n, "ru": pc.RU.get(n), "kind": kind(n)} for n in pool]
+    if all_items:
+        rows += [{"name": f"cloth:{k}", "ru": c["ru"], "kind": "clothing"} for k, c in CLOTHING.items()
+                 if c.get("kind") == "player"]
     return sorted(rows, key=lambda x: x["ru"] or x["name"])
 
 
@@ -282,6 +329,8 @@ class H(BaseHTTPRequestHandler):
             self.json(rematch(json.loads(body)))
         elif self.path == "/compost":
             self.json(compost_plan(json.loads(body)))
+        elif self.path == "/clothing":
+            self.json(clothing_plan(json.loads(body)))
         elif self.path == "/menu":
             self.json(menu_plan(json.loads(body)))
         elif self.path == "/triage":

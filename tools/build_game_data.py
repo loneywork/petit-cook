@@ -120,6 +120,9 @@ def main():
     if a.out.resolve() != a.prev.resolve() and (a.prev / "icons").exists():
         shutil.copytree(a.prev / "icons", icons, dirs_exist_ok=True)
     icons.mkdir(parents=True, exist_ok=True)
+    # одежда пока собирается отдельно (tools/import_clothing.py) — переносим из прежнего data/game
+    if a.out.resolve() != a.prev.resolve() and (a.prev / "clothing.json").exists():
+        shutil.copyfile(a.prev / "clothing.json", a.out / "clothing.json")
     items = build_items(icons)
     recipes = build_recipes(items)
     write(a.out / "tags_ru.json", build_tag_names())

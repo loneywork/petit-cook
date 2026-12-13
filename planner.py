@@ -96,7 +96,7 @@ def gift_plan(inv, cookable, missing=(), gifted=()):
 
 def triage(inv, level=None, missing=(), learned=None):
     """Для каждого предмета: где он пригодится и что с ним разумнее сделать."""
-    inv = {pc.canonical(n): c for n, c in inv.items() if c > 0}
+    inv = {pc.canonical(n): c for n, c in inv.items() if c > 0 and not n.startswith("cloth:")}
     recipes = usable_recipes(level, missing, learned)
     status = {t["recipe"]["name"]: t for t in pc.cook(inv, level, missing)}
     cookable = [r for r in recipes if status[r["name"]]["picks"]]

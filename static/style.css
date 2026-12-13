@@ -536,3 +536,6 @@ dialog::backdrop { background: rgba(45, 34, 24, .42); backdrop-filter: blur(3px)
 .tri .rec-keep { background: #efe6d4; } .tri .rec-sell { background: #f8edc9; } .tri .rec-compost { background: #e8eedb; }
 .tri .sub { color: var(--muted); font-size: .8125rem; }
 @media (max-width: 700px) { .tri th:nth-child(3), .tri td:nth-child(3) { display: none; } }
+
+nav.tabs button[data-tab=clothes] { --ic: url(/static/ic/shirt.svg); }
+.howto p { margin: 8px 0; line-height: 1.45; }
