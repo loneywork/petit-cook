@@ -67,6 +67,9 @@ def main():
             "giftable": bool(x.get("giftable_to_neighbors")), "gift_reason": (x.get("gift_reason") or {}).get("ru"),
             "neighbor_versions": versions, "counts_for_unlock": bool(x.get("counts_for_wardrobe_unlock")),
             "player_version_id": x.get("player_version_id"),
+            # у «одежды соседа» (kind == "neighbor"): размеры, цена в имидж-монетах и кому подходит
+            "sizes": x.get("neighbor_sizes") or [], "token_price": x.get("token_price"),
+            "wearable_by": [nb_ru.get(n["name"], n["name"]) for n in x.get("wearable_by") or []],
             "style": ru_list(x.get("style")), "color": ru_list(x.get("color")),
         }
     (GAME / "clothing.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")

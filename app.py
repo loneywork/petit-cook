@@ -238,6 +238,29 @@ def dish_batch(req):
     return {"done": done, "picks": picks}
 
 
+_CATALOG = None
+
+
+def catalog_bytes():
+    """data/game/catalog.json + для одежды: можно ли надеть на соседа (своя вещь с соседской версией или «одежда соседа»)."""
+    global _CATALOG
+    if _CATALOG is None:
+        cat = json.loads((ROOT / "data" / "game" / "catalog.json").read_text(encoding="utf-8"))
+        for x in cat["items"]:
+            c = CLOTHING.get(str(x["id"])) if x.get("kind") == "clothing" else None
+            if not c:
+                continue
+            if c["kind"] == "neighbor":
+                x["nb"] = {"own": True, "sizes": c.get("sizes") or [], "price": c.get("token_price"),
+                           "who": c.get("wearable_by") or []}
+            elif c.get("neighbor_versions"):
+                v = c["neighbor_versions"][0]
+                x["nb"] = {"own": False, "sizes": v.get("sizes") or [], "price": v.get("token_price"),
+                           "who": v.get("wearable_by") or [], "unlock": c.get("counts_for_unlock")}
+        _CATALOG = json.dumps(cat, ensure_ascii=False, separators=(",", ":")).encode()
+    return _CATALOG
+
+
 def clothing_plan(req):
     """Одежда из инвентаря: что можно сдать в «Соседский гардероб», у чего есть версия для соседей."""
     inv = {k: int(v) for k, v in req.get("inventory", {}).items() if int(v) > 0 and k.startswith("cloth:")}
@@ -323,7 +346,7 @@ class H(BaseHTTPRequestHandler):
             else:
                 self.send(404, b"", "text/plain")
         elif u.path == "/catalog":
-            self.send(200, (ROOT / "data" / "game" / "catalog.json").read_bytes(), "application/json; charset=utf-8")
+            self.send(200, catalog_bytes(), "application/json; charset=utf-8")
         elif u.path.startswith("/gicon/"):
             self.file(GAME_ICONS / Path(u.path[len("/gicon/"):]).name)
         elif u.path == "/ping":

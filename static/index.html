@@ -136,6 +136,9 @@
     <div class="chips" id="catKinds" style="margin-bottom:10px"></div>
     <div class="opts-row" style="margin-bottom:12px">
       <label>подарки <select id="catGift"><option value="">любые</option><option value="ok">можно дарить</option><option value="no">нельзя дарить</option></select></label>
+      <label>одежда <select id="catWear"><option value="">любая</option><option value="any">можно надеть на соседа</option>
+        <option value="twin">своя вещь с версией для соседей</option><option value="own">одежда соседа (из гардероба)</option>
+        <option value="none">на соседа не надеть</option></select></label>
       <label>нравится соседу <select id="catNb"><option value="">—</option></select></label>
       <label><input type="checkbox" id="catCook"> нужен в готовке</label>
       <label><input type="checkbox" id="catTrade"> можно сдать в гардероб</label>
@@ -822,20 +825,20 @@ async function loadCatalog() {
       kinds.map(([k, v]) => `<button data-k="${k}" class="${catState.kind === k ? "on" : ""}">${esc(v.ru.toLowerCase())} <small>${v.count}</small></button>`).join("");
     const nbs = [...new Set(CAT.items.flatMap(x => [...(x.react?.love || []), ...(x.react?.like || [])]))].sort((a, b) => a.localeCompare(b, "ru"));
     $("#catNb").innerHTML += nbs.map(n => `<option>${esc(n)}</option>`).join("");
-    for (const [id, key] of [["#catGift", "gift"], ["#catNb", "nb"], ["#catSort", "sort"]]) if (catState[key]) $(id).value = catState[key];
+    for (const [id, key] of [["#catGift", "gift"], ["#catNb", "nb"], ["#catSort", "sort"], ["#catWear", "wear"]]) if (catState[key]) $(id).value = catState[key];
     for (const [id, key] of [["#catCook", "cook"], ["#catTrade", "trade"], ["#catMine", "mine"]]) $(id).checked = !!catState[key];
     if (catState.q) $("#catSearch").value = catState.q;
   }
   renderCatalog();
 }
 function saveCat() {
-  Object.assign(catState, {q: $("#catSearch").value, gift: $("#catGift").value, nb: $("#catNb").value, sort: $("#catSort").value,
+  Object.assign(catState, {q: $("#catSearch").value, gift: $("#catGift").value, nb: $("#catNb").value, sort: $("#catSort").value, wear: $("#catWear").value,
     cook: $("#catCook").checked, trade: $("#catTrade").checked, mine: $("#catMine").checked});
   localStorage.setItem("catalog", JSON.stringify(catState));
 }
 let catTimer = 0;
 $("#catSearch").oninput = () => { clearTimeout(catTimer); catTimer = setTimeout(() => { catShown = 200; saveCat(); renderCatalog(); }, 120); };
-["#catGift", "#catNb", "#catSort", "#catCook", "#catTrade", "#catMine"].forEach(id => $(id).onchange = () => { catShown = 200; saveCat(); renderCatalog(); });
+["#catGift", "#catNb", "#catSort", "#catWear", "#catCook", "#catTrade", "#catMine"].forEach(id => $(id).onchange = () => { catShown = 200; saveCat(); renderCatalog(); });
 $("#catKinds").onclick = e => {
   const b = e.target.closest("button"); if (!b) return;
   catState.kind = b.dataset.k; catShown = 200;
@@ -852,10 +855,12 @@ function catHave() {
 function renderCatalog() {
   if (!CAT) return;
   const words = norm($("#catSearch").value).split(/\s+/).filter(Boolean), have = catHave();
+  const wear = $("#catWear").value;
+  const wearOk = x => !wear || (x.kind === "clothing" && ({any: !!x.nb, twin: !!x.nb && !x.nb.own, own: !!x.nb?.own, none: !x.nb})[wear]);
   const gift = $("#catGift").value, nb = $("#catNb").value, cook = $("#catCook").checked, trade = $("#catTrade").checked, mineOnly = $("#catMine").checked;
   let list = CAT.items.filter(x => (!catState.kind || x.kind === catState.kind) && words.every(w => x._q.includes(w))
     && (!gift || (gift === "ok") === !!x.gift?.ok) && (!nb || (x.react?.love || []).includes(nb) || (x.react?.like || []).includes(nb))
-    && (!cook || x.cook) && (!trade || x.trade_in?.ok) && (!mineOnly || have.get(catKey(x))));
+    && (!cook || x.cook) && (!trade || x.trade_in?.ok) && (!mineOnly || have.get(catKey(x))) && wearOk(x));
   const sort = $("#catSort").value;
   const nm = x => x.ru || x.en;
   list.sort(sort === "sell" ? (a, b) => (b.sell || 0) - (a.sell || 0) : sort === "rank" ? (a, b) => (b.rank || 0) - (a.rank || 0) || nm(a).localeCompare(nm(b), "ru")
@@ -869,7 +874,7 @@ function renderCatalog() {
       <div class="ct"><b>${esc(x.ru || x.en)}</b>${n ? ` <span class="have">у тебя ×${n}</span>` : ""}
         <div class="sub">${esc([x.sub || CAT.meta.kinds[x.kind]?.ru, x.rarity, x.sell ? `${x.sell} 🪙` : ""].filter(Boolean).join(" · "))}</div>
         <div class="sub">${esc([x.gift ? (x.gift.ok ? "🎁 можно дарить" : "🎁 нельзя") : "", love, like, x.cook ? `🍳 ${x.cook} рец.` : "",
-          x.trade_in?.ok ? `♻ ${x.trade_in.tokens}` : ""].filter(Boolean).join(" · "))}</div></div></div>`;
+          x.trade_in?.ok ? `♻ ${x.trade_in.tokens}` : "", x.nb ? `🐰 ${x.nb.own ? "одежда соседа" : "есть для соседей"} ${x.nb.sizes.join("/")}` : ""].filter(Boolean).join(" · "))}</div></div></div>`;
   }).join("") || `<div class="empty">Ничего не найдено.</div>`;
   $("#catMore").classList.toggle("hidden", list.length <= catShown);
 }
@@ -893,6 +898,10 @@ function openCatItem(x) {
     ${x.react ? `<p>${[x.react.love?.length && `❤ обожают: ${esc(x.react.love.join(", "))}`, x.react.like?.length && `👍 нравится: ${esc(x.react.like.join(", "))}`,
       x.react.dislike?.length && `✗ не любят: ${esc(x.react.dislike.join(", "))}`].filter(Boolean).join("<br>")}</p>` : ""}`));
   if (x.trade_in) rows.push(row("Соседский гардероб", `<p>${x.trade_in.ok ? "♻" : "✗"} ${esc(x.trade_in.why || "")}</p>`));
+  if (x.nb) rows.push(row("Надеть на соседа", `<p>🐰 ${x.nb.own
+      ? "Это «одежда соседа»: её дарят соседу и надевают через «Рекомендации по стилю» (5 уровень доверия)."
+      : `Есть версия для соседей в «Соседском гардеробе»${x.nb.price ? ` за ${x.nb.price} имидж-монет` : ""}. Купить её можно, когда у тебя есть эта вещь${x.nb.unlock ? "; засчитывается в счётчик 5 нарядов" : ""}.`}<br>
+      Размеры: ${esc(x.nb.sizes.join(", ") || "—")}${x.nb.who.length ? `<br>Подойдёт: ${esc(x.nb.who.join(", "))}` : ""}</p>`));
   const use = [x.cook && `нужен в ${x.cook} рецептах готовки`, x.diy_uses && `нужен в ${x.diy_uses} рецептах мастерской`,
     x.compost && `компостер: N ${x.compost.n} · P ${x.compost.p} · K ${x.compost.k}`, x.teaches && `учит: ${esc(Array.isArray(x.teaches) ? x.teaches.map(t => t.ru || t).join(", ") : x.teaches)}`].filter(Boolean);
   if (use.length) rows.push(row("Где пригодится", li(use)));
