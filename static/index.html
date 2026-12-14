@@ -136,6 +136,7 @@
     <div class="chips" id="catKinds" style="margin-bottom:10px"></div>
     <div class="opts-row" style="margin-bottom:12px">
       <label>подарки <select id="catGift"><option value="">любые</option><option value="ok">можно дарить</option><option value="no">нельзя дарить</option></select></label>
+      <label>слот <select id="catSlot"><option value="">любой</option></select></label>
       <label>одежда <select id="catWear"><option value="">любая</option><option value="any">можно надеть на соседа</option>
         <option value="twin">своя вещь с версией для соседей</option><option value="own">одежда соседа (из гардероба)</option>
         <option value="none">на соседа не надеть</option></select></label>
@@ -825,20 +826,24 @@ async function loadCatalog() {
       kinds.map(([k, v]) => `<button data-k="${k}" class="${catState.kind === k ? "on" : ""}">${esc(v.ru.toLowerCase())} <small>${v.count}</small></button>`).join("");
     const nbs = [...new Set(CAT.items.flatMap(x => [...(x.react?.love || []), ...(x.react?.like || [])]))].sort((a, b) => a.localeCompare(b, "ru"));
     $("#catNb").innerHTML += nbs.map(n => `<option>${esc(n)}</option>`).join("");
-    for (const [id, key] of [["#catGift", "gift"], ["#catNb", "nb"], ["#catSort", "sort"], ["#catWear", "wear"]]) if (catState[key]) $(id).value = catState[key];
+    const slots = {};
+    CAT.items.forEach(x => { if (x.slot) slots[x.slot] = (slots[x.slot] || 0) + 1; });
+    $("#catSlot").innerHTML += Object.entries(slots).sort((a, b) => b[1] - a[1])
+      .map(([sl, n]) => `<option value="${esc(sl)}">${esc(sl.toLowerCase())} (${n})</option>`).join("");
+    for (const [id, key] of [["#catGift", "gift"], ["#catNb", "nb"], ["#catSort", "sort"], ["#catWear", "wear"], ["#catSlot", "slot"]]) if (catState[key]) $(id).value = catState[key];
     for (const [id, key] of [["#catCook", "cook"], ["#catTrade", "trade"], ["#catMine", "mine"]]) $(id).checked = !!catState[key];
     if (catState.q) $("#catSearch").value = catState.q;
   }
   renderCatalog();
 }
 function saveCat() {
-  Object.assign(catState, {q: $("#catSearch").value, gift: $("#catGift").value, nb: $("#catNb").value, sort: $("#catSort").value, wear: $("#catWear").value,
+  Object.assign(catState, {q: $("#catSearch").value, gift: $("#catGift").value, nb: $("#catNb").value, sort: $("#catSort").value, wear: $("#catWear").value, slot: $("#catSlot").value,
     cook: $("#catCook").checked, trade: $("#catTrade").checked, mine: $("#catMine").checked});
   localStorage.setItem("catalog", JSON.stringify(catState));
 }
 let catTimer = 0;
 $("#catSearch").oninput = () => { clearTimeout(catTimer); catTimer = setTimeout(() => { catShown = 200; saveCat(); renderCatalog(); }, 120); };
-["#catGift", "#catNb", "#catSort", "#catWear", "#catCook", "#catTrade", "#catMine"].forEach(id => $(id).onchange = () => { catShown = 200; saveCat(); renderCatalog(); });
+["#catGift", "#catNb", "#catSort", "#catWear", "#catSlot", "#catCook", "#catTrade", "#catMine"].forEach(id => $(id).onchange = () => { catShown = 200; saveCat(); renderCatalog(); });
 $("#catKinds").onclick = e => {
   const b = e.target.closest("button"); if (!b) return;
   catState.kind = b.dataset.k; catShown = 200;
@@ -855,12 +860,12 @@ function catHave() {
 function renderCatalog() {
   if (!CAT) return;
   const words = norm($("#catSearch").value).split(/\s+/).filter(Boolean), have = catHave();
-  const wear = $("#catWear").value;
+  const wear = $("#catWear").value, slot = $("#catSlot").value;
   const wearOk = x => !wear || (x.kind === "clothing" && ({any: !!x.nb, twin: !!x.nb && !x.nb.own, own: !!x.nb?.own, none: !x.nb})[wear]);
   const gift = $("#catGift").value, nb = $("#catNb").value, cook = $("#catCook").checked, trade = $("#catTrade").checked, mineOnly = $("#catMine").checked;
   let list = CAT.items.filter(x => (!catState.kind || x.kind === catState.kind) && words.every(w => x._q.includes(w))
     && (!gift || (gift === "ok") === !!x.gift?.ok) && (!nb || (x.react?.love || []).includes(nb) || (x.react?.like || []).includes(nb))
-    && (!cook || x.cook) && (!trade || x.trade_in?.ok) && (!mineOnly || have.get(catKey(x))) && wearOk(x));
+    && (!cook || x.cook) && (!trade || x.trade_in?.ok) && (!mineOnly || have.get(catKey(x))) && wearOk(x) && (!slot || x.slot === slot));
   const sort = $("#catSort").value;
   const nm = x => x.ru || x.en;
   list.sort(sort === "sell" ? (a, b) => (b.sell || 0) - (a.sell || 0) : sort === "rank" ? (a, b) => (b.rank || 0) - (a.rank || 0) || nm(a).localeCompare(nm(b), "ru")
