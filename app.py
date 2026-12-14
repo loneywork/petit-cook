@@ -242,10 +242,13 @@ _CATALOG = None
 
 
 def catalog_bytes():
-    """data/game/catalog.json + для одежды: можно ли надеть на соседа (своя вещь с соседской версией или «одежда соседа»)."""
+    """data/game/catalog.json для интерфейса. Одежда: своя вещь и её соседская версия сводятся в одну карточку
+    (twin — данные соседской версии: дарить, реакции, цена в имидж-монетах); nb — можно ли надеть на соседа."""
     global _CATALOG
     if _CATALOG is None:
         cat = json.loads((ROOT / "data" / "game" / "catalog.json").read_text(encoding="utf-8"))
+        by_id = {x["id"]: x for x in cat["items"]}
+        merged = set()
         for x in cat["items"]:
             c = CLOTHING.get(str(x["id"])) if x.get("kind") == "clothing" else None
             if not c:
@@ -253,10 +256,16 @@ def catalog_bytes():
             if c["kind"] == "neighbor":
                 x["nb"] = {"own": True, "sizes": c.get("sizes") or [], "price": c.get("token_price"),
                            "who": c.get("wearable_by") or []}
+                player = by_id.get(c.get("player_version_id"))
+                if player:
+                    player["twin"] = {k: x[k] for k in ("id", "gift", "react", "sell", "shop", "get") if x.get(k)}
+                    player["twin"]["price"] = c.get("token_price")
+                    merged.add(x["id"])
             elif c.get("neighbor_versions"):
                 v = c["neighbor_versions"][0]
                 x["nb"] = {"own": False, "sizes": v.get("sizes") or [], "price": v.get("token_price"),
                            "who": v.get("wearable_by") or [], "unlock": c.get("counts_for_unlock")}
+        cat["items"] = [x for x in cat["items"] if x["id"] not in merged]
         _CATALOG = json.dumps(cat, ensure_ascii=False, separators=(",", ":")).encode()
     return _CATALOG
 

@@ -139,7 +139,7 @@
       <label>подойдёт соседу <select id="catFit"><option value="">—</option></select></label>
       <label>слот <select id="catSlot"><option value="">любой</option></select></label>
       <label>одежда <select id="catWear"><option value="">любая</option><option value="any">можно надеть на соседа</option>
-        <option value="twin">своя вещь с версией для соседей</option><option value="own">одежда соседа (из гардероба)</option>
+        <option value="twin">есть версия для соседей</option><option value="own">только одежда соседа (своей версии нет)</option>
         <option value="none">на соседа не надеть</option></select></label>
       <label>нравится соседу <select id="catNb"><option value="">—</option></select></label>
       <label><input type="checkbox" id="catCook"> нужен в готовке</label>
@@ -822,10 +822,14 @@ async function loadCatalog() {
   if (!CAT) {
     CAT = await (await fetch("/catalog")).json();
     CAT.items.forEach(x => { x._q = norm([x.ru, x.en, x.sub, x.sub_en, x.slot].join(" ")); });
+    const cnt = {}; CAT.items.forEach(x => { cnt[x.kind] = (cnt[x.kind] || 0) + 1; });
+    Object.entries(CAT.meta.kinds).forEach(([k, v]) => { v.count = cnt[k] || 0; });
+    // реакции/подарок соседской версии одежды — для фильтров и карточек
+    CAT.items.forEach(x => { x._react = x.react || x.twin?.react; x._giftOk = !!(x.gift?.ok || x.twin?.gift?.ok); });
     const kinds = Object.entries(CAT.meta.kinds);
     $("#catKinds").innerHTML = `<button data-k="" class="${!catState.kind ? "on" : ""}">всё</button>` +
       kinds.map(([k, v]) => `<button data-k="${k}" class="${catState.kind === k ? "on" : ""}">${esc(v.ru.toLowerCase())} <small>${v.count}</small></button>`).join("");
-    const nbs = [...new Set(CAT.items.flatMap(x => [...(x.react?.love || []), ...(x.react?.like || [])]))].sort((a, b) => a.localeCompare(b, "ru"));
+    const nbs = [...new Set(CAT.items.flatMap(x => [...(x._react?.love || []), ...(x._react?.like || [])]))].sort((a, b) => a.localeCompare(b, "ru"));
     $("#catNb").innerHTML += nbs.map(n => `<option>${esc(n)}</option>`).join("");
     const fits = [...new Set(CAT.items.flatMap(x => x.nb?.who || []))].sort((a, b) => a.localeCompare(b, "ru"));
     $("#catFit").innerHTML += fits.map(n => `<option>${esc(n)}</option>`).join("");
@@ -867,7 +871,7 @@ function renderCatalog() {
   const wearOk = x => !wear || (x.kind === "clothing" && ({any: !!x.nb, twin: !!x.nb && !x.nb.own, own: !!x.nb?.own, none: !x.nb})[wear]);
   const gift = $("#catGift").value, nb = $("#catNb").value, cook = $("#catCook").checked, trade = $("#catTrade").checked, mineOnly = $("#catMine").checked;
   let list = CAT.items.filter(x => (!catState.kind || x.kind === catState.kind) && words.every(w => x._q.includes(w))
-    && (!gift || (gift === "ok") === !!x.gift?.ok) && (!nb || (x.react?.love || []).includes(nb) || (x.react?.like || []).includes(nb))
+    && (!gift || (gift === "ok") === x._giftOk) && (!nb || (x._react?.love || []).includes(nb) || (x._react?.like || []).includes(nb))
     && (!cook || x.cook) && (!trade || x.trade_in?.ok) && (!mineOnly || have.get(catKey(x))) && wearOk(x) && (!slot || x.slot === slot) && (!fit || (x.nb?.who || []).includes(fit)));
   const sort = $("#catSort").value;
   const nm = x => x.ru || x.en;
@@ -876,12 +880,13 @@ function renderCatalog() {
   $("#catNote").textContent = `— найдено ${list.length} из ${CAT.items.length}`;
   $("#catList").innerHTML = list.slice(0, catShown).map(x => {
     const n = have.get(catKey(x));
-    const love = x.react?.love?.length ? `❤ ${x.react.love.join(", ")}` : "", like = x.react?.like?.length ? `👍 ${x.react.like.length}` : "";
+    const love = x._react?.love?.length ? `❤ ${x._react.love.join(", ")}` : "", like = x._react?.like?.length ? `👍 ${x._react.like.length}` : "";
+    const sub = x.twin ? "своя + для соседей" : x.sub;
     return `<div class="catcard q${x.rank || 0}" data-cat="${CAT.items.indexOf(x)}" tabindex="0" role="button">
       ${x.icon ? `<img src="/gicon/${encodeURIComponent(x.icon)}" alt="" loading="lazy">` : `<span class="noimg"></span>`}
       <div class="ct"><b>${esc(x.ru || x.en)}</b>${n ? ` <span class="have">у тебя ×${n}</span>` : ""}
-        <div class="sub">${esc([x.sub || CAT.meta.kinds[x.kind]?.ru, x.rarity, x.sell ? `${x.sell} 🪙` : ""].filter(Boolean).join(" · "))}</div>
-        <div class="sub">${esc([x.gift ? (x.gift.ok ? "🎁 можно дарить" : "🎁 нельзя") : "", love, like, x.cook ? `🍳 ${x.cook} рец.` : "",
+        <div class="sub">${esc([sub || CAT.meta.kinds[x.kind]?.ru, x.slot, x.rarity, x.sell ? `${x.sell} 🪙` : ""].filter(Boolean).join(" · "))}</div>
+        <div class="sub">${esc([x.twin ? (x._giftOk ? "🎁 соседскую — можно" : "🎁 нельзя") : x.gift ? (x.gift.ok ? "🎁 можно дарить" : "🎁 нельзя") : "", love, like, x.cook ? `🍳 ${x.cook} рец.` : "",
           x.trade_in?.ok ? `♻ ${x.trade_in.tokens}` : "", x.nb ? `🐰 ${x.nb.own ? "одежда соседа" : "есть для соседей"} ${x.nb.sizes.join("/")}` : ""].filter(Boolean).join(" · "))}</div></div></div>`;
   }).join("") || `<div class="empty">Ничего не найдено.</div>`;
   $("#catMore").classList.toggle("hidden", list.length <= catShown);
@@ -893,7 +898,7 @@ function openCatItem(x) {
   const w = x.where;
   const rows = [`<div class="dlg-head q${x.rank || 0}">${x.icon ? `<img src="/gicon/${encodeURIComponent(x.icon)}" alt="">` : `<div class="noimg"></div>`}
       <div><div class="nm">${esc(x.ru || x.en)}</div><div class="empty">${esc(x.en)}</div></div><button id="dlgClose" title="закрыть">✕</button></div>`,
-    `<p>${esc([CAT.meta.kinds[x.kind]?.ru, x.sub, x.slot, x.rarity && `качество: ${x.rarity}`].filter(Boolean).join(" · "))}</p>`];
+    `<p>${esc([CAT.meta.kinds[x.kind]?.ru, x.twin ? "своя вещь + версия для соседей" : x.sub, x.slot, x.rarity && `качество: ${x.rarity}`].filter(Boolean).join(" · "))}</p>`];
   const n = catHave().get(catKey(x)); if (n) rows.push(`<p><b>У тебя: ×${n}</b></p>`);
   rows.push(row("Как получить", li([...(x.get || []).map(esc),
     ...(x.shop || []).map(s => `${esc(s.shop)}: ${s.price} ${esc(s.cur || "")}${s.page ? ` <span class="empty">(${esc(s.page)})</span>` : ""}`),
@@ -902,13 +907,18 @@ function openCatItem(x) {
   if (w) rows.push(row("Где и когда", `<p>${esc([w.area, w.region, w.time, w.weather, w.season].filter(Boolean).join(" · "))}</p>`));
   if (x.seed || x.plant || x.grows || x.harvest) rows.push(row("Посадки", `<p>${[x.seed && `семена: ${names(x.seed)}`, x.plant && `растение: ${names(x.plant)}`,
     x.grows && `вырастает: ${names(x.grows)}`, x.harvest && `урожай: ${names(x.harvest)}`].filter(Boolean).join("<br>")}</p>`));
-  if (x.gift) rows.push(row("Подарок соседям", `<p>${x.gift.ok ? "✓" : "✗"} ${esc(x.gift.why || "")}</p>
-    ${x.react ? `<p>${[x.react.love?.length && `❤ обожают: ${esc(x.react.love.join(", "))}`, x.react.like?.length && `👍 нравится: ${esc(x.react.like.join(", "))}`,
-      x.react.dislike?.length && `✗ не любят: ${esc(x.react.dislike.join(", "))}`].filter(Boolean).join("<br>")}</p>` : ""}`));
+  const reactHtml = r => r ? `<p>${[r.love?.length && `❤ обожают: ${esc(r.love.join(", "))}`, r.like?.length && `👍 нравится: ${esc(r.like.join(", "))}`,
+      r.dislike?.length && `✗ не любят: ${esc(r.dislike.join(", "))}`].filter(Boolean).join("<br>")}</p>` : "";
+  if (x.twin) {
+    const t = x.twin;
+    rows.push(row("Своя вещь", `<p>✗ Свою вещь соседу не подарить и не надеть — только её соседскую версию.</p>`));
+    rows.push(row("Соседская версия (из «Соседского гардероба»)", `<p>${t.price ? `🐰 ${t.price} соседских имидж-монет. ` : ""}Купить можно, когда у тебя есть эта вещь${x.nb?.unlock ? "; засчитывается в счётчик 5 нарядов" : ""}.</p>
+      <p>${t.gift ? `${t.gift.ok ? "✓" : "✗"} ${esc(t.gift.why || "")}` : ""}</p>${reactHtml(t.react)}`));
+  } else if (x.gift) rows.push(row("Подарок соседям", `<p>${x.gift.ok ? "✓" : "✗"} ${esc(x.gift.why || "")}</p>${reactHtml(x.react)}`));
   if (x.trade_in) rows.push(row("Соседский гардероб", `<p>${x.trade_in.ok ? "♻" : "✗"} ${esc(x.trade_in.why || "")}</p>`));
-  if (x.nb) rows.push(row("Надеть на соседа", `<p>🐰 ${x.nb.own
+  if (x.nb) rows.push(row(x.twin ? "Кому подойдёт соседская версия" : "Надеть на соседа", `<p>${x.twin ? "" : `🐰 ${x.nb.own
       ? "Это «одежда соседа»: её дарят соседу и надевают через «Рекомендации по стилю» (5 уровень доверия)."
-      : `Есть версия для соседей в «Соседском гардеробе»${x.nb.price ? ` за ${x.nb.price} имидж-монет` : ""}. Купить её можно, когда у тебя есть эта вещь${x.nb.unlock ? "; засчитывается в счётчик 5 нарядов" : ""}.`}<br>
+      : `Есть версия для соседей в «Соседском гардеробе»${x.nb.price ? ` за ${x.nb.price} имидж-монет` : ""}. Купить её можно, когда у тебя есть эта вещь${x.nb.unlock ? "; засчитывается в счётчик 5 нарядов" : ""}.`}<br>`}
       Размеры: ${esc(x.nb.sizes.join(", ") || "—")}${x.nb.who.length ? `<br>Подойдёт: ${esc(x.nb.who.join(", "))}` : ""}</p>`));
   const use = [x.cook && `нужен в ${x.cook} рецептах готовки`, x.diy_uses && `нужен в ${x.diy_uses} рецептах мастерской`,
     x.compost && `компостер: N ${x.compost.n} · P ${x.compost.p} · K ${x.compost.k}`, x.teaches && `учит: ${esc(Array.isArray(x.teaches) ? x.teaches.map(t => t.ru || t).join(", ") : x.teaches)}`].filter(Boolean);
