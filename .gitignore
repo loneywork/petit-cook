@@ -8,3 +8,4 @@ data/game.new/
 data/game.old/
 data/ru_game.json.new
 tools/pipeline/cache/**/*.tmp
+.devtools/

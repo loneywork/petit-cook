@@ -1,5 +1,5 @@
 // Дымовой тест интерфейса: вставляет samples/*.png, проходит все вкладки, проверяет отсутствие ошибок.
-// Запуск: cp tools/ui_smoke.mjs /tmp/pwtest/ && cd /tmp/pwtest && nice -n 10 node ui_smoke.mjs [ширина высота]
+// Запуск: cp tools/ui_smoke.mjs .devtools/ && nice -n 10 node .devtools/ui_smoke.mjs [ширина высота]  (в .devtools: npm i playwright-core)
 import { chromium } from 'playwright-core';
 import fs from 'fs';
 

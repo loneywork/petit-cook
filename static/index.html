@@ -15,6 +15,7 @@
   <nav class="tabs" id="tabs">
     <button data-tab="cook" class="on">Что приготовить</button>
     <button data-tab="search">Все рецепты</button>
+    <button data-tab="catalog">Каталог</button>
     <button data-tab="triage">Разбор</button>
     <button data-tab="clothes">Одежда</button>
     <button data-tab="compost">Компостер</button>
@@ -50,7 +51,11 @@
   <section>
     <h2>Можно приготовить <small id="canNote"></small></h2>
     <div class="opts-row" style="margin:-4px 0 10px">
-      <label><input type="checkbox" id="onlyLearned"> только мои рецепты <span class="empty" id="learnedNote"></span></label>
+      <div class="chips" id="bookFilter" role="group" aria-label="Книга рецептов">
+        <button data-b="">все</button><button data-b="mine">в моей книге</button><button data-b="missing">нет в книге</button>
+        <button data-b="discover" title="Рецепта нет в книге, но его можно изучить: «Изучение блюда» или готовка «По вдохновению» с этими ингредиентами">изучить «По вдохновению»</button>
+      </div>
+      <span class="empty" id="learnedNote"></span>
       <label>сортировать <select id="sortBy"><option value="strength">по силе</option><option value="times">по количеству порций</option><option value="name">по названию</option></select></label>
     </div>
     <div class="opts-row" style="margin:-2px 0 10px">
@@ -94,7 +99,8 @@
     <div class="chips" id="searchFilter" style="margin-bottom:12px">
       <button data-f="" class="on">все</button><button data-f="can">можно сейчас</button>
       <button data-f="almost">не хватает 1</button><button data-f="blocked">недоступные</button>
-      <button data-f="learned">мои рецепты</button><button data-f="unlearned">ещё не изучены</button>
+      <button data-f="learned">в моей книге</button><button data-f="unlearned">нет в книге</button>
+      <button data-f="discover">можно изучить самому</button>
     </div>
     <p class="empty" style="margin:-4px 0 12px;font-size:13px">Отметь галочкой рецепты, которые уже есть в твоей книге — тогда во вкладке «Что приготовить» можно показывать только их.</p>
     <div class="dishes" id="searchList"></div>
@@ -120,6 +126,24 @@
     <p class="empty" style="font-size:13px;margin:12px 0 0">Как считает игра (по её файлам): число мешков растёт ступенями по «весу» партии
       (от 7 — 10 мешков, дальше 15, 20, … до потолка уровня фермерства), лишний вес сгорает. Тип каждого мешка случаен:
       обычно 50% «Крупноплод» и по 25% остальных; если набрать нужный порог, доля «Суперкачества» или «Суперскорости» растёт до ~38%.</p>
+  </section>
+</main>
+
+<main data-tab="catalog" class="hidden">
+  <section>
+    <h2>Каталог всех вещей игры <small id="catNote"></small></h2>
+    <input type="text" id="catSearch" placeholder="Название (рус./англ.), например «амур», «табурет», «Mango»…" autocomplete="off" style="width:100%;font-size:16px;padding:9px 12px;margin-bottom:10px">
+    <div class="chips" id="catKinds" style="margin-bottom:10px"></div>
+    <div class="opts-row" style="margin-bottom:12px">
+      <label>подарки <select id="catGift"><option value="">любые</option><option value="ok">можно дарить</option><option value="no">нельзя дарить</option></select></label>
+      <label>нравится соседу <select id="catNb"><option value="">—</option></select></label>
+      <label><input type="checkbox" id="catCook"> нужен в готовке</label>
+      <label><input type="checkbox" id="catTrade"> можно сдать в гардероб</label>
+      <label><input type="checkbox" id="catMine"> есть у меня</label>
+      <label>сортировать <select id="catSort"><option value="name">по названию</option><option value="sell">по цене</option><option value="rank">по редкости</option></select></label>
+    </div>
+    <div class="catgrid" id="catList"><div class="empty">Загружаю каталог…</div></div>
+    <div style="text-align:center;margin-top:12px"><button id="catMore" class="hidden">Показать ещё</button></div>
   </section>
 </main>
 
@@ -213,7 +237,8 @@ const state = {
   gifted: JSON.parse(localStorage.getItem("gifted") || "{}"),   // сосед -> игровой день, когда подарено
   triFilter: "",
   learned: new Set(JSON.parse(localStorage.getItem("learned") || "[]")),
-  onlyLearned: localStorage.getItem("onlyLearned") === "1",
+  notInBook: new Set(JSON.parse(localStorage.getItem("notInBook") || "[]")),
+  bookFilter: localStorage.getItem("bookFilter") ?? (localStorage.getItem("onlyLearned") === "1" ? "mine" : ""),
   sortBy: localStorage.getItem("sortBy") || "strength",
   tab: "cook", search: "", searchFilter: "", compostTarget: "yield",
 };
@@ -265,6 +290,7 @@ $("#tabs").onclick = e => {
   if (state.tab === "gifts") loadGifts();
   if (state.tab === "triage") loadTriage();
   if (state.tab === "clothes") loadClothing();
+  if (state.tab === "catalog") loadCatalog();
 };
 for (let i = 1; i <= 10; i++) $("#level").insertAdjacentHTML("beforeend", `<option value="${i}">${i}</option>`);
 $("#level").value = state.level;
@@ -514,19 +540,35 @@ function recalc() {
   }, 120);
 }
 const cookable = d => !d.freestyle && !d.hidden_slots;
-const mine = d => !state.onlyLearned || state.learned.has(d.name);
+const inBook = d => state.learned.has(d.name), notInBook = d => state.notInBook.has(d.name);
+// «изучить»: рецепта нет в книге (или не отмечен), но его открывают сами — «Изучение блюда» / «По вдохновению»
+const discoverable = d => d.discover && !inBook(d);
+const mine = d => ({"": true, mine: inBook(d), missing: notInBook(d), discover: discoverable(d)})[state.bookFilter] ?? true;
+Object.defineProperty(state, "onlyLearned", {get: () => state.bookFilter === "mine"});
 const canCook = d => cookable(d) && !d.blocked && d.picks;
 const almostCook = d => cookable(d) && !d.blocked && !d.picks && d.missing.length === 1;
-function setLearned(name, on) {
-  if (on) state.learned.add(name); else state.learned.delete(name);
+function setBook(name, value) {  // value: "have" | "missing" | null
+  state.learned.delete(name); state.notInBook.delete(name);
+  if (value === "have") state.learned.add(name);
+  if (value === "missing") state.notInBook.add(name);
   localStorage.setItem("learned", JSON.stringify([...state.learned]));
+  localStorage.setItem("notInBook", JSON.stringify([...state.notInBook]));
   render();
 }
-$("#onlyLearned").checked = state.onlyLearned;
-$("#onlyLearned").onchange = e => { state.onlyLearned = e.target.checked; localStorage.setItem("onlyLearned", state.onlyLearned ? "1" : "0"); render(); };
+const setLearned = (name, on) => setBook(name, on ? "have" : null);
+document.querySelectorAll("#bookFilter button").forEach(b => b.classList.toggle("on", b.dataset.b === state.bookFilter));
+$("#bookFilter").onclick = e => {
+  const b = e.target.closest("button"); if (!b) return;
+  state.bookFilter = b.dataset.b; localStorage.setItem("bookFilter", state.bookFilter);
+  document.querySelectorAll("#bookFilter button").forEach(x => x.classList.toggle("on", x === b));
+  render();
+};
 $("#sortBy").value = state.sortBy;
 $("#sortBy").onchange = e => { state.sortBy = e.target.value; localStorage.setItem("sortBy", state.sortBy); render(); };
-const learnBox = d => `<label class="learn" data-learn="${esc(d.name)}"><input type="checkbox" ${state.learned.has(d.name) ? "checked" : ""}> рецепт есть в книге</label>`;
+const learnBox = d => `<div class="book" data-book="${esc(d.name)}">
+  <button class="${inBook(d) ? "on" : ""}" data-v="have" title="Рецепт уже есть в моей книге">✓ в книге</button>
+  <button class="${notInBook(d) ? "on miss" : ""}" data-v="missing" title="Рецепта нет в моей книге — изучить">✗ нет в книге</button>
+  ${discoverable(d) ? `<span class="hint" title="В посуде «${esc(d.kitchen)}»: «Изучение блюда» или готовка «По вдохновению» с этими продуктами">можно изучить самому</span>` : ""}</div>`;
 function sortDishes(list) {
   const nm = d => norm(d.ru || d.name);
   const by = {strength: (a, b) => (b.strength || 0) - (a.strength || 0), times: (a, b) => (b.times || 0) - (a.times || 0),
@@ -561,15 +603,19 @@ function render() {
   } else {
     const can = sortDishes(lastResult.all.filter(d => canCook(d) && mine(d) && f(d)));
     const almost = sortDishes(lastResult.all.filter(d => almostCook(d) && mine(d) && f(d)));
-    $("#learnedNote").textContent = state.learned.size ? `(отмечено ${state.learned.size})` : "(отметь их во вкладке «Все рецепты»)";
+    $("#learnedNote").textContent = (state.learned.size || state.notInBook.size)
+      ? `в книге ${state.learned.size} · нет в книге ${state.notInBook.size}`
+      : "отмечай на карточках «✓ в книге» / «✗ нет в книге»";
+    if (state.bookFilter === "discover" && +state.level && +state.level < 3)
+      $("#learnedNote").textContent += " · «По вдохновению» открывается с 3 уровня готовки — пока только «Изучение блюда»";
     $("#canNote").textContent = `— ${can.length}; ×N — сколько раз хватит, если готовить только это блюдо`;
     $("#almostNote").textContent = `— ${almost.length}`;
     $("#can").innerHTML = can.map(d => `<div class="dish q-${d.quality}" data-i="${idx(d)}" tabindex="0" role="button">${dishHead(d)}
       <div class="ings">${picksHtml(d.picks)}</div>
-      <button class="cook" data-cook="${idx(d)}">✓ Готово</button></div>`).join("")
+      ${learnBox(d)}<div class="cookrow">${qtyBox(d)}<button class="cook" data-cook="${idx(d)}">✓ Готово</button></div></div>`).join("")
       || `<div class="empty">Пока ничего не готовится — загляни в «Не хватает одного» ниже или добавь мясо, молоко и яйца из магазина в «Инвентаре».</div>`;
     $("#almost").innerHTML = almost.map(d => `<div class="dish q-${d.quality}" data-i="${idx(d)}" tabindex="0" role="button">${dishHead(d)}
-      <div class="need">не хватает: ${esc(d.missing[0])}</div></div>`).join("") || `<div class="empty">—</div>`;
+      <div class="need">не хватает: ${esc(d.missing[0])}</div>${learnBox(d)}</div>`).join("") || `<div class="empty">—</div>`;
   }
   renderSearch();
 }
@@ -587,7 +633,7 @@ function renderSearch() {
   if (state.tab !== "search" || !lastResult) return;
   const words = norm(state.search).split(/\s+/).filter(Boolean), k = state.kitchen;
   const ff = {"": () => true, can: canCook, almost: almostCook, blocked: d => !!d.blocked,
-              learned: d => state.learned.has(d.name), unlearned: d => !state.learned.has(d.name)}[state.searchFilter];
+              learned: inBook, unlearned: notInBook, discover: discoverable}[state.searchFilter];
   const list = lastResult.all.filter(d => {
     if (k && d.kitchen !== k) return false;
     if (!ff(d)) return false;
@@ -764,6 +810,102 @@ async function loadMenu() {
   };
 }
 
+// ---- каталог всех вещей
+let CAT = null, catShown = 200;
+const catState = JSON.parse(localStorage.getItem("catalog") || "{}");
+async function loadCatalog() {
+  if (!CAT) {
+    CAT = await (await fetch("/catalog")).json();
+    CAT.items.forEach(x => { x._q = norm([x.ru, x.en, x.sub, x.sub_en, x.slot].join(" ")); });
+    const kinds = Object.entries(CAT.meta.kinds);
+    $("#catKinds").innerHTML = `<button data-k="" class="${!catState.kind ? "on" : ""}">всё</button>` +
+      kinds.map(([k, v]) => `<button data-k="${k}" class="${catState.kind === k ? "on" : ""}">${esc(v.ru.toLowerCase())} <small>${v.count}</small></button>`).join("");
+    const nbs = [...new Set(CAT.items.flatMap(x => [...(x.react?.love || []), ...(x.react?.like || [])]))].sort((a, b) => a.localeCompare(b, "ru"));
+    $("#catNb").innerHTML += nbs.map(n => `<option>${esc(n)}</option>`).join("");
+    for (const [id, key] of [["#catGift", "gift"], ["#catNb", "nb"], ["#catSort", "sort"]]) if (catState[key]) $(id).value = catState[key];
+    for (const [id, key] of [["#catCook", "cook"], ["#catTrade", "trade"], ["#catMine", "mine"]]) $(id).checked = !!catState[key];
+    if (catState.q) $("#catSearch").value = catState.q;
+  }
+  renderCatalog();
+}
+function saveCat() {
+  Object.assign(catState, {q: $("#catSearch").value, gift: $("#catGift").value, nb: $("#catNb").value, sort: $("#catSort").value,
+    cook: $("#catCook").checked, trade: $("#catTrade").checked, mine: $("#catMine").checked});
+  localStorage.setItem("catalog", JSON.stringify(catState));
+}
+let catTimer = 0;
+$("#catSearch").oninput = () => { clearTimeout(catTimer); catTimer = setTimeout(() => { catShown = 200; saveCat(); renderCatalog(); }, 120); };
+["#catGift", "#catNb", "#catSort", "#catCook", "#catTrade", "#catMine"].forEach(id => $(id).onchange = () => { catShown = 200; saveCat(); renderCatalog(); });
+$("#catKinds").onclick = e => {
+  const b = e.target.closest("button"); if (!b) return;
+  catState.kind = b.dataset.k; catShown = 200;
+  document.querySelectorAll("#catKinds button").forEach(x => x.classList.toggle("on", x === b));
+  saveCat(); renderCatalog();
+};
+$("#catMore").onclick = () => { catShown += 300; renderCatalog(); };
+const catKey = x => x.kind === "clothing" ? `cloth:${x.id}` : x.en;
+function catHave() {
+  const inv = inventory(), m = new Map();
+  for (const [n, c] of Object.entries(inv)) m.set(n, c);
+  return m;
+}
+function renderCatalog() {
+  if (!CAT) return;
+  const words = norm($("#catSearch").value).split(/\s+/).filter(Boolean), have = catHave();
+  const gift = $("#catGift").value, nb = $("#catNb").value, cook = $("#catCook").checked, trade = $("#catTrade").checked, mineOnly = $("#catMine").checked;
+  let list = CAT.items.filter(x => (!catState.kind || x.kind === catState.kind) && words.every(w => x._q.includes(w))
+    && (!gift || (gift === "ok") === !!x.gift?.ok) && (!nb || (x.react?.love || []).includes(nb) || (x.react?.like || []).includes(nb))
+    && (!cook || x.cook) && (!trade || x.trade_in?.ok) && (!mineOnly || have.get(catKey(x))));
+  const sort = $("#catSort").value;
+  const nm = x => x.ru || x.en;
+  list.sort(sort === "sell" ? (a, b) => (b.sell || 0) - (a.sell || 0) : sort === "rank" ? (a, b) => (b.rank || 0) - (a.rank || 0) || nm(a).localeCompare(nm(b), "ru")
+    : (a, b) => nm(a).localeCompare(nm(b), "ru"));
+  $("#catNote").textContent = `— найдено ${list.length} из ${CAT.items.length}`;
+  $("#catList").innerHTML = list.slice(0, catShown).map(x => {
+    const n = have.get(catKey(x));
+    const love = x.react?.love?.length ? `❤ ${x.react.love.join(", ")}` : "", like = x.react?.like?.length ? `👍 ${x.react.like.length}` : "";
+    return `<div class="catcard q${x.rank || 0}" data-cat="${CAT.items.indexOf(x)}" tabindex="0" role="button">
+      ${x.icon ? `<img src="/gicon/${encodeURIComponent(x.icon)}" alt="" loading="lazy">` : `<span class="noimg"></span>`}
+      <div class="ct"><b>${esc(x.ru || x.en)}</b>${n ? ` <span class="have">у тебя ×${n}</span>` : ""}
+        <div class="sub">${esc([x.sub || CAT.meta.kinds[x.kind]?.ru, x.rarity, x.sell ? `${x.sell} 🪙` : ""].filter(Boolean).join(" · "))}</div>
+        <div class="sub">${esc([x.gift ? (x.gift.ok ? "🎁 можно дарить" : "🎁 нельзя") : "", love, like, x.cook ? `🍳 ${x.cook} рец.` : "",
+          x.trade_in?.ok ? `♻ ${x.trade_in.tokens}` : ""].filter(Boolean).join(" · "))}</div></div></div>`;
+  }).join("") || `<div class="empty">Ничего не найдено.</div>`;
+  $("#catMore").classList.toggle("hidden", list.length <= catShown);
+}
+function openCatItem(x) {
+  const row = (t, v) => v ? `<div><h3>${t}</h3>${v}</div>` : "";
+  const li = a => a && a.length ? `<ul>${a.map(v => `<li>${v}</li>`).join("")}</ul>` : "";
+  const names = a => (a || []).map(v => esc(v.ru)).join(", ");
+  const w = x.where;
+  const rows = [`<div class="dlg-head q${x.rank || 0}">${x.icon ? `<img src="/gicon/${encodeURIComponent(x.icon)}" alt="">` : `<div class="noimg"></div>`}
+      <div><div class="nm">${esc(x.ru || x.en)}</div><div class="empty">${esc(x.en)}</div></div><button id="dlgClose" title="закрыть">✕</button></div>`,
+    `<p>${esc([CAT.meta.kinds[x.kind]?.ru, x.sub, x.slot, x.rarity && `качество: ${x.rarity}`].filter(Boolean).join(" · "))}</p>`];
+  const n = catHave().get(catKey(x)); if (n) rows.push(`<p><b>У тебя: ×${n}</b></p>`);
+  rows.push(row("Как получить", li([...(x.get || []).map(esc),
+    ...(x.shop || []).map(s => `${esc(s.shop)}: ${s.price} ${esc(s.cur || "")}${s.page ? ` <span class="empty">(${esc(s.page)})</span>` : ""}`),
+    x.diy ? `Мастерская${x.diy.card ? ` (карта «${esc(x.diy.card)}»)` : ""}: ${x.diy.mats.map(m => `${esc(m.ru)} ×${m.n}`).join(", ")}` : ""].filter(Boolean))
+    || `<p class="empty">в данных игры не указано</p>`));
+  if (w) rows.push(row("Где и когда", `<p>${esc([w.area, w.region, w.time, w.weather, w.season].filter(Boolean).join(" · "))}</p>`));
+  if (x.seed || x.plant || x.grows || x.harvest) rows.push(row("Посадки", `<p>${[x.seed && `семена: ${names(x.seed)}`, x.plant && `растение: ${names(x.plant)}`,
+    x.grows && `вырастает: ${names(x.grows)}`, x.harvest && `урожай: ${names(x.harvest)}`].filter(Boolean).join("<br>")}</p>`));
+  if (x.gift) rows.push(row("Подарок соседям", `<p>${x.gift.ok ? "✓" : "✗"} ${esc(x.gift.why || "")}</p>
+    ${x.react ? `<p>${[x.react.love?.length && `❤ обожают: ${esc(x.react.love.join(", "))}`, x.react.like?.length && `👍 нравится: ${esc(x.react.like.join(", "))}`,
+      x.react.dislike?.length && `✗ не любят: ${esc(x.react.dislike.join(", "))}`].filter(Boolean).join("<br>")}</p>` : ""}`));
+  if (x.trade_in) rows.push(row("Соседский гардероб", `<p>${x.trade_in.ok ? "♻" : "✗"} ${esc(x.trade_in.why || "")}</p>`));
+  const use = [x.cook && `нужен в ${x.cook} рецептах готовки`, x.diy_uses && `нужен в ${x.diy_uses} рецептах мастерской`,
+    x.compost && `компостер: N ${x.compost.n} · P ${x.compost.p} · K ${x.compost.k}`, x.teaches && `учит: ${esc(Array.isArray(x.teaches) ? x.teaches.map(t => t.ru || t).join(", ") : x.teaches)}`].filter(Boolean);
+  if (use.length) rows.push(row("Где пригодится", li(use)));
+  const price = [x.sell && `продать Гленну: ${x.sell} монеток`, x.stars && `за звёзды: ${x.stars.join(" / ")}`, x.greenmarket && `Зелёный рынок: ${x.greenmarket.join("–")}`].filter(Boolean);
+  if (price.length) rows.push(row("Цена", `<p>${price.join("<br>")}</p>`));
+  if (x.desc) rows.push(`<p class="desc">${esc(x.desc)}</p>`);
+  $("#dlgBody").innerHTML = rows.join("");
+  $("#dlgClose").onclick = () => $("#dlg").close();
+  $("#dlg").showModal();
+}
+$("#catList").addEventListener("click", e => { const c = e.target.closest("[data-cat]"); if (c) openCatItem(CAT.items[+c.dataset.cat]); });
+$("#catList").addEventListener("keydown", e => { const c = e.target.closest("[data-cat]"); if (c && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openCatItem(CAT.items[+c.dataset.cat]); } });
+
 // ---- одежда
 async function loadClothing() {
   const inv = inventory();
@@ -836,11 +978,21 @@ function toast(text, undo) {
   $("#toast").classList.remove("hidden");
   clearTimeout(toastTimer); toastTimer = setTimeout(() => $("#toast").classList.add("hidden"), 7000);
 }
-function cookDish(d) {
-  d.picks.forEach(p => { state.used[p.name] = (state.used[p.name] || 0) + 1; });
-  state.history.push({dish: d.ru || d.name, picks: d.picks.map(p => p.name)});
+const qtyBox = d => d.times > 1
+  ? `<input type="number" class="qty" min="1" max="${d.times}" value="1" aria-label="Сколько порций" title="Сколько порций приготовила (до ${d.times})" data-qty="${idx(d)}">`
+  : "";
+async function cookDish(d, n = 1) {
+  n = Math.max(1, Math.min(n || 1, d.times || 1));
+  let picks = d.picks.map(p => p.name), done = 1;
+  if (n > 1) {
+    const r = await (await fetch("/dish_batch", {method: "POST", body: JSON.stringify({inventory: inventory(), name: d.name, n})})).json();
+    picks = r.picks; done = r.done;
+    if (!done) return;
+  }
+  picks.forEach(x => { state.used[x] = (state.used[x] || 0) + 1; });
+  state.history.push({dish: done > 1 ? `${d.ru || d.name} ×${done}` : (d.ru || d.name), picks});
   recalc();
-  toast(`Приготовлено: ${d.ru || d.name}. Ингредиенты вычтены.`, () => $("#undoCook").click());
+  toast(`Приготовлено: ${d.ru || d.name}${done > 1 ? ` ×${done}` : ""}. Ингредиенты вычтены.`, () => $("#undoCook").click());
 }
 async function ping() {
   try { await fetch("/ping", {cache: "no-store"}); $("#offline").classList.add("hidden"); }
@@ -868,17 +1020,18 @@ function openDish(d) {
   const meta = [d.category && d.category + " блюдо", d.kitchen, d.level ? `уровень ${d.level}` : "", d.strength ? `сила +${d.strength}` : "", d.quality_ru && `качество: ${d.quality_ru}`].filter(Boolean);
   rows.push(`<p>${esc(meta.join(" · "))}${d.effect ? `<br>Эффект: <b>${esc(d.effect)}</b>` : ""}</p>`);
   if (d.blocked) rows.push(`<div class="blockmsg">Сейчас недоступно: ${esc(d.blocked)}</div>`);
-  rows.push(learnBox(d).replace('class="learn"', 'class="learn" style="font-size:15px;color:var(--ink)"'));
+  rows.push(learnBox(d));
   rows.push(`<div class="src"><h3>Где взять рецепт</h3><p>${esc(d.source)}</p></div>`);
   rows.push(`<div><h3>Состав</h3><ul>${d.slots.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`);
   if (d.freestyle) rows.push(`<p>Это блюдо свободной готовки: подойдут любые продукты нужного типа.</p>`);
   else if (d.picks) rows.push(`<div><h3>Возьмёшь из инвентаря</h3><div class="chips">${picksHtml(d.picks)}</div></div>
-    <div><button class="primary" id="dlgCook">✓ Приготовлено</button> <span class="empty">хватит на ×${d.times}</span></div>`);
+    <div class="cookrow">${d.times > 1 ? `<input type="number" class="qty" id="dlgQty" min="1" max="${d.times}" value="1" aria-label="Сколько порций">` : ""}
+      <button class="primary" id="dlgCook">✓ Приготовлено</button> <span class="empty">хватит на ×${d.times}</span></div>`);
   else rows.push(`<p class="status warn">Не хватает: ${esc(d.missing.join(", "))}${d.hidden_slots ? " + неизвестный ингредиент (???)" : ""}</p>`);
   if (d.description) rows.push(`<p class="desc">${esc(d.description)}</p>`);
   $("#dlgBody").innerHTML = rows.join("");
   $("#dlgClose").onclick = () => $("#dlg").close();
-  if (d.picks && !d.freestyle) $("#dlgCook").onclick = () => { cookDish(d); $("#dlg").close(); };
+  if (d.picks && !d.freestyle) $("#dlgCook").onclick = () => { cookDish(d, $("#dlgQty") ? +$("#dlgQty").value : 1); $("#dlg").close(); };
   $("#dlg").showModal();
 }
 $("#dlg").addEventListener("click", e => { if (e.target === $("#dlg")) $("#dlg").close(); });
@@ -892,9 +1045,21 @@ document.body.addEventListener("change", e => {
 });
 document.body.addEventListener("click", e => {
   if (e.target.closest("[data-learn]")) { e.stopPropagation(); return; }
+  const bk = e.target.closest("[data-book] button");
+  if (bk) {
+    const name = bk.closest("[data-book]").dataset.book, v = bk.dataset.v;
+    const cur = state.learned.has(name) ? "have" : state.notInBook.has(name) ? "missing" : null;
+    setBook(name, cur === v ? null : v);
+    if ($("#dlg").open) { const d = lastResult.all.find(x => x.name === name); if (d) openDish(d); }
+    e.stopPropagation(); return;
+  }
   if (!lastResult || e.target.closest("dialog")) return;
   const cookBtn = e.target.closest("[data-cook]");
-  if (cookBtn) { cookDish(lastResult.all[+cookBtn.dataset.cook]); return; }
+  if (cookBtn) {
+    const q = cookBtn.parentElement.querySelector(".qty");
+    cookDish(lastResult.all[+cookBtn.dataset.cook], q ? +q.value : 1); return;
+  }
+  if (e.target.closest(".qty")) { e.stopPropagation(); return; }
   const card = e.target.closest(".dish[data-i]");
   if (card) openDish(lastResult.all[+card.dataset.i]);
 });

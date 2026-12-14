@@ -7,8 +7,9 @@
   compost/compost.json, gifts/gifts.json, prices/prices.json
   datamine/tags.json (RU-имена тегов), datamine/recipes_diy.json (верстак)
   ru/ru.json                             — RU-имена (запасной вариант)
-  icons/<id>.png                         — иконки новых id (icons.py)
-Выход (--out, по умолчанию data/game): items, recipes, compost, gifts, prices, diy_uses, tags_ru, meta .json и
+  catalog/catalog.json                   — каталог всех живых предметов (build_catalog.py)
+  icons/<id>.png                         — иконки новых id (icons.py, build_catalog.py)
+Выход (--out, по умолчанию data/game): items, recipes, compost, gifts, prices, diy_uses, tags_ru, catalog, meta .json и
 icons/<id>.png. Иконки из --prev (по умолчанию data/game/icons) переносятся как есть.
 """
 import argparse
@@ -107,6 +108,19 @@ def build_diy_uses():
     return out
 
 
+def build_catalog(out, icons):
+    """build/catalog/catalog.json → out/catalog.json; иконки из build/icons, у записей без файла icon убирается."""
+    cat = load(BUILD / "catalog/catalog.json")
+    for e in cat["items"]:
+        ic = e.get("icon")
+        if ic and not (icons / ic).exists() and (BUILD / "icons" / ic).exists():
+            shutil.copyfile(BUILD / "icons" / ic, icons / ic)
+        if ic and not (icons / ic).exists():
+            del e["icon"]
+    (out / "catalog.json").write_text(json.dumps(cat, ensure_ascii=False, separators=(",", ":")))
+    return cat
+
+
 def write(path, obj):
     path.write_text(json.dumps(obj, ensure_ascii=False, indent=1))
 
@@ -131,10 +145,12 @@ def main():
     write(a.out / "diy_uses.json", build_diy_uses())
     write(a.out / "items.json", items)
     write(a.out / "recipes.json", recipes)
+    cat = build_catalog(a.out, icons)
     meta = version()
     (a.out / "meta.json").write_text(json.dumps({"build": meta.get("build"), "dataRevision": meta.get("dataRevision"),
                                                  "resRevision": meta.get("resRevision")}, indent=1))
-    print("items", len(items), "with icon", sum(1 for v in items.values() if v["icon"]), "recipes", len(recipes))
+    print("items", len(items), "with icon", sum(1 for v in items.values() if v["icon"]), "recipes", len(recipes),
+          "catalog", len(cat["items"]), "with icon", sum(1 for e in cat["items"] if e.get("icon")))
 
 
 if __name__ == "__main__":

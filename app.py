@@ -138,6 +138,8 @@ def cook(req):
                 "dish_type": r.get("dish_type"), "effect_chance": r.get("effect_chance"),
                 "category": pc.CATEGORY_RU.get(r["category"], r["category"]), "effect": r["effect"],
                 "description": r["description"], "source": r["source"],
+                # рецепт можно открыть самому: «Изучение блюда» / готовка «По вдохновению» с нужными ингредиентами
+                "discover": (r.get("how_to_get") or "").startswith(("Chef Level", "Freestyle")),
                 "slots": [pc.slot_text(s) for s in r["slots"]],
                 "freestyle": r["freestyle"], "hidden_slots": r["hidden_slots"], "blocked": t["blocked"],
                 "times": t["times"], "picks": [item_info(x) for x in t["picks"]] if t["picks"] else None,
@@ -218,6 +220,22 @@ def triage_plan(req):
                        "cook": [pc.RU.get(n) or n for n in r["cook"]],
                        "loves": [pc.RU.get(n) or n for n in r["loves"]], "likes": [pc.RU.get(n) or n for n in r["likes"]],
                        "aleo": [gifts.TAG_RU.get(t, t) for t in r["aleo"]]} for r in rows]}
+
+
+def dish_batch(req):
+    """Продукты на N порций блюда подряд (каждая следующая порция подбирается из того, что осталось)."""
+    left = {pc.canonical(k): int(v) for k, v in req.get("inventory", {}).items() if int(v) > 0}
+    r = next((r for r in pc.recipes() if r["name"] == req.get("name")), None)
+    picks, done = [], 0
+    for _ in range(max(1, min(int(req.get("n") or 1), 99))):
+        p = r and r["slots"] and pc.assign(r["slots"], left)
+        if not p:
+            break
+        for x in p:
+            left[x] -= 1
+        picks += p
+        done += 1
+    return {"done": done, "picks": picks}
 
 
 def clothing_plan(req):
@@ -304,6 +322,10 @@ class H(BaseHTTPRequestHandler):
                 self.send(200, f.read_bytes(), types[f.suffix])
             else:
                 self.send(404, b"", "text/plain")
+        elif u.path == "/catalog":
+            self.send(200, (ROOT / "data" / "game" / "catalog.json").read_bytes(), "application/json; charset=utf-8")
+        elif u.path.startswith("/gicon/"):
+            self.file(GAME_ICONS / Path(u.path[len("/gicon/"):]).name)
         elif u.path == "/ping":
             self.json({"ok": True})
         elif u.path == "/neighbors":
@@ -329,6 +351,8 @@ class H(BaseHTTPRequestHandler):
             self.json(rematch(json.loads(body)))
         elif self.path == "/compost":
             self.json(compost_plan(json.loads(body)))
+        elif self.path == "/dish_batch":
+            self.json(dish_batch(json.loads(body)))
         elif self.path == "/clothing":
             self.json(clothing_plan(json.loads(body)))
         elif self.path == "/menu":

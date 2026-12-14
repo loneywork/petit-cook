@@ -539,3 +539,32 @@ dialog::backdrop { background: rgba(45, 34, 24, .42); backdrop-filter: blur(3px)
 
 nav.tabs button[data-tab=clothes] { --ic: url(/static/ic/shirt.svg); }
 .howto p { margin: 8px 0; line-height: 1.45; }
+
+/* книга рецептов на карточках */
+.book { grid-column: 1 / -1; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-top: 6px; }
+.dlg .book { grid-column: auto; margin-top: 0; }
+.book button { padding: 3px 10px; font-size: .8125rem; border-radius: 999px; background: transparent; }
+.book button.on { background: #e3f1e3; border-color: #9cc7a4; color: #2f6b3c; font-weight: 700; }
+.book button.on.miss { background: #fbe3dc; border-color: #e3a998; color: #8e3f33; }
+.book .hint { font-size: .8125rem; color: var(--ok); }
+.dish .cook { margin-top: 6px; }
+
+.cookrow { grid-column: 1 / -1; display: flex; gap: 6px; align-items: center; margin-top: 6px; }
+.cookrow .cook { margin-top: 0; }
+.qty { width: 4.2em; padding: 4px 6px; text-align: center; font-variant-numeric: tabular-nums; }
+
+/* каталог */
+nav.tabs button[data-tab=catalog] { --ic: url(/static/ic/catalog.svg); }
+.catgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 8px; }
+.catcard { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 10px; align-items: center; cursor: pointer;
+  background: var(--card, #fffdf7); border: 1px solid var(--line); border-radius: 14px; padding: 8px 10px; }
+.catcard:hover { border-color: var(--accent); }
+.catcard img, .catcard .noimg { width: 52px; height: 52px; border-radius: 50%; background: #d9d6cf; display: block; }
+.catcard.q1 img { background: #b5c1ae; } .catcard.q2 img { background: #c6b3cb; } .catcard.q3 img, .catcard.q4 img { background: #ebcf8c; }
+.catcard .ct { min-width: 0; line-height: 1.3; }
+.catcard .sub { color: var(--muted); font-size: .8125rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.catcard .have { font-size: .75rem; font-weight: 700; color: var(--ok); background: #e3f1e3; border-radius: 999px; padding: 0 7px; }
+#catKinds button small { color: var(--muted); font-weight: 400; }
+.dlg-head.q1 img { background: #b5c1ae; } .dlg-head.q2 img { background: #c6b3cb; } .dlg-head.q3 img, .dlg-head.q4 img { background: #ebcf8c; }
+.dlg-head.q0 img { background: #d9d6cf; }
+@media (min-width: 701px) { nav.tabs { flex-wrap: wrap; overflow: visible; } }

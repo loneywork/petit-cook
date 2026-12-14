@@ -9,8 +9,9 @@
 ## Что умеет
 
 - **Распознаёт инвентарь по скриншоту**: рыбу, насекомых, жителей берега, урожай всех сортов, цветы, материалы, блюда — и количество в углу ячейки. Скриншот разбирается меньше чем за секунду. Если в каком-то предмете программа не уверена, она спросит, а твой ответ запомнит.
-- **«Что приготовить»** — блюда, на которые хватает продуктов (с точными требованиями к качеству ингредиентов), и блюда, где не хватает одного продукта. Кнопка **«Собрать меню»** составляет план на весь инвентарь, чтобы блюда не делили продукты между собой. «✓ Готово» вычитает ингредиенты.
+- **«Что приготовить»** — блюда, на которые хватает продуктов (с точными требованиями к качеству ингредиентов), и блюда, где не хватает одного продукта. Кнопка **«Собрать меню»** составляет план на весь инвентарь, чтобы блюда не делили продукты между собой. «✓ Готово» вычитает ингредиенты — можно сразу на несколько порций. На каждом блюде есть «✓ в книге / ✗ нет в книге», а фильтр **«изучить „По вдохновению“»** показывает рецепты, которых нет в книге, но которые можно открыть самому из того, что у тебя есть.
 - **«Все рецепты»** — поиск по всем 166 блюдам, включая закрытые: состав, сила, эффект и **где взять рецепт** (уровень готовки, сосед на 8 уровне дружбы, письмо на день рождения, событие…). Можно отмечать рецепты, которые уже есть в твоей книге.
+- **«Каталог»** — все 4269 вещей игры: существа, урожай, цветы, материалы, блюда, мебель, одежда… Поиск по названию, фильтры «можно дарить», «нравится соседу», «нужен в готовке», «можно сдать в гардероб», «есть у меня». У каждой вещи — как получить (магазин и цена, мастерская, посадки, где и когда ловится), кому из соседей понравится, где пригодится и сколько стоит.
 - **«Разбор»** — по каждому предмету совет: подарить, приготовить, оставить для мастерской, продать или в компостер, с ценой у Гленна.
 - **«Одежда»** — вставь скриншот вкладки «Одежда»: программа покажет, что можно сдать в «Автомат переработки» «Соседского гардероба» и за сколько соседских имидж-монет, у каких вещей есть версия для соседей и кому она подойдёт по размеру, и сколько ещё нужно нарядов, чтобы автомат открылся.
 - **«Компостер»** — подбирает партию под нужное удобрение («Крупноплод», «Суперкачество», «Суперскорость») по модели из файлов игры: пороги бонусов, число мешков и время для твоего уровня фермерства.
@@ -82,7 +83,7 @@ cd petit-cook
 
 ## English
 
-**petit-cook** is a local helper for *Petit Planet*: paste a screenshot of your in-game inventory with **Ctrl+V** and it recognises the items (under a second per screenshot) and shows what you can cook, which clothes can be traded in at the Neighbor Wardrobe, a whole-inventory menu plan, where to get every recipe, a per-item "gift / cook / craft / sell / compost" triage, a composter batch planner based on the game's own formulas, and today's gift plan for each neighbour. The UI is in Russian (official in-game Russian names).
+**petit-cook** is a local helper for *Petit Planet*: paste a screenshot of your in-game inventory with **Ctrl+V** and it recognises the items (under a second per screenshot) and shows what you can cook, which clothes can be traded in at the Neighbor Wardrobe, a searchable catalog of all 4,269 in-game items (how to get, gifts, uses, prices), a whole-inventory menu plan, where to get every recipe, a per-item "gift / cook / craft / sell / compost" triage, a composter batch planner based on the game's own formulas, and today's gift plan for each neighbour. The UI is in Russian (official in-game Russian names).
 
 Install: Python 3.10+, then `run.bat` (Windows) or `./run.sh` (Linux/macOS); it opens <http://127.0.0.1:8765/>. Everything runs locally; nothing is uploaded and the game is never touched.
 

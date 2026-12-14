@@ -66,7 +66,7 @@ fi
 
 # 3. сборщики (независимые — параллельно, не больше 4)
 step "сборщики"
-rm -rf "$BUILD/ru" "$BUILD/database" "$BUILD/tags" "$BUILD/recipes" "$BUILD/compost" "$BUILD/gifts" "$BUILD/prices" "$BUILD/datamine"
+rm -rf "$BUILD/ru" "$BUILD/database" "$BUILD/tags" "$BUILD/recipes" "$BUILD/compost" "$BUILD/gifts" "$BUILD/prices" "$BUILD/datamine" "$BUILD/catalog"
 run_stage() {
   for s in $1; do
     if ! (cd "$ROOT/tools/pipeline" && nice -n 10 "$PY" "$s.py") >"$BUILD/logs/$s.log" 2>&1; then
@@ -84,6 +84,12 @@ step "иконки"
 iflag=(); [ $OFFLINE = 1 ] && iflag=(--offline)
 (cd tools/pipeline && nice -n 10 "$PY" icons.py "${iflag[@]}")
 
+# 4б. каталог всех живых предметов (нужны все сборщики выше; докачивает иконки мебели и прочего в build/icons)
+step "каталог"
+(cd tools/pipeline && nice -n 10 "$PY" build_catalog.py "${iflag[@]}") >"$BUILD/logs/build_catalog.log" 2>&1 \
+  || { echo "ОШИБКА в build_catalog.py (build/logs/build_catalog.log):" >&2; tail -15 "$BUILD/logs/build_catalog.log" >&2; exit 1; }
+echo "   $(tail -1 "$BUILD/logs/build_catalog.log" | cut -c1-200)"
+
 # 5. data/game во временную папку
 step "build_game_data"
 rm -rf "$NEW"
@@ -99,6 +105,13 @@ for f, n in need.items():
     v = json.loads((d / f).read_text())
     if len(v) < n:
         sys.exit(f"проверка: {f} подозрительно мал ({len(v)})")
+cat = json.loads((d / "catalog.json").read_text())["items"]
+kinds = {e["kind"] for e in cat}
+mb = (d / "catalog.json").stat().st_size / 2**20
+if len(cat) < 3000 or not {"creature", "furniture", "clothing", "dish", "crop"} <= kinds or mb > 8:
+    sys.exit(f"проверка: catalog.json подозрителен ({len(cat)} записей, {mb:.1f} МБ, виды {sorted(kinds)})")
+if sum(1 for e in cat if e.get("get") or e.get("shop")) < 0.8 * len(cat):
+    sys.exit("проверка: в catalog.json меньше 80% записей с «как получить»")
 EOF
 
 # 6. сводка изменений
