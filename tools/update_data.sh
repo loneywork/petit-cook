@@ -15,9 +15,11 @@ VENDOR="$ROOT/vendor/CozyGameData"
 BUILD="$ROOT/build"
 NEW="$ROOT/data/game.new"
 OLD="$ROOT/data/game.old"
+LANGS=(EN RU CHS CHT JP KR DE FR ES PT IT ID TH TR VI)   # TextMap всех языков клиента (build_i18n.py)
 SPARSE=(/BinOutput/Json/Entities/TagToIdMappingCfg.json
         /BinOutput/Json/NewTag/TagStructure_EntityTag.json
         /BinOutput/Json/NewTag/Data/EntityTag/TagUIData.json)
+for l in "${LANGS[@]}"; do SPARSE+=("/TextMap/TextMap$l.json"); done
 
 OFFLINE=0 PULL=1 WITH_WEB=0 DRY=0 RESTART=0
 for a in "$@"; do
@@ -66,7 +68,7 @@ fi
 
 # 3. сборщики (независимые — параллельно, не больше 4)
 step "сборщики"
-rm -rf "$BUILD/ru" "$BUILD/database" "$BUILD/tags" "$BUILD/recipes" "$BUILD/compost" "$BUILD/gifts" "$BUILD/prices" "$BUILD/datamine" "$BUILD/catalog"
+rm -rf "$BUILD/ru" "$BUILD/database" "$BUILD/tags" "$BUILD/recipes" "$BUILD/compost" "$BUILD/gifts" "$BUILD/prices" "$BUILD/datamine" "$BUILD/catalog" "$BUILD/i18n"
 run_stage() {
   for s in $1; do
     if ! (cd "$ROOT/tools/pipeline" && nice -n 10 "$PY" "$s.py") >"$BUILD/logs/$s.log" 2>&1; then
@@ -90,6 +92,12 @@ step "каталог"
   || { echo "ОШИБКА в build_catalog.py (build/logs/build_catalog.log):" >&2; tail -15 "$BUILD/logs/build_catalog.log" >&2; exit 1; }
 echo "   $(tail -1 "$BUILD/logs/build_catalog.log" | cut -c1-200)"
 
+# 4в. названия и тексты игры на всех языках (TextMap по одному, ~300 МБ памяти)
+step "языки"
+(cd tools/pipeline && nice -n 10 "$PY" build_i18n.py) >"$BUILD/logs/build_i18n.log" 2>&1 \
+  || { echo "ОШИБКА в build_i18n.py (build/logs/build_i18n.log):" >&2; tail -15 "$BUILD/logs/build_i18n.log" >&2; exit 1; }
+echo "   $(tail -1 "$BUILD/logs/build_i18n.log" | cut -c1-250)"
+
 # 5. data/game во временную папку
 step "build_game_data"
 rm -rf "$NEW"
@@ -112,6 +120,13 @@ if len(cat) < 3000 or not {"creature", "furniture", "clothing", "dish", "crop"} 
     sys.exit(f"проверка: catalog.json подозрителен ({len(cat)} записей, {mb:.1f} МБ, виды {sorted(kinds)})")
 if sum(1 for e in cat if e.get("get") or e.get("shop")) < 0.8 * len(cat):
     sys.exit("проверка: в catalog.json меньше 80% записей с «как получить»")
+langs = sorted(p.stem for p in (d / "i18n").glob("*.json"))
+if len(langs) != 15:
+    sys.exit(f"проверка: в i18n не 15 языков ({langs})")
+for lang in langs:
+    n = json.loads((d / "i18n" / f"{lang}.json").read_text())["n"]
+    if len(n) < 0.95 * len(cat):
+        sys.exit(f"проверка: i18n/{lang}.json — названий {len(n)} на {len(cat)} записей каталога")
 EOF
 
 # 6. сводка изменений

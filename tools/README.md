@@ -11,7 +11,7 @@ systemctl --user restart petit-cook-ui   # или запуск с --restart
 Что делает скрипт (≈2 с без сети, ≈8 с с `--with-web`):
 
 1. `git pull` в `vendor/CozyGameData`: датамайн клиента, sparse-клон github.com/devilr33f/CozyGameData.
-   Берутся ExcelBinOutput, TextMap EN/RU/CHS и три файла BinOutput: дерево тегов `NewTag/TagStructure_EntityTag.json`,
+   Берутся ExcelBinOutput, TextMap всех 15 языков (для `data/game/i18n/`, этап `build_i18n.py`, см. `docs/i18n.md`) и три файла BinOutput: дерево тегов `NewTag/TagStructure_EntityTag.json`,
    `NewTag/Data/EntityTag/TagUIData.json` и `Entities/TagToIdMappingCfg.json`. Скрипт сам добавляет их в sparse-checkout.
 2. `tools/pipeline/fetch_web.py` обновляет `starcove.wiki/en/ids.json` (список живого контента). С `--with-web` ещё
    и Miracle Parade API (`/v1/export`, `/v1/datasets/cooking`). Если сеть недоступна, остаётся прежний кэш.
@@ -35,7 +35,7 @@ systemctl --user restart petit-cook-ui   # или запуск с --restart
 
 Флаги: `--offline` (без сети: без pull, starcove и иконок), `--no-pull`, `--with-web`, `--dry-run`, `--restart`.
 
-Веб-кэш лежит в `tools/pipeline/cache/` и хранится в git. Из него берутся только перекрёстные проверки, алиасы
+Веб-кэш лежит в `tools/pipeline/cache/` и хранится только в рабочем (приватном) git — в публичный репозиторий он не попадает, поэтому полная пересборка возможна только у автора. Из него берутся только перекрёстные проверки, алиасы
 старых имён и «живость» предметов. Основа данных — датамайн.
 
 - `starcove_ids.json`: обновляется всегда.

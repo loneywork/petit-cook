@@ -8,9 +8,10 @@
   datamine/tags.json (RU-имена тегов), datamine/recipes_diy.json (верстак)
   ru/ru.json                             — RU-имена (запасной вариант)
   catalog/catalog.json                   — каталог всех живых предметов (build_catalog.py)
+  i18n/<lang>.json                       — названия и тексты игры на 15 языках (build_i18n.py)
   icons/<id>.png                         — иконки новых id (icons.py, build_catalog.py)
-Выход (--out, по умолчанию data/game): items, recipes, compost, gifts, prices, diy_uses, tags_ru, catalog, meta .json и
-icons/<id>.png. Иконки из --prev (по умолчанию data/game/icons) переносятся как есть.
+Выход (--out, по умолчанию data/game): items, recipes, compost, gifts, prices, diy_uses, tags_ru, catalog, meta .json,
+i18n/<lang>.json и icons/<id>.png. Иконки из --prev (по умолчанию data/game/icons) переносятся как есть.
 """
 import argparse
 import json
@@ -104,7 +105,8 @@ def build_diy_uses():
         for m in r["materials"]:
             mn = (m["name"] or {}).get("en")
             if mn:
-                out[mn].append({"recipe": nm.get("en") or str(r["output"]), "ru": nm.get("ru"), "qty": m["qty"]})
+                out[mn].append({"recipe": nm.get("en") or str(r["output"]), "id": r["output"], "ru": nm.get("ru"),
+                                "qty": m["qty"]})
     return out
 
 
@@ -146,6 +148,10 @@ def main():
     write(a.out / "items.json", items)
     write(a.out / "recipes.json", recipes)
     cat = build_catalog(a.out, icons)
+    (a.out / "i18n").mkdir(exist_ok=True)
+    for f in sorted((BUILD / "i18n").glob("*.json")):
+        if f.name != "coverage.json":
+            shutil.copyfile(f, a.out / "i18n" / f.name)
     meta = version()
     (a.out / "meta.json").write_text(json.dumps({"build": meta.get("build"), "dataRevision": meta.get("dataRevision"),
                                                  "resRevision": meta.get("resRevision")}, indent=1))

@@ -14,12 +14,7 @@ C = json.loads((DATA / "game" / "compost.json").read_text(encoding="utf-8"))
 ITEMS = {x["name"]: x for x in C["items"]}
 BARS = ("yield", "vigor", "maturity")
 FERT = {"yield": "YieldBoost", "vigor": "QualityPro", "maturity": "FastGro"}
-FERT_RU = {"yield": "«Крупноплод»", "vigor": "«Суперкачество»", "maturity": "«Суперскорость»"}
 UNLOCK_LEVEL = {"yield": 3, "vigor": 4, "maturity": 6}
-KIND_RU = {"fish": "рыба", "insect": "насекомое", "shore creature": "житель берега", "beach find": "находка с пляжа",
-           "grass": "трава", "shrub": "куст", "tree": "дерево", "mushroom": "гриб", "crop produce": "урожай",
-           "fruit (food)": "фрукт", "flower": "цветок", "wood": "древесина", "ore": "руда", "tree sap": "смола",
-           "mysterious dish": "неудачное блюдо", "withered plant": "засохшее растение"}
 BAR_OF = {"yield": "k", "vigor": "n", "maturity": "p"}
 
 

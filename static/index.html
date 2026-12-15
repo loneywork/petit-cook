@@ -1,1095 +1,299 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Petit Planet — что приготовить</title>
+<title>Petit Planet</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="/static/style.css">
-<link rel="preload" href="/static/fonts/nunito-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/static/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="theme-color" content="#f1ebd9">
+<script>
+// язык: сохранённый выбор → язык браузера → EN; словарь интерфейса грузится до основного скрипта
+(() => {
+  const LANGS = ["en", "ru", "chs", "cht", "jp", "kr", "de", "fr", "es", "pt", "it", "id", "th", "tr", "vi"];
+  let l = localStorage.getItem("lang");
+  if (!LANGS.includes(l)) {
+    l = "en";
+    for (const n of (navigator.languages || [navigator.language || ""]).map(x => String(x).toLowerCase())) {
+      const m = n.startsWith("zh") ? (/(tw|hk|mo|hant)/.test(n) ? "cht" : "chs") : n.startsWith("ja") ? "jp" : n.startsWith("ko") ? "kr" : n.slice(0, 2);
+      if (LANGS.includes(m)) { l = m; break; }
+    }
+  }
+  window.LANG = l;
+  window.LOCALE = {chs: "zh-CN", cht: "zh-TW", jp: "ja", kr: "ko", pt: "pt-BR"}[l] || l;
+  document.documentElement.lang = LOCALE;
+  document.write('<script src="/i18n.js?lang=' + l + '"><\/script>');
+})();
+</script>
 </head>
 <body>
-<div id="offline" class="hidden">Программа не запущена — открой ярлык «Petit Planet — что приготовить» ещё раз и обнови страницу.</div>
+<a class="skiplink" href="#can" id="skipLink" data-i18n="skip_results"></a>
+<div id="offline" class="hidden" role="alert"><span data-i18n="offline"></span> <button id="offRetry" data-i18n="offline_retry"></button></div>
 <header>
   <h1>Petit Planet</h1>
-  <nav class="tabs" id="tabs">
-    <button data-tab="cook" class="on">Что приготовить</button>
-    <button data-tab="search">Все рецепты</button>
-    <button data-tab="catalog">Каталог</button>
-    <button data-tab="triage">Разбор</button>
-    <button data-tab="clothes">Одежда</button>
-    <button data-tab="compost">Компостер</button>
-    <button data-tab="gifts">Подарки</button>
-    <button data-tab="nbrs">Соседи</button>
+  <nav class="tabs" id="tabs" role="tablist" data-i18n-aria="tabs_aria">
+    <button role="tab" id="tab-cook" data-tab="cook" aria-selected="true"><span data-i18n="tab.cooking"></span></button>
+    <button role="tab" id="tab-gifts" data-tab="gifts" aria-selected="false" tabindex="-1"><span data-i18n="tab.gifts"></span></button>
+    <button role="tab" id="tab-triage" data-tab="triage" aria-selected="false" tabindex="-1"><span class="long" data-i18n="tab.triage"></span><span class="short" data-i18n="tab.triage_s" aria-hidden="true"></span></button>
+    <button role="tab" id="tab-clothes" data-tab="clothes" aria-selected="false" tabindex="-1"><span class="long" data-i18n="tab.clothes"></span><span class="short" data-i18n="tab.clothes_s" aria-hidden="true"></span></button>
+    <button role="tab" id="tab-catalog" data-tab="catalog" aria-selected="false" tabindex="-1"><span data-i18n="tab.catalog"></span></button>
+    <button role="tab" id="tab-settings" data-tab="settings" aria-selected="false" tabindex="-1"><span data-i18n="tab.settings"></span></button>
   </nav>
-  <label>Уровень готовки
-    <select id="level"><option value="">любой</option></select>
-  </label>
-  <div class="chips" id="kitchens"></div>
+  <button id="lvlChip" class="lvlchip"></button>
 </header>
+<div class="invbar-wrap"><div id="invBar" class="invbar hidden" role="status"></div></div>
 
-<main data-tab="cook">
-  <section>
+<main data-tab="cook" id="main-cook" role="tabpanel" aria-labelledby="tab-cook">
+  <div class="seg" role="group" data-i18n-aria="tab.cooking"><button data-go="cook" data-i18n="tab.cook"></button><button data-go="search" data-i18n="tab.search"></button></div>
+  <section id="setupCard" class="setup hidden" aria-labelledby="setupH">
+    <h2 id="setupH" data-i18n="setup_title"></h2>
+    <p class="setup-intro" data-i18n="setup_intro"></p>
+    <div class="setup-grid">
+      <label><span data-i18n="level_label"></span> <select id="obLevel" aria-describedby="obLevelErr"></select><small data-i18n="level_hint"></small>
+        <small id="obLevelErr" class="warn hidden" role="alert" data-i18n="setup_need_level"></small></label>
+      <label><span data-i18n="cp_farm"></span> <select id="obFarm"></select><small data-i18n="farm_hint"></small></label>
+      <label><span data-i18n="lang_label"></span> <select id="obLang" class="langs"></select></label>
+    </div>
+    <h3 data-i18n="setup_nbrs"></h3>
+    <div class="setup-nbbtns"><button type="button" class="linkbtn" id="obAll" data-i18n="nb_all"></button> <button type="button" class="linkbtn" id="obNone" data-i18n="nb_none"></button></div>
+    <div class="chips" id="obNbrs" role="group" data-i18n-aria="setup_nbrs"></div>
+    <p class="empty"><small data-i18n="nb_always"></small></p>
+    <div class="setup-btns"><button class="primary" id="obDone" data-i18n="setup_done"></button> <button id="obSkip" data-i18n="setup_skip"></button></div>
+  </section>
+
+  <section id="inSec">
     <div id="drop" class="big">
-      Сделай скриншот вкладки инвентаря и нажми <kbd>Ctrl</kbd>+<kbd>V</kbd> на этой странице.<br>
-      Можно несколько вкладок и прокрученных страниц. Ещё можно перетащить файлы сюда или
-      <label>выбрать<input id="file" type="file" accept="image/*" multiple hidden></label>.
+      <div class="drop-big"><span data-i18n-html="drop1"></span><br><span data-i18n="drop2"></span>
+        <button type="button" class="pick linkbtn" data-i18n="drop_pick"></button>.</div>
+      <div class="drop-line"><span data-i18n-html="drop_line"></span>
+        <button type="button" class="pick" data-i18n="pick_files"></button><button id="reset" class="linkbtn" data-i18n="reset"></button></div>
     </div>
-    <div id="shots"></div>
-    <div id="shotTools" class="hidden" style="margin-top:10px;display:flex;gap:10px;align-items:center">
-      <button id="reset">Очистить всё</button>
-      <span class="empty" style="font-size:13px">Скриншоты, ответы и «Приготовил» сохраняются — после F5 ничего вставлять заново не нужно.</span>
-    </div>
+    <input id="file" type="file" accept="image/*" multiple hidden>
+    <div id="shots" aria-live="polite"></div>
+    <p id="shotInfo" class="shotinfo hidden"></p>
   </section>
 
-  <section id="unsureBox" class="hidden">
-    <h2>Проверь, что это <small></small></h2>
-    <p class="empty" style="margin:-6px 0 10px">Выбранный ответ запоминается: такие ячейки дальше распознаются сами.</p>
-    <div class="unsure" id="unsure"></div>
+  <section id="unsureBox" class="hidden" aria-labelledby="unsureH">
+    <h2 id="unsureH"><span data-i18n="unsure_title"></span> <small></small></h2>
+    <div id="unsure"></div>
   </section>
 
-  <section>
-    <h2>Можно приготовить <small id="canNote"></small></h2>
-    <div class="opts-row" style="margin:-4px 0 10px">
-      <div class="chips" id="bookFilter" role="group" aria-label="Книга рецептов">
-        <button data-b="">все</button><button data-b="mine">в моей книге</button><button data-b="missing">нет в книге</button>
-        <button data-b="discover" title="Рецепта нет в книге, но его можно изучить: «Изучение блюда» или готовка «По вдохновению» с этими ингредиентами">изучить «По вдохновению»</button>
+  <section id="canSec">
+    <h2 id="canH"><span data-i18n="can_title"></span> <small id="canNote"></small></h2>
+    <div id="lvlWarn" class="warnbar hidden"></div>
+    <div class="opts-row">
+      <div class="chips kitchens" role="group" data-i18n-aria="kitchen_aria"></div>
+      <div class="chips" id="bookFilter" role="group" data-i18n-aria="book_aria">
+        <button data-b="" data-i18n="all"></button><button data-b="mine" data-i18n="book.mine"></button><button data-b="missing" data-i18n="book.missing"></button>
+        <button data-b="discover" data-i18n="sf.discover" data-i18n-title="book.discover_title"></button>
       </div>
-      <span class="empty" id="learnedNote"></span>
-      <label>сортировать <select id="sortBy"><option value="strength">по силе</option><option value="times">по количеству порций</option><option value="name">по названию</option></select></label>
+      <label><span data-i18n="sort_label"></span> <select id="sortBy"><option value="strength" data-i18n="sort.strength"></option><option value="times" data-i18n="sort.times"></option><option value="name" data-i18n="sort.name"></option></select></label>
     </div>
-    <div class="opts-row" style="margin:-2px 0 10px">
-      <button id="menuBtn">🍽 Собрать меню на весь инвентарь</button>
-      <label>одно блюдо не больше <select id="menuMax"><option value="">∞</option><option>1</option><option>2</option><option>3</option><option>5</option></select> раз</label>
+    <p class="empty learned-note" id="learnedNote"></p>
+    <div class="opts-row">
+      <button id="menuBtn" data-i18n="menu_btn"></button>
+      <label><span data-i18n="menu_max"></span> <select id="menuMax"><option value="">∞</option><option>1</option><option>2</option><option>3</option><option>5</option></select></label>
     </div>
     <div id="menuPanel" class="menu-panel hidden"></div>
-    <div id="cooked" class="hidden"><span>Сделано:</span><span class="list"></span>
-      <button id="undoCook">Отменить последнее</button></div>
-    <div class="dishes" id="can"><div class="empty">Вставь скриншот инвентаря.</div></div>
+    <div id="cooked" class="hidden"><span data-i18n="cooked_label"></span><span class="list"></span>
+      <button id="undoCook" data-i18n="undo_last"></button></div>
+    <div class="dishes" id="can" tabindex="-1"></div>
   </section>
 
-  <section>
-    <h2>Не хватает одного ингредиента <small id="almostNote"></small></h2>
-    <div class="dishes" id="almost"></div>
-  </section>
-
-  <section>
+  <section id="invSec">
     <details id="invBox">
-      <summary>Инвентарь <small id="invNote" style="font-weight:400;color:var(--muted)"></small></summary>
-      <div class="chips invtabs" id="invFilter">
-        <button data-k="food" class="on">еда</button><button data-k="creature">существа</button>
-        <button data-k="material">материалы</button><button data-k="dish">блюда</button><button data-k="clothing">одежда</button><button data-k="">всё</button>
+      <summary><span data-i18n="inv_title"></span> <small id="invNote" style="font-weight:400;color:var(--muted)"></small></summary>
+      <div class="invtools">
+        <input type="search" id="invSearch" data-i18n-ph="inv_search" data-i18n-aria="inv_search" autocomplete="off">
+        <div class="chips invtabs" id="invFilter" role="group" data-i18n-aria="inv_title"></div>
       </div>
-      <p class="empty" style="margin:8px 0">Число можно поправить, если прочиталось неверно. 0 — не использовать.</p>
+      <p class="empty" style="margin:8px 0" data-i18n="inv_hint"></p>
       <div class="inv" id="inv"></div>
       <div class="addrow">
-        <input type="text" id="addName" list="allnames" placeholder="Добавить предмет…" aria-label="Название предмета">
-        <input type="number" id="addCount" value="1" min="1">
-        <button id="addBtn">Добавить</button>
-        <span class="empty">Быстро:</span>
-        <button data-quick="Meat">Мясо</button><button data-quick="Milk">Молоко</button><button data-quick="Egg">Яйцо</button>
+        <input type="text" id="addName" list="allnames" data-i18n-ph="add_ph" data-i18n-aria="item_aria">
+        <input type="number" id="addCount" value="1" min="1" data-i18n-aria="qty_aria">
+        <button id="addBtn" data-i18n="add_btn"></button>
+        <span class="empty" data-i18n="quick"></span>
+        <button data-quick="Meat"></button><button data-quick="Milk"></button><button data-quick="Egg"></button>
       </div>
     </details>
   </section>
+
+  <section id="almostSec">
+    <h2><span data-i18n="almost_title"></span> <small id="almostNote"></small></h2>
+    <div class="dishes" id="almost"></div>
+    <div class="more-row"><button id="almostMore" class="hidden"></button></div>
+  </section>
 </main>
 
-<main data-tab="search" class="hidden">
+<main data-tab="search" id="main-search" role="tabpanel" aria-labelledby="tab-cook" class="hidden">
+  <div class="seg" role="group" data-i18n-aria="tab.cooking"><button data-go="cook" data-i18n="tab.cook"></button><button data-go="search" data-i18n="tab.search"></button></div>
   <section>
-    <input type="text" id="search" placeholder="Название блюда или ингредиент: «суп», «лобстер», «Seafood»…" autocomplete="off">
-    <div class="chips" id="searchFilter" style="margin-bottom:12px">
-      <button data-f="" class="on">все</button><button data-f="can">можно сейчас</button>
-      <button data-f="almost">не хватает 1</button><button data-f="blocked">недоступные</button>
-      <button data-f="learned">в моей книге</button><button data-f="unlearned">нет в книге</button>
-      <button data-f="discover">можно изучить самому</button>
+    <input type="search" id="search" data-i18n-ph="search_ph" data-i18n-aria="search_aria" autocomplete="off" enterkeyhint="search">
+    <div id="ingPlaque" class="plaque hidden" role="status"></div>
+    <details id="searchFilters">
+    <summary><span data-i18n="filters"></span> <b id="searchFCount"></b></summary>
+    <div class="opts-row filters">
+      <div class="chips kitchens" role="group" data-i18n-aria="kitchen_aria"></div>
+      <div class="chips grp" id="searchFilter" role="group" data-i18n-aria="grp.avail"><span class="grp-l" data-i18n="grp.avail"></span>
+        <button data-f="" data-i18n="all"></button><button data-f="can" data-i18n="sf.can"></button>
+        <button data-f="almost" data-i18n="sf.almost"></button><button data-f="blocked" data-i18n="sf.closed"></button>
+      </div>
+      <div class="chips grp" id="searchBook" role="group" data-i18n-aria="grp.book"><span class="grp-l" data-i18n="grp.book"></span>
+        <button data-b="" data-i18n="all"></button><button data-b="mine" data-i18n="book.mine"></button><button data-b="missing" data-i18n="book.missing"></button>
+        <button data-b="discover" data-i18n="sf.discover"></button>
+      </div>
+      <label><span data-i18n="sort_label"></span> <select id="searchSort"><option value="name" data-i18n="sort.name"></option><option value="level" data-i18n="sort.level"></option><option value="strength" data-i18n="sort.strength"></option></select></label>
     </div>
-    <p class="empty" style="margin:-4px 0 12px;font-size:13px">Отметь галочкой рецепты, которые уже есть в твоей книге — тогда во вкладке «Что приготовить» можно показывать только их.</p>
+    </details>
+    <div class="searchnote"><span id="searchNote"></span> <button id="markAll" class="sm" data-i18n="mark_all"></button></div>
+    <p class="empty hint-line" data-i18n="search_note2"></p>
     <div class="dishes" id="searchList"></div>
   </section>
 </main>
 
-<main data-tab="compost" class="hidden">
+<main data-tab="triage" id="main-triage" role="tabpanel" aria-labelledby="tab-triage" class="hidden">
+  <div class="seg" role="group" data-i18n-aria="tab.triage"><button data-go="triage" data-i18n="seg.advice"></button><button data-go="compost" data-i18n="tab.compost"></button></div>
   <section>
-    <h2>Что заложить в компостер <small>— из того же инвентаря, что во вкладке «Что приготовить»</small></h2>
-    <div class="fert" id="fert">
-      <button data-t="yield" class="on"><b>«Крупноплод» (YieldBoost)</b><span>больше урожая с куста · выпадает чаще всего сам по себе</span></button>
-      <button data-t="vigor"><b>«Суперкачество» (QualityPro)</b><span>лучше качество урожая · нужно N ≥ 8 (древесина, руда, смола, урожай, цветы) и K ≥ 2 (трава, кусты)</span></button>
-      <button data-t="maturity"><b>«Суперскорость» (FastGro)</b><span>быстрее растёт · нужно P ≥ 6 (рыба, насекомые, ракушки, кораллы), K ≥ 2 и N меньше 8</span></button>
+    <h2><span data-i18n="tri_title"></span> <small data-i18n="tri_sub"></small></h2>
+    <p class="empty" style="margin:-4px 0 12px" data-i18n="tri_intro"></p>
+    <div class="chips" id="triFilter" style="margin-bottom:12px" role="group" data-i18n-aria="tri_title">
+      <button data-f="" data-i18n="all"></button><button data-f="gift" data-i18n="rec.gift"></button><button data-f="cook" data-i18n="rec.cook"></button>
+      <button data-f="craft" data-i18n="rec.craft"></button><button data-f="keep" data-i18n="rec.keep"></button><button data-f="sell" data-i18n="rec.sell"></button><button data-f="compost" data-i18n="rec.compost"></button>
+    </div>
+    <div id="triList"></div>
+  </section>
+</main>
+
+<main data-tab="compost" id="main-compost" role="tabpanel" aria-labelledby="tab-triage" class="hidden">
+  <div class="seg" role="group" data-i18n-aria="tab.triage"><button data-go="triage" data-i18n="seg.advice"></button><button data-go="compost" data-i18n="tab.compost"></button></div>
+  <section>
+    <h2><span data-i18n="cp_title"></span> <small data-i18n="cp_sub2"></small></h2>
+    <div class="fert" id="fert" role="group" data-i18n-aria="cp_title">
+      <button data-t="yield"><b data-i18n="fert.yield"></b><span data-i18n="fert.yield_s"></span></button>
+      <button data-t="vigor"><b data-i18n="fert.vigor"></b><span data-i18n="fert.vigor_s"></span></button>
+      <button data-t="maturity"><b data-i18n="fert.maturity"></b><span data-i18n="fert.maturity_s"></span></button>
     </div>
     <div class="opts-row">
-      <label>Уровень фермерства <input type="number" id="cpFarm" min="1" max="13" value="6"></label>
-      <label>Не больше <input type="number" id="cpSize" min="1" max="50" value="50"> предметов</label>
-      <label>Оставлять по <input type="number" id="cpKeep" min="0" value="0"> шт. каждого</label>
-      <label><input type="checkbox" id="cpNoRare" checked> не трогать Rare и Stellar</label>
-      <label><input type="checkbox" id="cpProtect" checked> не трогать продукты для готовки</label>
+      <span id="cpFarmNote"></span>
+      <label><span data-i18n="cp_max"></span> <input type="number" id="cpSize" min="1" max="50" value="50"> <span data-i18n="cp_items"></span></label>
+      <label><span data-i18n="cp_keep"></span> <input type="number" id="cpKeep" min="0" value="0"> <span data-i18n="cp_each"></span></label>
+      <label><input type="checkbox" id="cpNoRare" checked> <span data-i18n="cp_norare"></span></label>
+      <label><input type="checkbox" id="cpProtect" checked> <span data-i18n="cp_protect"></span></label>
     </div>
-    <div id="cpResult" class="empty">Вставь скриншоты инвентаря во вкладке «Что приготовить».</div>
-    <p class="empty" style="font-size:13px;margin:12px 0 0">Как считает игра (по её файлам): число мешков растёт ступенями по «весу» партии
-      (от 7 — 10 мешков, дальше 15, 20, … до потолка уровня фермерства), лишний вес сгорает. Тип каждого мешка случаен:
-      обычно 50% «Крупноплод» и по 25% остальных; если набрать нужный порог, доля «Суперкачества» или «Суперскорости» растёт до ~38%.</p>
+    <div id="cpResult"></div>
+    <p class="empty" style="font-size:13px;margin:12px 0 0" data-i18n="cp_how"></p>
   </section>
 </main>
 
-<main data-tab="catalog" class="hidden">
+<main data-tab="catalog" id="main-catalog" role="tabpanel" aria-labelledby="tab-catalog" class="hidden">
   <section>
-    <h2>Каталог всех вещей игры <small id="catNote"></small></h2>
-    <input type="text" id="catSearch" placeholder="Название (рус./англ.), например «амур», «табурет», «Mango»…" autocomplete="off" style="width:100%;font-size:16px;padding:9px 12px;margin-bottom:10px">
-    <div class="chips" id="catKinds" style="margin-bottom:10px"></div>
-    <div class="opts-row" style="margin-bottom:12px">
-      <label>подарки <select id="catGift"><option value="">любые</option><option value="ok">можно дарить</option><option value="no">нельзя дарить</option></select></label>
-      <label>подойдёт соседу <select id="catFit"><option value="">—</option></select></label>
-      <label>слот <select id="catSlot"><option value="">любой</option></select></label>
-      <label>одежда <select id="catWear"><option value="">любая</option><option value="any">можно надеть на соседа</option>
-        <option value="twin">есть версия для соседей</option><option value="own">только одежда соседа (своей версии нет)</option>
-        <option value="none">на соседа не надеть</option></select></label>
-      <label>нравится соседу <select id="catNb"><option value="">—</option></select></label>
-      <label><input type="checkbox" id="catCook"> нужен в готовке</label>
-      <label><input type="checkbox" id="catTrade"> можно сдать в гардероб</label>
-      <label><input type="checkbox" id="catMine"> есть у меня</label>
-      <label>сортировать <select id="catSort"><option value="name">по названию</option><option value="sell">по цене</option><option value="rank">по редкости</option></select></label>
-    </div>
-    <div class="catgrid" id="catList"><div class="empty">Загружаю каталог…</div></div>
-    <div style="text-align:center;margin-top:12px"><button id="catMore" class="hidden">Показать ещё</button></div>
+    <h2><span data-i18n="cat_title"></span> <small id="catNote"></small></h2>
+    <div class="catsearch"><input type="search" id="catSearch" data-i18n-ph="cat_ph" data-i18n-aria="cat_title" autocomplete="off" enterkeyhint="search"></div>
+    <a class="skiplink inline" href="#catList" id="catSkip" data-i18n="skip_results"></a>
+    <p id="catTypo" class="typo hidden"></p>
+    <div id="catHints" class="chips hints hidden"></div>
+    <div class="chips" id="catKinds" role="group" data-i18n-aria="cat_kind_aria"></div>
+    <details id="catFilters">
+      <summary><span data-i18n="filters"></span> <b id="catFCount"></b></summary>
+      <div class="opts-row catopts">
+        <label><span data-i18n="cat_src"></span> <select id="catSrc"><option value="" data-i18n="any"></option></select></label>
+        <label><span data-i18n="cat_price"></span> <input type="number" id="catPrice" min="1" step="10"></label>
+        <label><span data-i18n="cat_gift"></span> <select id="catGift"><option value="" data-i18n="any"></option><option value="ok" data-i18n="gift_ok_f"></option><option value="no" data-i18n="gift_no_f"></option></select></label>
+        <span class="nbrow"><label><span data-i18n="cat_react"></span> <select id="catNb"><option value="">—</option></select></label>
+          <span class="chips" id="catNbMode" role="group" data-i18n-aria="cat_react"><button data-m="" data-i18n="react.both"></button><button data-m="love" data-i18n="react.love"></button><button data-m="like" data-i18n="react.like"></button></span></span>
+        <span class="clothopts">
+          <label><span data-i18n="cat_slot"></span> <select id="catSlot"><option value="" data-i18n="any"></option></select></label>
+          <label><span data-i18n="cat_fit"></span> <select id="catFit"><option value="">—</option></select></label>
+          <label><span data-i18n="cat_wear"></span> <select id="catWear"><option value="" data-i18n="any"></option><option value="any" data-i18n="wear.any"></option>
+            <option value="twin" data-i18n="wear.twin"></option><option value="own" data-i18n="wear.own2"></option>
+            <option value="none" data-i18n="wear.none"></option></select></label>
+        </span>
+        <span class="creopts chips" id="catWhen" role="group" data-i18n-aria="h.where"></span>
+        <label><input type="checkbox" id="catCook"> <span data-i18n="cat_cook"></span></label>
+        <label><input type="checkbox" id="catTrade"> <span data-i18n="cat_trade"></span></label>
+        <label><input type="checkbox" id="catMine"> <span data-i18n="cat_mine"></span></label>
+        <label><span data-i18n="sort_label"></span> <select id="catSort"><option value="" data-i18n="sort.auto"></option><option value="name" data-i18n="sort.name"></option>
+          <option value="buy" data-i18n="sort.buy"></option><option value="sell" data-i18n="sort.sell2"></option><option value="rank" data-i18n="sort.rank"></option></select></label>
+      </div>
+    </details>
+    <div id="catActive" class="chips active hidden"></div>
+    <p id="catGift" class="giftline hidden" role="status"></p>
+    <div class="catgrid" id="catList"><div class="empty" data-i18n="cat_loading"></div></div>
+    <div class="more-row"><button id="catMore" class="hidden" data-i18n="show_more"></button></div>
+    <button id="catTop" class="totop hidden" data-i18n-aria="to_top" data-i18n-title="to_top">↑</button>
   </section>
 </main>
 
-<main data-tab="clothes" class="hidden">
+<main data-tab="clothes" id="main-clothes" role="tabpanel" aria-labelledby="tab-clothes" class="hidden">
   <section>
-    <h2>Одежда и «Соседский гардероб» <small id="clNote"></small></h2>
-    <p class="empty" style="margin:-4px 0 12px">Вставь сюда (Ctrl+V) скриншот вкладки <b>«Одежда»</b> рюкзака — программа сама поймёт, что это одежда.
-      Покажет, что можно сдать в автомат переработки и за сколько соседских имидж-монет, и у каких вещей есть версия для соседей.</p>
+    <h2><span data-i18n="cl_title"></span> <small id="clNote"></small></h2>
+    <p class="empty" style="margin:-4px 0 12px" data-i18n-html="cl_intro"></p>
     <div id="clUnlock" class="menu-panel"></div>
-    <div id="clList"><div class="empty">Скриншота вкладки «Одежда» пока нет.</div></div>
+    <div id="clList"></div>
   </section>
   <section>
     <details id="clHow">
-      <summary>Как работает «Соседский гардероб» и почему вещь не сдаётся</summary>
+      <summary data-i18n="cl_how_sum"></summary>
       <div class="howto">
-        <p><b>Где сдавать.</b> Кнопка «Сдать наряд» — в <b>«Автомате переработки»</b> в «Магазине Гленна». Сданная вещь пропадает,
-          взамен дают <b>соседские имидж-монеты</b>, за них в гардеробе покупают «одежду соседа» и дарят её.</p>
-        <p><b>Как открыть автомат.</b> 1) Пройди сюжетные задания «Наряд для вечеринки у костра» (купить в Люмикс-сторе халат «Сонная луна»
-          и надеть) и «Наряд соседке на вечеринку у костра» (поговорить с Гленном, купить соседскую версию халата и подарить Юньго).
-          2) Набери счётчик <b>«Разблокируйте совпадающие с вашими наряды для соседей» — не меньше 5</b>: наряд для соседа открывается,
-          когда у тебя самой есть такая же вещь. 3) Поговори с Гленном («Новые образы для соседей»).</p>
-        <p><b>Дешевле всего набрать до 5</b> в одежде «Магазина Гленна» (ассортимент меняется каждый день): круглые очки
-          (студента, для чтения, мыслителя…) и пушистые тапочки — от 200 монеток, ободки-мишки, джинсовые шорты, школьные юбки — от 230.</p>
-        <p><b>Почему вещь не сдаётся.</b> Платные вещи (Астральный призыв, Чудесариум, пропуск) автомат почти никогда не берёт;
-          у части вещей нет цены переработки; «одежду соседа» сдать нельзя — только подарить. Свою одежду подарить соседу нельзя —
-          только её соседскую версию.</p>
-        <p><b>Размеры.</b> S — Гленн, Исаки, Тика; L — Мобай и Дорджеланг (им не подходят низ, обувь и носки); остальные — M.
-          «Рекомендации по стилю» (надеть подаренное) открываются с соседом на 5 уровне доверия: «У меня к тебе дело.»</p>
+        <p data-i18n-html="how1"></p>
+        <p data-i18n-html="how2"></p>
+        <p data-i18n-html="how3"></p>
+        <p data-i18n-html="how4"></p>
+        <p data-i18n-html="how5"></p>
       </div>
     </details>
   </section>
 </main>
 
-<main data-tab="triage" class="hidden">
+<main data-tab="gifts" id="main-gifts" role="tabpanel" aria-labelledby="tab-gifts" class="hidden">
   <section>
-    <h2>Разбор инвентаря <small>— что разумнее сделать с каждым предметом</small></h2>
-    <p class="empty" style="margin:-4px 0 12px">Учитываются доступные тебе рецепты (уровень, соседи, «только мои рецепты»), любимые подарки соседей,
-      рецепты мастерской, компостер и цены Гленна (существа — по цене 1★). Это подсказка, а не приказ: редкое и нужное для заданий решай сам.</p>
-    <div class="chips" id="triFilter" style="margin-bottom:12px">
-      <button data-f="" class="on">всё</button><button data-f="gift">подарить</button><button data-f="cook">готовить</button>
-      <button data-f="craft">мастерская</button><button data-f="keep">оставить</button><button data-f="sell">продать</button><button data-f="compost">компостер</button>
-    </div>
-    <div id="triList"><div class="empty">Вставь скриншоты инвентаря во вкладке «Что приготовить».</div></div>
-  </section>
-</main>
-
-<main data-tab="gifts" class="hidden">
-  <section>
-    <h2>План подарков на сегодня <small id="giftDay"></small></h2>
-    <p class="empty" style="margin:-4px 0 12px">Один подарок каждому соседу в день. Сначала именинники, потом любимое, потом то, что нравится; один и тот же предмет двоим не советую.</p>
+    <h2><span data-i18n="gp_title"></span> <small id="giftDay"></small></h2>
+    <p class="empty" style="margin:-4px 0 12px" data-i18n="gp_intro"></p>
     <div class="plan" id="giftPlan"></div>
   </section>
   <section>
-    <h2>Подарки соседям <small>— из инвентаря и из того, что можно приготовить сейчас</small></h2>
-    <p class="empty" style="margin:-4px 0 12px">❤ обожает · 👍 нравится · ✗ лучше не дарить. Показаны только соседи, отмеченные во вкладке «Соседи».
-      Цвета и мебель со скриншотов инвентаря не определить — они перечислены в «любит вообще».</p>
-    <div class="gifts" id="giftList"><div class="empty">Вставь скриншоты инвентаря во вкладке «Что приготовить».</div></div>
+    <h2><span data-i18n="gn_title"></span> <small data-i18n="gn_sub"></small></h2>
+    <p class="empty" style="margin:-4px 0 12px" data-i18n="gn_intro2"></p>
+    <div class="gifts" id="giftList"></div>
   </section>
 </main>
 
-<main data-tab="nbrs" class="hidden">
+<main data-tab="settings" id="main-settings" role="tabpanel" aria-labelledby="tab-settings" class="hidden">
   <section>
-    <h2>Какие соседи у тебя есть</h2>
-    <p class="empty" style="margin:-4px 0 12px">Рецепты, которым учит сосед, которого у тебя нет, не показываются в «Можно приготовить»
-      (во вкладке «Все рецепты» они помечены). Мобай, Гленн и Эльзасани есть у всех.</p>
+    <h2 data-i18n="set_title"></h2>
+    <div class="set-grid">
+      <label for="level" data-i18n="level_label"></label><select id="level"></select><small data-i18n="level_hint"></small>
+      <label for="farmLevel" data-i18n="cp_farm"></label><select id="farmLevel"></select><small data-i18n="farm_hint"></small>
+      <label for="lang">🌐 <span data-i18n="lang_label"></span></label><select id="lang" class="langs"></select><small></small>
+    </div>
+  </section>
+  <section>
+    <h2 data-i18n="nb_title"></h2>
+    <p class="empty" style="margin:-4px 0 12px" data-i18n="nb_intro2"></p>
     <div class="nbrs" id="nbrs"></div>
   </section>
+  <section>
+    <h2 data-i18n="set_data"></h2>
+    <p class="empty" data-i18n="saved_note2"></p>
+    <div class="opts-row"><button id="reset2" class="danger" data-i18n="reset"></button><button id="clearHist"></button><button id="setupAgain" data-i18n="setup_again"></button></div>
+  </section>
 </main>
 
-<datalist id="names"></datalist><datalist id="allnames"></datalist>
-<div id="toast" class="hidden" role="status"><span></span><button id="toastUndo">отменить</button></div>
-<dialog id="dlg"><div class="dlg" id="dlgBody"></div></dialog>
+<datalist id="allnames"></datalist>
+<div id="toast" class="hidden" role="status"><span class="msg"></span><span class="tbtns"></span></div>
+<dialog id="dlg" aria-labelledby="dlgTitle"><div class="dlg" id="dlgBody"></div></dialog>
+<dialog id="qdlg" aria-labelledby="qdlgT"><form method="dialog" class="qform">
+  <div class="qhead" id="qdlgT"></div>
+  <label><input type="number" id="qdlgN" min="0" data-i18n-aria="qty_aria"> <span data-i18n="pcs"></span></label>
+  <p class="empty" data-i18n="inv_hint"></p>
+  <div class="qbtns"><button value="save" class="primary" data-i18n="save"></button> <button value="cancel" formnovalidate data-i18n="cancel"></button></div>
+</form></dialog>
 
-<script>
-const $ = s => document.querySelector(s);
-const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
-const iconUrl = n => "/icon?name=" + encodeURIComponent(n);
-const NONFOOD = "Не для готовки";  // ответ из старых версий: такие ячейки не учитываются
-const QUICK_RU = {Meat: "Мясо", Milk: "Молоко", Egg: "Яйцо", [NONFOOD]: NONFOOD};
-const SNAPSHOT_GAP = 30 * 60 * 1000;
-
-const state = {
-  shots: [],        // {id, url, status, cells}
-  extras: {},       // ручные добавки: name -> count
-  overrides: {},    // поправки количества: name -> count
-  used: {},         // потрачено на приготовленное: name -> count
-  history: [],      // [{dish, picks}]
-  level: localStorage.getItem("level") || "",
-  kitchen: localStorage.getItem("kitchen") || "",
-  missingNeighbors: JSON.parse(localStorage.getItem("missingNeighbors") || "[]"),
-  gifted: JSON.parse(localStorage.getItem("gifted") || "{}"),   // сосед -> игровой день, когда подарено
-  triFilter: "",
-  learned: new Set(JSON.parse(localStorage.getItem("learned") || "[]")),
-  notInBook: new Set(JSON.parse(localStorage.getItem("notInBook") || "[]")),
-  bookFilter: localStorage.getItem("bookFilter") ?? (localStorage.getItem("onlyLearned") === "1" ? "mine" : ""),
-  sortBy: localStorage.getItem("sortBy") || "strength",
-  tab: "cook", search: "", searchFilter: "", compostTarget: "yield",
-};
-let nextId = 1, names = [], nameByLabel = {}, lastResult = null, allNames = [], nameInfo = new Map();
-state.invKind = "food";
-
-// ---- сохранение между перезагрузками (IndexedDB: скриншоты — как Blob)
-const DB_NAME = "petit-cook", KEY = "state";
-function idb() {
-  return new Promise((ok, fail) => {
-    const r = indexedDB.open(DB_NAME, 1);
-    r.onupgradeneeded = () => r.result.createObjectStore("kv");
-    r.onsuccess = () => ok(r.result); r.onerror = () => fail(r.error);
-  });
-}
-let saveTimer = 0;
-function save() {
-  clearTimeout(saveTimer);
-  saveTimer = setTimeout(async () => {
-    try {
-      const db = await idb();
-      const data = {nextId, extras: state.extras, overrides: state.overrides, used: state.used, history: state.history,
-        shots: state.shots.filter(s => s.blob && !s.status.startsWith("распозна"))
-          .map(s => ({id: s.id, blob: s.blob, time: s.time, cat: s.cat, status: s.status, cells: s.cells}))};
-      db.transaction("kv", "readwrite").objectStore("kv").put(data, KEY);
-    } catch (e) { console.warn("save failed", e); }
-  }, 400);
-}
-async function restore() {
-  try {
-    const db = await idb();
-    const data = await new Promise(ok => { const r = db.transaction("kv").objectStore("kv").get(KEY); r.onsuccess = () => ok(r.result); r.onerror = () => ok(null); });
-    if (!data) return;
-    nextId = data.nextId || 1;
-    Object.assign(state, {extras: data.extras || {}, overrides: data.overrides || {}, used: data.used || {}, history: data.history || []});
-    state.shots = (data.shots || []).map(s => ({...s, url: URL.createObjectURL(s.blob)}));
-    renderShots(); renderUnsure();
-  } catch (e) { console.warn("restore failed", e); }
-}
-
-// ---- вкладки, уровень, посуда
-$("#tabs").onclick = e => {
-  const b = e.target.closest("button"); if (!b) return;
-  state.tab = b.dataset.tab;
-  document.querySelectorAll("#tabs button").forEach(x => x.classList.toggle("on", x === b));
-  document.querySelectorAll("main[data-tab]").forEach(m => m.classList.toggle("hidden", m.dataset.tab !== state.tab));
-  if (state.tab === "search") { $("#search").focus(); renderSearch(); }
-  if (state.tab === "compost") loadCompost();
-  if (state.tab === "gifts") loadGifts();
-  if (state.tab === "triage") loadTriage();
-  if (state.tab === "clothes") loadClothing();
-  if (state.tab === "catalog") loadCatalog();
-};
-for (let i = 1; i <= 10; i++) $("#level").insertAdjacentHTML("beforeend", `<option value="${i}">${i}</option>`);
-$("#level").value = state.level;
-$("#level").onchange = e => { state.level = e.target.value; localStorage.setItem("level", state.level); recalc(); };
-const KITCHENS = [["", "всё"], ["кастрюля", "кастрюля"], ["духовая печь", "духовая печь"], ["блендер", "блендер"]];
-$("#kitchens").innerHTML = KITCHENS.map(([v, t]) => `<button data-k="${v}" class="${v === state.kitchen ? "on" : ""}">${t}</button>`).join("");
-$("#kitchens").onclick = e => {
-  const b = e.target.closest("button"); if (!b) return;
-  state.kitchen = b.dataset.k; localStorage.setItem("kitchen", state.kitchen);
-  document.querySelectorAll("#kitchens button").forEach(x => x.classList.toggle("on", x === b));
-  render();
-};
-
-const allReady = fetch("/names?all=1").then(r => r.json()).then(list => {
-  allNames = list;
-  list.forEach(x => {
-    nameInfo.set(x.name, x);
-    const lbl = x.ru ? `${x.ru} (${x.name})` : x.name;
-    nameByLabel[lbl.toLowerCase()] = x.name; nameByLabel[x.name.toLowerCase()] = x.name;
-    if (x.ru) nameByLabel[x.ru.toLowerCase()] = x.name;
-  });
-  $("#allnames").innerHTML = list.map(x => `<option value="${esc(x.ru ? `${x.ru} (${x.name})` : x.name)}">`).join("");
-});
-const namesReady = fetch("/names").then(r => r.json()).then(list => {
-  names = list;
-  $("#names").innerHTML = list.map(x => {
-    const lbl = x.ru ? `${x.ru} (${x.name})` : x.name;
-    nameByLabel[lbl.toLowerCase()] = x.name; nameByLabel[x.name.toLowerCase()] = x.name;
-    if (x.ru) nameByLabel[x.ru.toLowerCase()] = x.name;
-    return `<option value="${esc(lbl)}">`;
-  }).join("");
-});
-Promise.all([namesReady, allReady, restore()]).then(recalc);
-fetch("/neighbors").then(r => r.json()).then(list => {
-  $("#nbrs").innerHTML = list.map(n => `<label><input type="checkbox" data-n="${esc(n.name)}"
-    ${state.missingNeighbors.includes(n.name) ? "" : "checked"}> ${esc(n.ru || n.name)}
-    ${n.ru ? `<span class="empty" style="font-size:12px">${esc(n.name)}</span>` : ""}</label>`).join("");
-});
-$("#nbrs").onchange = e => {
-  state.missingNeighbors = [...document.querySelectorAll("#nbrs input")].filter(i => !i.checked).map(i => i.dataset.n);
-  localStorage.setItem("missingNeighbors", JSON.stringify(state.missingNeighbors));
-  recalc();
-};
-const label = n => QUICK_RU[n] || (nameInfo.get(n) || {}).ru || n;
-const resolveName = raw => nameByLabel[raw.trim().toLowerCase()] || raw.trim();
-
-// ---- ввод картинок
-document.addEventListener("paste", e => {
-  const hasText = [...(e.clipboardData?.items || [])].some(i => i.type === "text/plain");
-  if (e.target.closest && e.target.closest("input") && hasText) return;
-  const files = [...(e.clipboardData?.items || [])].filter(i => i.type.startsWith("image/")).map(i => i.getAsFile());
-  if (files.length) { e.preventDefault(); if (state.tab !== "cook" && state.tab !== "clothes") $("#tabs [data-tab=cook]").click(); files.forEach(addShot); }
-});
-const drop = $("#drop");
-["dragenter", "dragover"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add("over"); }));
-["dragleave", "drop"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove("over"); }));
-drop.addEventListener("drop", e => [...e.dataTransfer.files].filter(f => f.type.startsWith("image/")).forEach(addShot));
-$("#file").onchange = e => { [...e.target.files].forEach(addShot); e.target.value = ""; };
-
-async function addShot(file) {
-  const shot = {id: nextId++, url: URL.createObjectURL(file), blob: file, time: Date.now(), status: "распознаю…", cells: []};
-  state.shots.push(shot); renderShots();
-  try {
-    const data = await (await fetch("/scan", {method: "POST", body: file})).json();
-    if (data.error) throw new Error(data.error);
-    shot.cat = data.tab === "clothing" ? "clothing" : "items";
-    shot.cells = data.cells.map(c => ({...c, chosen: c.sure ? c.name : undefined}));
-    const unsure = shot.cells.filter(c => !c.sure).length;
-    shot.status = (shot.cat === "clothing" ? "одежда · " : "") +
-      (shot.cells.length ? `${shot.cells.length} ячеек` + (unsure ? `, ${unsure} под вопросом` : "") : "ячейки не найдены");
-    // новый снимок заменяет старые скриншоты того же рода (одежда — одежду, остальное — остальное)
-    const old = state.shots.filter(s => s !== shot && (s.cat || "items") === shot.cat);
-    const last = Math.max(0, ...old.map(s => s.time || 0));
-    if (old.length && Date.now() - last > SNAPSHOT_GAP) {
-      const when = new Date(last).toLocaleString("ru-RU", {day: "numeric", month: "long", hour: "2-digit", minute: "2-digit"});
-      const what = shot.cat === "clothing" ? "Скриншоты одежды" : "Скриншоты инвентаря";
-      if (confirm(`${what} сделаны ${when}. Это новый снимок?\n\nОК — заменить старые скриншоты этого вида` +
-                  (shot.cat === "items" ? " (и сбросить «Готово»/добавленное вручную)" : "") + `.\nОтмена — добавить к старым.`)) {
-        state.shots = state.shots.filter(s => !old.includes(s));
-        if (shot.cat === "items") Object.assign(state, {extras: {}, overrides: {}, used: {}, history: []});
-      }
-    }
-  } catch (err) { shot.status = "ошибка: " + err.message; }
-  renderShots(); renderUnsure(); recalc();
-}
-function renderShots() {
-  drop.classList.toggle("big", state.shots.length === 0);
-  $("#shotTools").classList.toggle("hidden", state.shots.length === 0);
-  $("#shots").innerHTML = state.shots.map(s => `
-    <div class="shot"><img src="${s.url}" alt=""><div class="st">${esc(s.status)}${s.time ? ` · ${new Date(s.time).toLocaleString("ru-RU", {day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"})}` : ""}</div>
-    <button class="x" data-rm="${s.id}" title="убрать" aria-label="Убрать скриншот">×</button></div>`).join("");
-}
-$("#shots").onclick = e => {
-  const id = +e.target.dataset.rm; if (!id) return;
-  state.shots = state.shots.filter(s => s.id !== id);
-  renderShots(); renderUnsure(); recalc();
-};
-
-// ---- неуверенные ячейки: одинаковые (те же кандидаты и количество) показываем одной карточкой
-const unsureKey = c => c.candidates.map(o => o.name).join("|") + "#" + c.count;
-function unsureGroups() {
-  const groups = new Map();
-  state.shots.forEach(s => s.cells.forEach(c => {
-    if (c.sure) return;
-    const k = unsureKey(c);
-    if (!groups.has(k)) groups.set(k, []);
-    groups.get(k).push(c);
-  }));
-  return groups;
-}
-function renderUnsure() {
-  const groups = [...unsureGroups().entries()];
-  const pending = groups.filter(([, cs]) => cs[0].chosen === undefined);
-  $("#unsureBox").classList.toggle("hidden", groups.length === 0);
-  $("#unsure").innerHTML = groups.map(([k, cs]) => {
-    const c = cs[0], key = esc(k);
-    if (c.chosen !== undefined) return `<div class="uc"><img src="${c.thumb}"><div class="opts">
-      <div>${c.chosen === null ? "пропущено" : (c.chosen === NONFOOD ? "не для готовки" : "✓ " + esc(label(c.chosen)))} ×${c.count}
-      <button data-k="${key}" data-undo="1" style="margin-left:6px">изменить</button></div></div></div>`;
-    return `<div class="uc"><div style="position:relative;flex:none"><img src="${c.thumb}" alt="" style="width:72px;height:72px;border-radius:10px">
-      <b style="position:absolute;right:2px;bottom:0;font-size:13px">×${c.count}</b></div><div class="opts">
-      ${c.candidates.map(o => `<button data-k="${key}" data-n="${esc(o.name)}">
-        ${o.icon ? `<img src="${iconUrl(o.name)}">` : ""}${esc(o.ru || o.name)}</button>`).join("")}
-      <div class="other"><input type="text" list="allnames" placeholder="другое — начни вводить" data-k="${key}" aria-label="Название предмета">
-        <button data-k="${key}" data-other="1">ок</button></div>
-      <button class="skip" data-k="${key}" data-skip="1">пропустить</button>
-    </div></div>`;
-  }).join("");
-  $("#unsureBox h2 small").textContent = pending.length
-    ? `— ${pending.length} под вопросом, пока не входят в расчёт` : "— всё выбрано";
-}
-async function choose(key, name) {
-  const group = unsureGroups().get(key) || [];
-  if (!group.length) return;
-  group.forEach(c => { c.chosen = name; });
-  renderUnsure(); recalc();
-  if (name === undefined) return;
-  await fetch("/teach", {method: "POST", body: JSON.stringify({name, patch: group[0].patch})});
-  // перепроверяем оставшиеся вопросы: копии этой же ячейки теперь узнаются по образцу
-  const pending = []; unsureGroups().forEach(cs => cs.forEach(c => { if (c.chosen === undefined) pending.push(c); }));
-  if (!pending.length) return;
-  const res = await (await fetch("/rematch", {method: "POST",
-    body: JSON.stringify({cells: pending.map(c => ({patch: c.patch, bg: c.bg}))})})).json();
-  res.cells.forEach((r, i) => {
-    const c = pending[i];
-    c.candidates = r.candidates;
-    if (r.sure) { c.chosen = r.name; c.name = r.name; }
-  });
-  renderUnsure(); recalc();
-}
-$("#unsure").onclick = e => {
-  const b = e.target.closest("button"); if (!b) return;
-  if (b.dataset.undo) return choose(b.dataset.k, undefined);
-  if (b.dataset.skip) {
-    (unsureGroups().get(b.dataset.k) || []).forEach(c => { c.chosen = null; });
-    renderUnsure(); recalc(); return;
-  }
-  if (b.dataset.other) {
-    const inp = b.parentElement.querySelector("input");
-    if (inp.value.trim()) choose(b.dataset.k, resolveName(inp.value));
-    return;
-  }
-  choose(b.dataset.k, b.dataset.n);
-};
-$("#unsure").addEventListener("keydown", e => {
-  if (e.key === "Enter" && e.target.matches(".other input") && e.target.value.trim())
-    choose(e.target.dataset.k, resolveName(e.target.value));
-});
-
-// ---- инвентарь: одна ячейка может попасть на два скриншота, объединяем пары (имя, кол-во) как мультимножества
-function inventory() {
-  const merged = {};
-  for (const s of state.shots) {
-    const local = {};
-    for (const c of s.cells) if (c.chosen && c.chosen !== NONFOOD) {
-      const k = c.chosen + "\u0000" + c.count; local[k] = (local[k] || 0) + 1;
-    }
-    for (const [k, v] of Object.entries(local)) merged[k] = Math.max(merged[k] || 0, v);
-  }
-  const inv = {};
-  for (const [k, v] of Object.entries(merged)) {
-    const [n, cnt] = k.split("\u0000"); inv[n] = (inv[n] || 0) + (+cnt) * v;
-  }
-  for (const [n, v] of Object.entries(state.extras)) inv[n] = (inv[n] || 0) + v;
-  for (const [n, v] of Object.entries(state.overrides)) if (n in inv) inv[n] = v;
-  for (const [n, v] of Object.entries(state.used)) if (n in inv) inv[n] = Math.max(0, inv[n] - v);
-  return inv;
-}
-function renderInventory(inv) {
-  const kindOf = n => (nameInfo.get(n) || {}).kind || (n in state.extras ? "food" : "material");
-  const food = Object.entries(inv).filter(([n]) => !state.invKind || kindOf(n) === state.invKind);
-  food.sort((a, b) => label(a[0]).localeCompare(label(b[0]), "ru"));
-  const cnt = {}; Object.keys(inv).forEach(n => { cnt[kindOf(n)] = (cnt[kindOf(n)] || 0) + 1; });
-  $("#invNote").textContent = `— еда ${cnt.food || 0}, существа ${cnt.creature || 0}, материалы ${cnt.material || 0}` + (cnt.dish ? `, блюда ${cnt.dish}` : "");
-  $("#inv").innerHTML = food.map(([n, c]) => `
-    <div class="it"><img src="${iconUrl(n)}" onerror="this.style.visibility='hidden'">
-    <span title="${esc(n)}">${esc(label(n))}</span>
-    <input type="number" min="0" value="${c}" data-n="${esc(n)}" aria-label="Количество: ${esc(label(n))}"></div>`).join("") || `<div class="empty">пусто</div>`;
-}
-$("#invFilter").onclick = e => {
-  const b = e.target.closest("button"); if (!b) return;
-  state.invKind = b.dataset.k;
-  document.querySelectorAll("#invFilter button").forEach(x => x.classList.toggle("on", x === b));
-  renderInventory(inventory());
-};
-$("#inv").onchange = e => {
-  const n = e.target.dataset.n; if (!n) return;
-  const v = Math.max(0, +e.target.value || 0) + (state.used[n] || 0);
-  if (n in state.extras) state.extras[n] = v; else state.overrides[n] = v;
-  recalc();
-};
-function addExtra(n, c) {
-  if (!n) return;
-  state.extras[n] = (state.extras[n] || 0) + c;
-  $("#invBox").open = true; recalc();
-}
-$("#addBtn").onclick = () => {
-  addExtra(resolveName($("#addName").value), Math.max(1, +$("#addCount").value || 1));
-  $("#addName").value = "";
-};
-document.querySelectorAll("[data-quick]").forEach(b => b.onclick = () => addExtra(b.dataset.quick, 1));
-$("#reset").onclick = () => {
-  const prev = {shots: state.shots, extras: state.extras, overrides: state.overrides, used: state.used, history: state.history};
-  toast("Всё очищено.", () => { Object.assign(state, prev); renderShots(); renderUnsure(); recalc(); });
-  Object.assign(state, {shots: [], extras: {}, overrides: {}, used: {}, history: []});
-  renderShots(); renderUnsure(); recalc();
-};
-
-// ---- расчёт
-let recalcTimer = 0, seq = 0;
-function recalc() {
-  clearTimeout(recalcTimer);
-  recalcTimer = setTimeout(async () => {
-    const inv = inventory(), my = ++seq;
-    renderInventory(inv);
-    save();
-    const data = await (await fetch("/cook", {method: "POST", body: JSON.stringify({
-      inventory: inv, level: +state.level || null, missing_neighbors: state.missingNeighbors})})).json();
-    if (my !== seq) return;
-    data.hasInv = Object.keys(inv).length > 0;
-    lastResult = data; render();
-    if (state.tab === "compost") loadCompost();
-    if (state.tab === "gifts") loadGifts();
-    if (state.tab === "triage") loadTriage();
-    if (state.tab === "clothes") loadClothing();
-    if (!$("#menuPanel").classList.contains("hidden")) loadMenu();
-  }, 120);
-}
-const cookable = d => !d.freestyle && !d.hidden_slots;
-const inBook = d => state.learned.has(d.name), notInBook = d => state.notInBook.has(d.name);
-// «изучить»: рецепта нет в книге (или не отмечен), но его открывают сами — «Изучение блюда» / «По вдохновению»
-const discoverable = d => d.discover && !inBook(d);
-const mine = d => ({"": true, mine: inBook(d), missing: notInBook(d), discover: discoverable(d)})[state.bookFilter] ?? true;
-Object.defineProperty(state, "onlyLearned", {get: () => state.bookFilter === "mine"});
-const canCook = d => cookable(d) && !d.blocked && d.picks;
-const almostCook = d => cookable(d) && !d.blocked && !d.picks && d.missing.length === 1;
-function setBook(name, value) {  // value: "have" | "missing" | null
-  state.learned.delete(name); state.notInBook.delete(name);
-  if (value === "have") state.learned.add(name);
-  if (value === "missing") state.notInBook.add(name);
-  localStorage.setItem("learned", JSON.stringify([...state.learned]));
-  localStorage.setItem("notInBook", JSON.stringify([...state.notInBook]));
-  render();
-}
-const setLearned = (name, on) => setBook(name, on ? "have" : null);
-document.querySelectorAll("#bookFilter button").forEach(b => b.classList.toggle("on", b.dataset.b === state.bookFilter));
-$("#bookFilter").onclick = e => {
-  const b = e.target.closest("button"); if (!b) return;
-  state.bookFilter = b.dataset.b; localStorage.setItem("bookFilter", state.bookFilter);
-  document.querySelectorAll("#bookFilter button").forEach(x => x.classList.toggle("on", x === b));
-  render();
-};
-$("#sortBy").value = state.sortBy;
-$("#sortBy").onchange = e => { state.sortBy = e.target.value; localStorage.setItem("sortBy", state.sortBy); render(); };
-const learnBox = d => `<div class="book" data-book="${esc(d.name)}">
-  <button class="${inBook(d) ? "on" : ""}" data-v="have" title="Рецепт уже есть в моей книге">✓ в книге</button>
-  <button class="${notInBook(d) ? "on miss" : ""}" data-v="missing" title="Рецепта нет в моей книге — изучить">✗ нет в книге</button>
-  ${discoverable(d) ? `<span class="hint" title="В посуде «${esc(d.kitchen)}»: «Изучение блюда» или готовка «По вдохновению» с этими продуктами">можно изучить самому</span>` : ""}</div>`;
-function sortDishes(list) {
-  const nm = d => norm(d.ru || d.name);
-  const by = {strength: (a, b) => (b.strength || 0) - (a.strength || 0), times: (a, b) => (b.times || 0) - (a.times || 0),
-              name: (a, b) => nm(a).localeCompare(nm(b), "ru")}[state.sortBy];
-  return list.slice().sort(by);
-}
-
-const picksHtml = picks => picks.map(p => `<span class="ing">${p.icon ? `<img src="${iconUrl(p.name)}">` : ""}${esc(label(p.name))}</span>`).join("");
-function dishHead(d) {
-  const meta = [d.kitchen, d.level ? `ур. ${d.level}` : "", d.strength ? `сила ${d.strength}` : "", d.quality_ru || ""].filter(Boolean).join(" · ");
-  return `${d.icon ? `<img src="/dish?name=${encodeURIComponent(d.name)}">` : `<div class="noimg"></div>`}
-    <div class="nm">${esc(d.ru || d.name)}${d.ru ? `<span class="en">${esc(d.name)}</span>` : ""}</div>`
-    + (canCook(d) ? `<span class="times" title="сколько раз хватит, если готовить только это">×${d.times}</span>` : `<span></span>`)
-    + `<div class="meta">${esc(meta)}</div>`;
-}
-function statusLine(d) {
-  if (d.freestyle) return `<div class="status">свободная готовка — любые подходящие продукты</div>`;
-  if (d.blocked) return `<div class="status block">${esc(d.blocked)}</div>`;
-  if (d.picks) return `<div class="status ok">можно приготовить ×${d.times}</div>`;
-  const extra = d.hidden_slots ? " + неизвестный ингредиент (???)" : "";
-  return `<div class="status warn">не хватает: ${esc(d.missing.join(", "))}${extra}</div>`;
-}
-const idx = d => lastResult.all.indexOf(d);
-
-function render() {
-  renderCooked();
-  if (!lastResult) return;
-  const k = state.kitchen, f = d => !k || d.kitchen === k;
-  if (!lastResult.hasInv) {
-    $("#can").innerHTML = `<div class="empty">Вставь скриншот инвентаря.</div>`;
-    $("#almost").innerHTML = `<div class="empty">—</div>`; $("#canNote").textContent = $("#almostNote").textContent = "";
-  } else {
-    const can = sortDishes(lastResult.all.filter(d => canCook(d) && mine(d) && f(d)));
-    const almost = sortDishes(lastResult.all.filter(d => almostCook(d) && mine(d) && f(d)));
-    $("#learnedNote").textContent = (state.learned.size || state.notInBook.size)
-      ? `в книге ${state.learned.size} · нет в книге ${state.notInBook.size}`
-      : "отмечай на карточках «✓ в книге» / «✗ нет в книге»";
-    if (state.bookFilter === "discover" && +state.level && +state.level < 3)
-      $("#learnedNote").textContent += " · «По вдохновению» открывается с 3 уровня готовки — пока только «Изучение блюда»";
-    $("#canNote").textContent = `— ${can.length}; ×N — сколько раз хватит, если готовить только это блюдо`;
-    $("#almostNote").textContent = `— ${almost.length}`;
-    $("#can").innerHTML = can.map(d => `<div class="dish q-${d.quality}" data-i="${idx(d)}" tabindex="0" role="button">${dishHead(d)}
-      <div class="ings">${picksHtml(d.picks)}</div>
-      ${learnBox(d)}<div class="cookrow">${qtyBox(d)}<button class="cook" data-cook="${idx(d)}">✓ Готово</button></div></div>`).join("")
-      || `<div class="empty">Пока ничего не готовится — загляни в «Не хватает одного» ниже или добавь мясо, молоко и яйца из магазина в «Инвентаре».</div>`;
-    $("#almost").innerHTML = almost.map(d => `<div class="dish q-${d.quality}" data-i="${idx(d)}" tabindex="0" role="button">${dishHead(d)}
-      <div class="need">не хватает: ${esc(d.missing[0])}</div>${learnBox(d)}</div>`).join("") || `<div class="empty">—</div>`;
-  }
-  renderSearch();
-}
-
-// ---- поиск по всем рецептам
-const norm = s => String(s || "").toLowerCase().replace(/ё/g, "е");
-$("#search").oninput = e => { state.search = e.target.value; renderSearch(); };
-$("#searchFilter").onclick = e => {
-  const b = e.target.closest("button"); if (!b) return;
-  state.searchFilter = b.dataset.f;
-  document.querySelectorAll("#searchFilter button").forEach(x => x.classList.toggle("on", x === b));
-  renderSearch();
-};
-function renderSearch() {
-  if (state.tab !== "search" || !lastResult) return;
-  const words = norm(state.search).split(/\s+/).filter(Boolean), k = state.kitchen;
-  const ff = {"": () => true, can: canCook, almost: almostCook, blocked: d => !!d.blocked,
-              learned: inBook, unlearned: notInBook, discover: discoverable}[state.searchFilter];
-  const list = lastResult.all.filter(d => {
-    if (k && d.kitchen !== k) return false;
-    if (!ff(d)) return false;
-    const hay = norm([d.ru, d.name, d.category, d.kitchen, ...d.slots].join(" "));
-    return words.every(w => hay.includes(w));
-  });
-  list.sort((a, b) => norm(a.ru || a.name).localeCompare(norm(b.ru || b.name), "ru"));
-  $("#searchList").innerHTML = list.map(d => `<div class="dish q-${d.quality}" data-i="${idx(d)}" tabindex="0" role="button">${dishHead(d)}
-    <div class="status" style="color:var(--ink)">${esc(d.slots.join(" + "))}</div>
-    ${statusLine(d)}${learnBox(d)}</div>`).join("") || `<div class="empty">Ничего не найдено.</div>`;
-}
-
-// ---- компостер
-const BAR_RU = {yield: "урожайность", vigor: "качество", maturity: "скорость"};
-let compostPlan = null, compostMsg = "";
-$("#fert").onclick = e => {
-  const b = e.target.closest("button"); if (!b) return;
-  state.compostTarget = b.dataset.t;
-  document.querySelectorAll("#fert button").forEach(x => x.classList.toggle("on", x === b));
-  saveCompostSettings();
-  compostMsg = ""; loadCompost();
-};
-const CP_KEYS = ["#cpFarm", "#cpSize", "#cpKeep", "#cpNoRare", "#cpProtect"];
-const cpSaved = JSON.parse(localStorage.getItem("compost") || "{}");
-CP_KEYS.forEach(id => { if (id in cpSaved) $(id)[$(id).type === "checkbox" ? "checked" : "value"] = cpSaved[id]; });
-if (cpSaved.target) {
-  state.compostTarget = cpSaved.target;
-  document.querySelectorAll("#fert button").forEach(x => x.classList.toggle("on", x.dataset.t === cpSaved.target));
-}
-function saveCompostSettings() {
-  const o = {target: state.compostTarget};
-  CP_KEYS.forEach(id => { o[id] = $(id).type === "checkbox" ? $(id).checked : $(id).value; });
-  localStorage.setItem("compost", JSON.stringify(o));
-}
-CP_KEYS.forEach(id => $(id).onchange = () => { compostMsg = ""; saveCompostSettings(); loadCompost(); });
-async function loadCompost() {
-  const inv = inventory();
-  if (!Object.keys(inv).length) { $("#cpResult").innerHTML = `<div class="empty">Вставь скриншоты инвентаря во вкладке «Что приготовить».</div>`; return; }
-  const res = await (await fetch("/compost", {method: "POST", body: JSON.stringify({
-    inventory: inv, target: state.compostTarget, size: Math.min(50, Math.max(1, +$("#cpSize").value || 50)),
-    keep: Math.max(0, +$("#cpKeep").value || 0), no_rare: $("#cpNoRare").checked, protect_food: $("#cpProtect").checked,
-    level: +state.level || null, missing_neighbors: state.missingNeighbors, farm_level: +$("#cpFarm").value || 6})})).json();
-  compostPlan = res;
-  const t = state.compostTarget, ib = res.inventory_by_bar;
-  const msg = compostMsg ? `<p class="status ok">✓ ${esc(compostMsg)} <button id="cpUndo">отменить</button></p>` : "";
-  const head = msg + `<p>В инвентаре материалов: урожайность — ${ib.yield}, качество — ${ib.vigor}, скорость — ${ib.maturity}.
-    ${res.protected ? `Защищено продуктов для готовки: ${res.protected}.` : ""}</p>`;
-  if (!res.picks.length) {
-    $("#cpResult").innerHTML = head + `<p class="status warn">Подходящих свободных материалов для «${BAR_RU[t]}» нет — сними ограничения выше.</p>`;
-    bindUndo(); return;
-  }
-  $("#cpResult").innerHTML = head + `
-    <div class="cp-list">${res.picks.map(p => `<div class="it"><img src="${iconUrl(p.name)}" onerror="this.style.visibility='hidden'">
-      <span title="${esc(p.name)}"><b>×${p.count}</b> ${esc(p.ru || p.name)} <span class="empty">· ${esc(p.kind_ru)}</span></span></div>`).join("")}</div>
-    <p><b>Заложить ${res.count} шт.</b> → <b>${res.bags} мешков</b> за ${Math.floor(res.minutes / 60)} ч ${res.minutes % 60 ? (res.minutes % 60) + " мин" : ""}
-      (вес ${Math.round(res.score * 10) / 10}${res.bags < res.cap ? `, до потолка ${res.cap} мешков нужно ${res.score_goal}` : ", потолок уровня"})</p>
-    <p>Ожидаемо: «Крупноплод» ${res.shares.yield}% · «Суперкачество» ${res.shares.vigor}% · «Суперскорость» ${res.shares.maturity}%
-      — нужного удобрения ≈ <b>${res.expected}</b> мешков.
-      <span class="empty">N ${Math.round(res.totals.vigor * 10) / 10} · P ${Math.round(res.totals.maturity * 10) / 10} · K ${Math.round(res.totals.yield * 10) / 10}</span></p>
-    ${!res.bonus_ok ? `<p class="status warn">Не хватает материалов, чтобы набрать порог бонуса — доля нужного удобрения останется 25%.</p>` : ""}
-    ${res.farm_level < res.unlock_level ? `<p class="status warn">Это удобрение открывается с ${res.unlock_level} уровня фермерства — до этого его мешки не выпадают.</p>` : ""}
-    <button class="primary" id="cpDone">✓ Заложено в компостер</button>`;
-  $("#cpDone").onclick = () => {
-    const picks = [];
-    compostPlan.picks.forEach(p => { for (let i = 0; i < p.count; i++) picks.push(p.name); });
-    picks.forEach(n => { state.used[n] = (state.used[n] || 0) + 1; });
-    state.history.push({dish: `компостер ${compostPlan.count} шт.`, picks});
-    compostMsg = `Заложено ${compostPlan.count} шт., вычтено из инвентаря.`;
-    recalc();
-  };
-  bindUndo();
-}
-function bindUndo() {
-  const b = $("#cpUndo"); if (!b) return;
-  b.onclick = () => { compostMsg = ""; $("#undoCook").click(); };
-}
-
-// ---- подарки
-let giftDay = "", lastGiftPlan = [];
-function renderGiftPlan(plan) {
-  lastGiftPlan = plan;
-  const done = plan.filter(e => state.gifted[e.neighbor] === giftDay).length;
-  $("#giftDay").textContent = `— подарено ${done} из ${plan.length}`;
-  $("#giftPlan").innerHTML = plan.map((e, i) => {
-    const c = e.choice, gifted = state.gifted[e.neighbor] === giftDay;
-    const img = c && c.icon ? `<img src="${iconUrl(c.name)}" alt="">` : `<span class="noimg"></span>`;
-    const what = c ? `${c.verdict === "love" ? "❤" : "👍"} ${esc(c.ru || label(c.name))}${c.cook ? " <small>· сначала приготовь</small>" : ""}${
-        c.why && c.why.length ? ` <small>· ${esc(c.why.join(", "))}</small>` : ""}` : `<span class="empty">подходящего в инвентаре нет</span>`;
-    return `<div class="pl ${gifted ? "done" : ""}">${img}<div class="txt"><div class="who">${e.birthday_today ? "🎂 " : ""}${esc(e.ru || e.neighbor)}</div>
-      <div class="what">${what}</div></div>
-      ${gifted ? `<button class="sm" data-ungift="${i}">✓ подарено</button>` : (c ? `<button class="sm primary" data-gift="${i}">Подарил</button>` : "")}</div>`;
-  }).join("");
-}
-$("#giftPlan").onclick = e => {
-  const b = e.target.closest("button"); if (!b) return;
-  if (b.dataset.gift !== undefined) {
-    const p = lastGiftPlan[+b.dataset.gift], c = p.choice;
-    state.gifted[p.neighbor] = giftDay; localStorage.setItem("gifted", JSON.stringify(state.gifted));
-    if (c && !c.cook) { state.used[c.name] = (state.used[c.name] || 0) + 1; state.history.push({dish: `подарок: ${p.ru || p.neighbor}`, picks: [c.name]}); }
-    toast(`Подарено ${p.ru || p.neighbor}: ${c ? (c.ru || c.name) : ""}.`, () => {
-      delete state.gifted[p.neighbor]; localStorage.setItem("gifted", JSON.stringify(state.gifted));
-      if (c && !c.cook) $("#undoCook").click(); else recalc();
-    });
-    recalc();
-  } else if (b.dataset.ungift !== undefined) {
-    const p = lastGiftPlan[+b.dataset.ungift];
-    delete state.gifted[p.neighbor]; localStorage.setItem("gifted", JSON.stringify(state.gifted)); recalc();
-  }
-};
-
-async function loadGifts() {
-  const inv = inventory();
-  if (!Object.keys(inv).length) { $("#giftList").innerHTML = `<div class="empty">Вставь скриншоты инвентаря во вкладке «Что приготовить».</div>`; return; }
-  const res = await (await fetch("/gifts", {method: "POST", body: JSON.stringify({
-    inventory: inv, level: +state.level || null, missing_neighbors: state.missingNeighbors,
-    gifted: Object.keys(state.gifted).filter(n => state.gifted[n] === giftDay)})})).json();
-  if (res.day !== giftDay && giftDay) { giftDay = res.day; return loadGifts(); }
-  giftDay = res.day;
-  renderGiftPlan(res.plan);
-  const chip = (x, cls, cook) => `<span class="ing ${cls}" title="${esc(x.name)}">${
-      x.dish ? `<img src="/dish?name=${encodeURIComponent(x.name)}" onerror="this.remove()">` : (x.icon ? `<img src="${iconUrl(x.name)}">` : "")
-    }${esc(x.ru || label(x.name))}${x.count ? ` ×${x.count}` : ""}${cook ? " <small>(приготовить)</small>" : ""}${
-      x.why && x.why.length ? ` <small>· ${esc(x.why.join(", "))}</small>` : ""}</span>`;
-  const block = (title, items) => items ? `<div><h4>${title}</h4><div class="chips">${items}</div></div>` : "";
-  $("#giftList").innerHTML = res.neighbors.map(n => {
-    const love = n.love_have.map(x => chip(x, "love")).join("") + n.love_cook.map(x => chip(x, "love", true)).join("");
-    const like = n.like_have.slice(0, 12).map(x => chip(x, "like")).join("") + n.like_cook.slice(0, 8).map(x => chip(x, "like", true)).join("");
-    const bad = n.dislike_have.slice(0, 10).map(x => chip(x, "bad")).join("");
-    const empty = !love && !like ? `<div class="empty">Из инвентаря подходящего нет.</div>` : "";
-    return `<div class="nb">
-      <div class="nm">${esc(n.ru || n.name)} ${n.ru ? `<small>${esc(n.name)}</small>` : ""}
-        ${n.birthday ? `<small>· 🎂 ${esc(n.birthday)}</small>` : ""}</div>
-      ${block("❤ Обожает — есть или можно приготовить", love)}
-      ${block("👍 Нравится", like)}
-      ${empty}
-      ${block("✗ Лучше не дарить", bad)}
-      <div class="pref">Любит вообще: ${esc(n.loves.map(l => l.ru || l.name).join(", ") || "—")}<br>
-        Нравится: ${esc(n.likes.join(", ") || "—")}<br>Не нравится: ${esc(n.dislikes.join(", ") || "—")}</div>
-    </div>`;
-  }).join("");
-}
-
-// ---- меню на весь инвентарь
-let lastMenu = null;
-$("#menuBtn").onclick = () => {
-  const p = $("#menuPanel");
-  if (!p.classList.contains("hidden")) { p.classList.add("hidden"); return; }
-  p.classList.remove("hidden"); loadMenu();
-};
-$("#menuMax").onchange = loadMenu;
-async function loadMenu() {
-  const inv = inventory();
-  if (!Object.keys(inv).length) { $("#menuPanel").innerHTML = `<div class="empty">Сначала вставь скриншоты инвентаря.</div>`; return; }
-  const res = await (await fetch("/menu", {method: "POST", body: JSON.stringify({
-    inventory: inv, level: +state.level || null, missing_neighbors: state.missingNeighbors, kitchen: state.kitchen,
-    only_learned: state.onlyLearned, learned: [...state.learned], max_same: +$("#menuMax").value || null})})).json();
-  lastMenu = res;
-  if (!res.count) { $("#menuPanel").innerHTML = `<div class="empty">Из этого инвентаря ничего не готовится.</div>`; return; }
-  $("#menuPanel").innerHTML = `<div><b>Меню: ${res.count} блюд, сила +${res.strength}</b>
-      <span class="empty">— блюда не делят продукты между собой; сначала самые «сильные» на один ингредиент</span></div>
-    ${res.dishes.map(d => `<div class="menu-row">${d.icon ? `<img src="/dish?name=${encodeURIComponent(d.name)}" alt="">` : ""}
-      <b class="cnt">×${d.count}</b><span><b>${esc(d.ru || d.name)}</b> <span class="empty">· ${esc(d.kitchen || "")} · сила ${d.strength}</span></span>
-      <span class="chips">${picksHtml(d.picks[0])}${d.count > 1 && JSON.stringify(d.picks[0]) !== JSON.stringify(d.picks[d.count - 1]) ? " <small class=empty>(состав может меняться)</small>" : ""}</span></div>`).join("")}
-    <div><button class="primary" id="menuDone">✓ Приготовлено всё по меню</button> <button id="menuClose">свернуть</button></div>`;
-  $("#menuClose").onclick = () => $("#menuPanel").classList.add("hidden");
-  $("#menuDone").onclick = () => {
-    const picks = [];
-    lastMenu.dishes.forEach(d => d.picks.forEach(p => p.forEach(x => picks.push(x.name))));
-    picks.forEach(n => { state.used[n] = (state.used[n] || 0) + 1; });
-    state.history.push({dish: `меню: ${lastMenu.count} блюд`, picks});
-    $("#menuPanel").classList.add("hidden");
-    toast(`Приготовлено по меню: ${lastMenu.count} блюд. Ингредиенты вычтены.`, () => $("#undoCook").click());
-    recalc();
-  };
-}
-
-// ---- каталог всех вещей
-let CAT = null, catShown = 200;
-const catState = JSON.parse(localStorage.getItem("catalog") || "{}");
-async function loadCatalog() {
-  if (!CAT) {
-    CAT = await (await fetch("/catalog")).json();
-    CAT.items.forEach(x => { x._q = norm([x.ru, x.en, x.sub, x.sub_en, x.slot].join(" ")); });
-    const cnt = {}; CAT.items.forEach(x => { cnt[x.kind] = (cnt[x.kind] || 0) + 1; });
-    Object.entries(CAT.meta.kinds).forEach(([k, v]) => { v.count = cnt[k] || 0; });
-    // реакции/подарок соседской версии одежды — для фильтров и карточек
-    CAT.items.forEach(x => { x._react = x.react || x.twin?.react; x._giftOk = !!(x.gift?.ok || x.twin?.gift?.ok); });
-    const kinds = Object.entries(CAT.meta.kinds);
-    $("#catKinds").innerHTML = `<button data-k="" class="${!catState.kind ? "on" : ""}">всё</button>` +
-      kinds.map(([k, v]) => `<button data-k="${k}" class="${catState.kind === k ? "on" : ""}">${esc(v.ru.toLowerCase())} <small>${v.count}</small></button>`).join("");
-    const nbs = [...new Set(CAT.items.flatMap(x => [...(x._react?.love || []), ...(x._react?.like || [])]))].sort((a, b) => a.localeCompare(b, "ru"));
-    $("#catNb").innerHTML += nbs.map(n => `<option>${esc(n)}</option>`).join("");
-    const fits = [...new Set(CAT.items.flatMap(x => x.nb?.who || []))].sort((a, b) => a.localeCompare(b, "ru"));
-    $("#catFit").innerHTML += fits.map(n => `<option>${esc(n)}</option>`).join("");
-    const slots = {};
-    CAT.items.forEach(x => { if (x.slot) slots[x.slot] = (slots[x.slot] || 0) + 1; });
-    $("#catSlot").innerHTML += Object.entries(slots).sort((a, b) => b[1] - a[1])
-      .map(([sl, n]) => `<option value="${esc(sl)}">${esc(sl.toLowerCase())} (${n})</option>`).join("");
-    for (const [id, key] of [["#catGift", "gift"], ["#catNb", "nb"], ["#catSort", "sort"], ["#catWear", "wear"], ["#catSlot", "slot"], ["#catFit", "fit"]]) if (catState[key]) $(id).value = catState[key];
-    for (const [id, key] of [["#catCook", "cook"], ["#catTrade", "trade"], ["#catMine", "mine"]]) $(id).checked = !!catState[key];
-    if (catState.q) $("#catSearch").value = catState.q;
-  }
-  renderCatalog();
-}
-function saveCat() {
-  Object.assign(catState, {q: $("#catSearch").value, gift: $("#catGift").value, nb: $("#catNb").value, sort: $("#catSort").value, wear: $("#catWear").value, slot: $("#catSlot").value, fit: $("#catFit").value,
-    cook: $("#catCook").checked, trade: $("#catTrade").checked, mine: $("#catMine").checked});
-  localStorage.setItem("catalog", JSON.stringify(catState));
-}
-let catTimer = 0;
-$("#catSearch").oninput = () => { clearTimeout(catTimer); catTimer = setTimeout(() => { catShown = 200; saveCat(); renderCatalog(); }, 120); };
-["#catGift", "#catNb", "#catSort", "#catWear", "#catSlot", "#catFit", "#catCook", "#catTrade", "#catMine"].forEach(id => $(id).onchange = () => { catShown = 200; saveCat(); renderCatalog(); });
-$("#catKinds").onclick = e => {
-  const b = e.target.closest("button"); if (!b) return;
-  catState.kind = b.dataset.k; catShown = 200;
-  document.querySelectorAll("#catKinds button").forEach(x => x.classList.toggle("on", x === b));
-  saveCat(); renderCatalog();
-};
-$("#catMore").onclick = () => { catShown += 300; renderCatalog(); };
-const catKey = x => x.kind === "clothing" ? `cloth:${x.id}` : x.en;
-function catHave() {
-  const inv = inventory(), m = new Map();
-  for (const [n, c] of Object.entries(inv)) m.set(n, c);
-  return m;
-}
-function renderCatalog() {
-  if (!CAT) return;
-  const words = norm($("#catSearch").value).split(/\s+/).filter(Boolean), have = catHave();
-  const wear = $("#catWear").value, slot = $("#catSlot").value, fit = $("#catFit").value;
-  const wearOk = x => !wear || (x.kind === "clothing" && ({any: !!x.nb, twin: !!x.nb && !x.nb.own, own: !!x.nb?.own, none: !x.nb})[wear]);
-  const gift = $("#catGift").value, nb = $("#catNb").value, cook = $("#catCook").checked, trade = $("#catTrade").checked, mineOnly = $("#catMine").checked;
-  let list = CAT.items.filter(x => (!catState.kind || x.kind === catState.kind) && words.every(w => x._q.includes(w))
-    && (!gift || (gift === "ok") === x._giftOk) && (!nb || (x._react?.love || []).includes(nb) || (x._react?.like || []).includes(nb))
-    && (!cook || x.cook) && (!trade || x.trade_in?.ok) && (!mineOnly || have.get(catKey(x))) && wearOk(x) && (!slot || x.slot === slot) && (!fit || (x.nb?.who || []).includes(fit)));
-  const sort = $("#catSort").value;
-  const nm = x => x.ru || x.en;
-  list.sort(sort === "sell" ? (a, b) => (b.sell || 0) - (a.sell || 0) : sort === "rank" ? (a, b) => (b.rank || 0) - (a.rank || 0) || nm(a).localeCompare(nm(b), "ru")
-    : (a, b) => nm(a).localeCompare(nm(b), "ru"));
-  $("#catNote").textContent = `— найдено ${list.length} из ${CAT.items.length}`;
-  $("#catList").innerHTML = list.slice(0, catShown).map(x => {
-    const n = have.get(catKey(x));
-    const love = x._react?.love?.length ? `❤ ${x._react.love.join(", ")}` : "", like = x._react?.like?.length ? `👍 ${x._react.like.length}` : "";
-    const sub = x.twin ? "своя + для соседей" : x.sub;
-    return `<div class="catcard q${x.rank || 0}" data-cat="${CAT.items.indexOf(x)}" tabindex="0" role="button">
-      ${x.icon ? `<img src="/gicon/${encodeURIComponent(x.icon)}" alt="" loading="lazy">` : `<span class="noimg"></span>`}
-      <div class="ct"><b>${esc(x.ru || x.en)}</b>${n ? ` <span class="have">у тебя ×${n}</span>` : ""}
-        <div class="sub">${esc([sub || CAT.meta.kinds[x.kind]?.ru, x.slot, x.rarity, x.sell ? `${x.sell} 🪙` : ""].filter(Boolean).join(" · "))}</div>
-        <div class="sub">${esc([x.twin ? (x._giftOk ? "🎁 соседскую — можно" : "🎁 нельзя") : x.gift ? (x.gift.ok ? "🎁 можно дарить" : "🎁 нельзя") : "", love, like, x.cook ? `🍳 ${x.cook} рец.` : "",
-          x.trade_in?.ok ? `♻ ${x.trade_in.tokens}` : "", x.nb ? `🐰 ${x.nb.own ? "одежда соседа" : "есть для соседей"} ${x.nb.sizes.join("/")}` : ""].filter(Boolean).join(" · "))}</div></div></div>`;
-  }).join("") || `<div class="empty">Ничего не найдено.</div>`;
-  $("#catMore").classList.toggle("hidden", list.length <= catShown);
-}
-function openCatItem(x) {
-  const row = (t, v) => v ? `<div><h3>${t}</h3>${v}</div>` : "";
-  const li = a => a && a.length ? `<ul>${a.map(v => `<li>${v}</li>`).join("")}</ul>` : "";
-  const names = a => (a || []).map(v => esc(v.ru)).join(", ");
-  const w = x.where;
-  const rows = [`<div class="dlg-head q${x.rank || 0}">${x.icon ? `<img src="/gicon/${encodeURIComponent(x.icon)}" alt="">` : `<div class="noimg"></div>`}
-      <div><div class="nm">${esc(x.ru || x.en)}</div><div class="empty">${esc(x.en)}</div></div><button id="dlgClose" title="закрыть">✕</button></div>`,
-    `<p>${esc([CAT.meta.kinds[x.kind]?.ru, x.twin ? "своя вещь + версия для соседей" : x.sub, x.slot, x.rarity && `качество: ${x.rarity}`].filter(Boolean).join(" · "))}</p>`];
-  const n = catHave().get(catKey(x)); if (n) rows.push(`<p><b>У тебя: ×${n}</b></p>`);
-  rows.push(row("Как получить", li([...(x.get || []).map(esc),
-    ...(x.shop || []).map(s => `${esc(s.shop)}: ${s.price} ${esc(s.cur || "")}${s.page ? ` <span class="empty">(${esc(s.page)})</span>` : ""}`),
-    x.diy ? `Мастерская${x.diy.card ? ` (карта «${esc(x.diy.card)}»)` : ""}: ${x.diy.mats.map(m => `${esc(m.ru)} ×${m.n}`).join(", ")}` : ""].filter(Boolean))
-    || `<p class="empty">в данных игры не указано</p>`));
-  if (w) rows.push(row("Где и когда", `<p>${esc([w.area, w.region, w.time, w.weather, w.season].filter(Boolean).join(" · "))}</p>`));
-  if (x.seed || x.plant || x.grows || x.harvest) rows.push(row("Посадки", `<p>${[x.seed && `семена: ${names(x.seed)}`, x.plant && `растение: ${names(x.plant)}`,
-    x.grows && `вырастает: ${names(x.grows)}`, x.harvest && `урожай: ${names(x.harvest)}`].filter(Boolean).join("<br>")}</p>`));
-  const reactHtml = r => r ? `<p>${[r.love?.length && `❤ обожают: ${esc(r.love.join(", "))}`, r.like?.length && `👍 нравится: ${esc(r.like.join(", "))}`,
-      r.dislike?.length && `✗ не любят: ${esc(r.dislike.join(", "))}`].filter(Boolean).join("<br>")}</p>` : "";
-  if (x.twin) {
-    const t = x.twin;
-    rows.push(row("Своя вещь", `<p>✗ Свою вещь соседу не подарить и не надеть — только её соседскую версию.</p>`));
-    rows.push(row("Соседская версия (из «Соседского гардероба»)", `<p>${t.price ? `🐰 ${t.price} соседских имидж-монет. ` : ""}Купить можно, когда у тебя есть эта вещь${x.nb?.unlock ? "; засчитывается в счётчик 5 нарядов" : ""}.</p>
-      <p>${t.gift ? `${t.gift.ok ? "✓" : "✗"} ${esc(t.gift.why || "")}` : ""}</p>${reactHtml(t.react)}`));
-  } else if (x.gift) rows.push(row("Подарок соседям", `<p>${x.gift.ok ? "✓" : "✗"} ${esc(x.gift.why || "")}</p>${reactHtml(x.react)}`));
-  if (x.trade_in) rows.push(row("Соседский гардероб", `<p>${x.trade_in.ok ? "♻" : "✗"} ${esc(x.trade_in.why || "")}</p>`));
-  if (x.nb) rows.push(row(x.twin ? "Кому подойдёт соседская версия" : "Надеть на соседа", `<p>${x.twin ? "" : `🐰 ${x.nb.own
-      ? "Это «одежда соседа»: её дарят соседу и надевают через «Рекомендации по стилю» (5 уровень доверия)."
-      : `Есть версия для соседей в «Соседском гардеробе»${x.nb.price ? ` за ${x.nb.price} имидж-монет` : ""}. Купить её можно, когда у тебя есть эта вещь${x.nb.unlock ? "; засчитывается в счётчик 5 нарядов" : ""}.`}<br>`}
-      Размеры: ${esc(x.nb.sizes.join(", ") || "—")}${x.nb.who.length ? `<br>Подойдёт: ${esc(x.nb.who.join(", "))}` : ""}</p>`));
-  const use = [x.cook && `нужен в ${x.cook} рецептах готовки`, x.diy_uses && `нужен в ${x.diy_uses} рецептах мастерской`,
-    x.compost && `компостер: N ${x.compost.n} · P ${x.compost.p} · K ${x.compost.k}`, x.teaches && `учит: ${esc(Array.isArray(x.teaches) ? x.teaches.map(t => t.ru || t).join(", ") : x.teaches)}`].filter(Boolean);
-  if (use.length) rows.push(row("Где пригодится", li(use)));
-  const price = [x.sell && `продать Гленну: ${x.sell} монеток`, x.stars && `за звёзды: ${x.stars.join(" / ")}`, x.greenmarket && `Зелёный рынок: ${x.greenmarket.join("–")}`].filter(Boolean);
-  if (price.length) rows.push(row("Цена", `<p>${price.join("<br>")}</p>`));
-  if (x.desc) rows.push(`<p class="desc">${esc(x.desc)}</p>`);
-  $("#dlgBody").innerHTML = rows.join("");
-  $("#dlgClose").onclick = () => $("#dlg").close();
-  $("#dlg").showModal();
-}
-$("#catList").addEventListener("click", e => { const c = e.target.closest("[data-cat]"); if (c) openCatItem(CAT.items[+c.dataset.cat]); });
-$("#catList").addEventListener("keydown", e => { const c = e.target.closest("[data-cat]"); if (c && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openCatItem(CAT.items[+c.dataset.cat]); } });
-
-// ---- одежда
-async function loadClothing() {
-  const inv = inventory();
-  const cl = Object.fromEntries(Object.entries(inv).filter(([n]) => n.startsWith("cloth:")));
-  const res = await (await fetch("/clothing", {method: "POST", body: JSON.stringify({inventory: cl})})).json();
-  const have = res.unlock_have, need = res.unlock_need;
-  $("#clNote").textContent = res.items.length ? `— ${res.items.length} вещей` : "";
-  $("#clUnlock").innerHTML = `<div><b>Наряды для соседей: ${have} из ${need}</b>
-      <span class="empty">— столько твоих вещей на скриншотах имеют соседскую версию; нужно 5, чтобы в «Магазине Гленна» открылся автомат переработки
-      (если вещь раньше была и её продали, игра, возможно, уже засчитала её).</span></div>
-    ${have < need ? `<div>Не хватает ${need - have}: купи себе любые вещи с версией для соседей — дешевле всего круглые очки или пушистые тапочки
-      в одежде «Магазина Гленна» (от 200 монеток), — потом поговори с Гленном.</div>` : `<div style="color:var(--ok)">Условие по нарядам выполнено ✓</div>`}
-    ${res.items.length ? `<div>Если сдать всё, что принимается: <b>${res.tokens_total}</b> соседских имидж-монет
-      (не трогая вещи, нужные для счётчика: ${res.tokens_spare}).</div>` : ""}`;
-  if (!res.items.length) { $("#clList").innerHTML = `<div class="empty">Скриншота вкладки «Одежда» пока нет — открой её в рюкзаке и нажми Ctrl+V здесь.</div>`; return; }
-  $("#clList").innerHTML = `<table class="tri"><thead><tr><th>Вещь</th><th>Сдать в автомат</th><th>Для соседей</th></tr></thead><tbody>
-    ${res.items.map(r => {
-      const trade = r.can_trade_in
-        ? `<span class="rec rec-${r.trade_uncertain ? "keep" : "sell"}">${r.tokens} монет</span>${r.trade_uncertain ? `<span class="sub">награда за задание — автомат может не принять</span>` : ""}`
-        : `<span class="rec rec-keep">нельзя</span><span class="sub">${esc(r.paid ? "платная вещь" : (r.trade_reason || ""))}</span>`;
-      const nb = r.neighbor_versions.length
-        ? r.neighbor_versions.map(v => `<span class="rec rec-gift">есть${v.token_price ? ` · ${v.token_price} монет` : ""}</span>
-            <span class="sub">размеры ${esc(v.sizes.join("/"))}${v.sizes.length && !v.sizes.includes("L") ? " — не для Мобая и Дорджеланга" : ""}${r.counts_for_unlock ? " · идёт в счётчик 5 нарядов" : ""}</span>`).join("")
-        : `<span class="sub">нет соседской версии</span>`;
-      return `<tr><td>${r.icon ? `<img src="${iconUrl(r.name)}" alt="">` : ""}<b>${esc(r.ru)}</b>${r.count > 1 ? ` ×${r.count}` : ""}
-          <div class="sub">${esc([r.slot, r.rarity, ...(r.sources || [])].filter(Boolean).join(" · "))}</div></td>
-        <td>${trade}</td><td>${nb}</td></tr>`;
-    }).join("")}</tbody></table>`;
-}
-
-// ---- разбор инвентаря
-let lastTriage = null;
-$("#triFilter").onclick = e => {
-  const b = e.target.closest("button"); if (!b) return;
-  state.triFilter = b.dataset.f;
-  document.querySelectorAll("#triFilter button").forEach(x => x.classList.toggle("on", x === b));
-  renderTriage();
-};
-async function loadTriage() {
-  const inv = inventory();
-  if (!Object.keys(inv).length) { $("#triList").innerHTML = `<div class="empty">Вставь скриншоты инвентаря во вкладке «Что приготовить».</div>`; return; }
-  lastTriage = await (await fetch("/triage", {method: "POST", body: JSON.stringify({
-    inventory: inv, level: +state.level || null, missing_neighbors: state.missingNeighbors,
-    only_learned: state.onlyLearned, learned: [...state.learned]})})).json();
-  renderTriage();
-}
-const REC_RU = {gift: "подарить", cook: "готовить", craft: "мастерская", keep: "оставить", sell: "продать", compost: "компостер"};
-function renderTriage() {
-  if (!lastTriage) return;
-  const rows = lastTriage.items.filter(r => !state.triFilter || r.rec === state.triFilter);
-  const total = lastTriage.items.reduce((a, r) => a + r.value, 0);
-  $("#triList").innerHTML = `<p class="empty" style="margin:0 0 8px">Всего ${lastTriage.items.length} позиций · стоимость у Гленна ≈ ${total} Dough</p>
-    <table class="tri"><thead><tr><th>Предмет</th><th>Совет</th><th>Ещё</th><th style="text-align:right">Цена</th></tr></thead><tbody>
-    ${rows.map(r => {
-      const more = [r.cook.length ? `готовка: ${r.cook.slice(0, 3).join(", ")}` : "", r.likes.length ? `нравится: ${r.likes.slice(0, 3).join(", ")}` : "",
-        r.diy ? `мастерская: ${r.diy} рец.` : "", r.compost ? `компост: ${r.compost}` : "",
-        r.aleo.length ? `Алео (базар): ${r.aleo.join(", ")}` : ""].filter(Boolean).join(" · ");
-      return `<tr><td>${r.icon ? `<img src="${iconUrl(r.name)}" alt="">` : ""}<b>${esc(r.ru || r.name)}</b> ×${r.count}</td>
-        <td><span class="rec rec-${r.rec}">${REC_RU[r.rec]}</span><span class="sub">${esc(r.rec_text.replace(/^[^:]+: /, ""))}</span></td>
-        <td class="sub">${esc(more)}</td><td class="num">${r.value ? r.value : "—"}</td></tr>`;
-    }).join("")}</tbody></table>`;
-}
-
-// ---- «Приготовил»
-let toastTimer = 0;
-function toast(text, undo) {
-  $("#toast span").textContent = text;
-  $("#toastUndo").classList.toggle("hidden", !undo);
-  $("#toastUndo").onclick = () => { $("#toast").classList.add("hidden"); undo && undo(); };
-  $("#toast").classList.remove("hidden");
-  clearTimeout(toastTimer); toastTimer = setTimeout(() => $("#toast").classList.add("hidden"), 7000);
-}
-const qtyBox = d => d.times > 1
-  ? `<input type="number" class="qty" min="1" max="${d.times}" value="1" aria-label="Сколько порций" title="Сколько порций приготовила (до ${d.times})" data-qty="${idx(d)}">`
-  : "";
-async function cookDish(d, n = 1) {
-  n = Math.max(1, Math.min(n || 1, d.times || 1));
-  let picks = d.picks.map(p => p.name), done = 1;
-  if (n > 1) {
-    const r = await (await fetch("/dish_batch", {method: "POST", body: JSON.stringify({inventory: inventory(), name: d.name, n})})).json();
-    picks = r.picks; done = r.done;
-    if (!done) return;
-  }
-  picks.forEach(x => { state.used[x] = (state.used[x] || 0) + 1; });
-  state.history.push({dish: done > 1 ? `${d.ru || d.name} ×${done}` : (d.ru || d.name), picks});
-  recalc();
-  toast(`Приготовлено: ${d.ru || d.name}${done > 1 ? ` ×${done}` : ""}. Ингредиенты вычтены.`, () => $("#undoCook").click());
-}
-async function ping() {
-  try { await fetch("/ping", {cache: "no-store"}); $("#offline").classList.add("hidden"); }
-  catch { $("#offline").classList.remove("hidden"); }
-}
-setInterval(ping, 60000);
-function renderCooked() {
-  $("#cooked").classList.toggle("hidden", !state.history.length);
-  const c = {};
-  state.history.forEach(h => { c[h.dish] = (c[h.dish] || 0) + 1; });
-  $("#cooked .list").textContent = Object.entries(c).map(([n, k]) => k > 1 ? `${n} ×${k}` : n).join(", ");
-}
-$("#undoCook").onclick = () => {
-  const h = state.history.pop(); if (!h) return;
-  h.picks.forEach(n => { state.used[n] = Math.max(0, (state.used[n] || 0) - 1); });
-  recalc();
-};
-
-// ---- окно блюда
-function openDish(d) {
-  const rows = [];
-  rows.push(`<div class="dlg-head q-${d.quality}">${d.icon ? `<img src="/dish?name=${encodeURIComponent(d.name)}">` : `<div class="noimg"></div>`}
-    <div><div class="nm">${esc(d.ru || d.name)}</div>${d.ru ? `<div class="empty">${esc(d.name)}</div>` : ""}</div>
-    <button id="dlgClose" title="закрыть">✕</button></div>`);
-  const meta = [d.category && d.category + " блюдо", d.kitchen, d.level ? `уровень ${d.level}` : "", d.strength ? `сила +${d.strength}` : "", d.quality_ru && `качество: ${d.quality_ru}`].filter(Boolean);
-  rows.push(`<p>${esc(meta.join(" · "))}${d.effect ? `<br>Эффект: <b>${esc(d.effect)}</b>` : ""}</p>`);
-  if (d.blocked) rows.push(`<div class="blockmsg">Сейчас недоступно: ${esc(d.blocked)}</div>`);
-  rows.push(learnBox(d));
-  rows.push(`<div class="src"><h3>Где взять рецепт</h3><p>${esc(d.source)}</p></div>`);
-  rows.push(`<div><h3>Состав</h3><ul>${d.slots.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`);
-  if (d.freestyle) rows.push(`<p>Это блюдо свободной готовки: подойдут любые продукты нужного типа.</p>`);
-  else if (d.picks) rows.push(`<div><h3>Возьмёшь из инвентаря</h3><div class="chips">${picksHtml(d.picks)}</div></div>
-    <div class="cookrow">${d.times > 1 ? `<input type="number" class="qty" id="dlgQty" min="1" max="${d.times}" value="1" aria-label="Сколько порций">` : ""}
-      <button class="primary" id="dlgCook">✓ Приготовлено</button> <span class="empty">хватит на ×${d.times}</span></div>`);
-  else rows.push(`<p class="status warn">Не хватает: ${esc(d.missing.join(", "))}${d.hidden_slots ? " + неизвестный ингредиент (???)" : ""}</p>`);
-  if (d.description) rows.push(`<p class="desc">${esc(d.description)}</p>`);
-  $("#dlgBody").innerHTML = rows.join("");
-  $("#dlgClose").onclick = () => $("#dlg").close();
-  if (d.picks && !d.freestyle) $("#dlgCook").onclick = () => { cookDish(d, $("#dlgQty") ? +$("#dlgQty").value : 1); $("#dlg").close(); };
-  $("#dlg").showModal();
-}
-$("#dlg").addEventListener("click", e => { if (e.target === $("#dlg")) $("#dlg").close(); });
-document.body.addEventListener("keydown", e => {
-  const card = e.target.closest && e.target.closest(".dish[data-i]");
-  if (card && e.target === card && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openDish(lastResult.all[+card.dataset.i]); }
-});
-document.body.addEventListener("change", e => {
-  const lb = e.target.closest("[data-learn]");
-  if (lb) setLearned(lb.dataset.learn, e.target.checked);
-});
-document.body.addEventListener("click", e => {
-  if (e.target.closest("[data-learn]")) { e.stopPropagation(); return; }
-  const bk = e.target.closest("[data-book] button");
-  if (bk) {
-    const name = bk.closest("[data-book]").dataset.book, v = bk.dataset.v;
-    const cur = state.learned.has(name) ? "have" : state.notInBook.has(name) ? "missing" : null;
-    setBook(name, cur === v ? null : v);
-    if ($("#dlg").open) { const d = lastResult.all.find(x => x.name === name); if (d) openDish(d); }
-    e.stopPropagation(); return;
-  }
-  if (!lastResult || e.target.closest("dialog")) return;
-  const cookBtn = e.target.closest("[data-cook]");
-  if (cookBtn) {
-    const q = cookBtn.parentElement.querySelector(".qty");
-    cookDish(lastResult.all[+cookBtn.dataset.cook], q ? +q.value : 1); return;
-  }
-  if (e.target.closest(".qty")) { e.stopPropagation(); return; }
-  const card = e.target.closest(".dish[data-i]");
-  if (card) openDish(lastResult.all[+card.dataset.i]);
-});
-</script>
+<script src="/static/js/search.js"></script>
+<script src="/static/js/app.js"></script>
+<script src="/static/js/tabs.js"></script>
+<script src="/static/js/catalog.js"></script>
+<script>boot();</script>
 </body>
 </html>

@@ -1,37 +1,49 @@
-# petit-cook — помощник для Petit Planet
+# petit-cook — a helper for Petit Planet
 
-Делаешь скриншот инвентаря, вставляешь его в окно программы через **Ctrl+V**, и она сразу показывает, что можно приготовить, кому что подарить, что заложить в компостер и что продать.
+**English** · [Русский](README.ru.md)
 
-Программа работает на твоём компьютере: открывается в браузере, но в интернет ничего не отправляет. В игру не вмешивается — ни память, ни файлы, ни клавиатура не трогаются, только скриншоты, которые ты сам вставил.
+Take a screenshot of your in-game inventory, press **Ctrl+V** in petit-cook, and it lists the items it recognised. From that inventory it shows what you can cook, what to give each neighbor today, what to put in the composter, which clothes you can trade in, and what is safe to sell.
 
-![Можно приготовить](docs/cook.png)
+petit-cook runs on your own computer. It opens in your browser but sends nothing to the internet. It never touches the game: no memory reading, no game-file access, no keyboard or mouse automation. It only looks at the screenshots you paste.
 
-## Что умеет
+![What you can cook](docs/en/cook.png)
 
-- **Распознаёт инвентарь по скриншоту**: рыбу, насекомых, жителей берега, урожай всех сортов, цветы, материалы, блюда — и количество в углу ячейки. Скриншот разбирается меньше чем за секунду. Если в каком-то предмете программа не уверена, она спросит, а твой ответ запомнит.
-- **«Что приготовить»** — блюда, на которые хватает продуктов (с точными требованиями к качеству ингредиентов), и блюда, где не хватает одного продукта. Кнопка **«Собрать меню»** составляет план на весь инвентарь, чтобы блюда не делили продукты между собой. «✓ Готово» вычитает ингредиенты — можно сразу на несколько порций. На каждом блюде есть «✓ в книге / ✗ нет в книге», а фильтр **«изучить „По вдохновению“»** показывает рецепты, которых нет в книге, но которые можно открыть самому из того, что у тебя есть.
-- **«Все рецепты»** — поиск по всем 166 блюдам, включая закрытые: состав, сила, эффект и **где взять рецепт** (уровень готовки, сосед на 8 уровне дружбы, письмо на день рождения, событие…). Можно отмечать рецепты, которые уже есть в твоей книге.
-- **«Каталог»** — все 4269 вещей игры: существа, урожай, цветы, материалы, блюда, мебель, одежда… Поиск по названию, фильтры «можно дарить», «нравится соседу», «нужен в готовке», «можно сдать в гардероб», «есть у меня». У каждой вещи — как получить (магазин и цена, мастерская, посадки, где и когда ловится), кому из соседей понравится, где пригодится и сколько стоит.
-- **«Разбор»** — по каждому предмету совет: подарить, приготовить, оставить для мастерской, продать или в компостер, с ценой у Гленна.
-- **«Одежда»** — вставь скриншот вкладки «Одежда»: программа покажет, что можно сдать в «Автомат переработки» «Соседского гардероба» и за сколько соседских имидж-монет, у каких вещей есть версия для соседей и кому она подойдёт по размеру, и сколько ещё нужно нарядов, чтобы автомат открылся.
-- **«Компостер»** — подбирает партию под нужное удобрение («Крупноплод», «Суперкачество», «Суперскорость») по модели из файлов игры: пороги бонусов, число мешков и время для твоего уровня фермерства.
-- **«Подарки»** — план на сегодня: каждому соседу лучший подарок из того, что у тебя есть или можно приготовить, именинники первыми; плюс кто что обожает, любит и не любит.
-- Названия — **официальные русские** из игры. Всё, что ты отметил, сохраняется в браузере и переживает перезапуск.
+> **Languages:** the interface is available in all 15 languages of the game — English, Русский, 简体中文, 繁體中文, 日本語, 한국어, Deutsch, Français, Español, Português, Italiano, Bahasa Indonesia, ภาษาไทย, Türkçe, Tiếng Việt. Item, dish, neighbor and place names are the game's own official names in each language. The language follows your browser and can be changed in ⚙ **Settings**.
+
+## Features
+
+- **Inventory recognition from screenshots.** Fish, insects, shore creatures, all crops, flowers, materials, dishes and clothing, plus the stack count in the corner of each slot. It detects the inventory tab automatically and usually handles a screenshot in under a second. If it isn't sure about an item, it asks you and remembers your answer, so the same item is recognised automatically next time.
+- **What can I cook.** It lists the dishes you have enough ingredients for, with the exact quality each ingredient slot needs, and separately the dishes that are one ingredient short.
+  - **Whole-inventory menu.** One button plans a menu for your entire inventory, so dishes don't compete for the same ingredients.
+  - **Multi-portion cooking.** "✓ Done" removes the ingredients from your inventory, for one portion or several at once.
+  - **Recipe book.** Every dish is marked "in my book" or "not in my book". The *Freestyle* discovery filter shows recipes you haven't learned yet but could discover yourself from what you have.
+- **All recipes.** Search all 166 dishes, locked ones included. Each shows its ingredients, strength, effect and **where the recipe comes from**: cooking level, a neighbor at friendship level 8, a birthday letter, an event, and so on. You can tick the recipes that are already in your book.
+- **Catalog of all 4,269 items in the game.** Creatures, crops, flowers, seeds, materials, dishes, furniture, clothing, tools, inspo and recipe cards, and more. Search works in your language and in English, ignores letter case and accents, tolerates small typos and word forms, and also finds items by shop, place or neighbor name.
+  - **Filters:** item type, where to get it, max price, giftable or not, liked by a specific neighbor, needed for cooking, can be traded in at the wardrobe, in my inventory, **clothing slot**, **fits a neighbor** (by clothing size), and neighbor-wearable clothing.
+  - **Item card:** how to get the item (shop and price, DIY Bench recipe, planting, chopping or shaking trees), where and when a creature appears (area, time, weather, season), which neighbors love or like it as a gift, which recipes it is used in (clickable), and its buy and sell prices.
+- **Inventory triage.** For each item it suggests whether to gift it, cook it, keep it for crafting, keep it, sell it or compost it, and shows its sell price at Glenn's Goods. It takes your available recipes, neighbors' favourite gifts, DIY recipes and the composter into account.
+- **Neighbor Wardrobe helper.** Paste a screenshot of the Clothing tab. It shows which items the **Trade-In Kiosk** accepts and how many **Neighbor Outfit Tokens** each one gives, which items have a neighbor version and which neighbors that version fits, and how close you are to unlocking the kiosk. A built-in guide explains how to unlock it and why some items can't be traded in.
+- **Composter planner.** It picks a batch for the fertilizer you want (YieldBoost, QualityPro or FastGro) using a model built from the game's own formulas: bonus thresholds, number of bags and processing time for your farming level. Options let you keep some of each item, leave Rare and Stellar items alone, and skip cooking ingredients.
+- **Daily gift plan.** It suggests one gift per neighbor for today from what you have or can cook right now. Birthdays come first, then loved gifts, then liked ones, and the same item is never suggested for two neighbors. It also shows every neighbor's loves, likes and dislikes.
+- **Settings.** A short first-run setup asks for your cooking level, farming level, language and the neighbors you already have, so suggestions match your game. Everything can be changed later in ⚙ Settings.
+- **Undo.** Every action (cooked, gifted, composted) can be undone on its own from the toast or the "Done" log.
+- Your pasted screenshots and everything you mark (cooked dishes, your recipe book, neighbors, gifts given) are saved in your browser, so after a restart or F5 you don't need to paste anything again.
 
 | | |
 |---|---|
-| ![Окно блюда](docs/dialog.png) | ![Подарки](docs/gifts.png) |
-| ![Разбор](docs/triage.png) | ![Компостер](docs/compost.png) |
+| ![Dish details](docs/en/dialog.png) | ![Gift plan](docs/en/gifts.png) |
+| ![Inventory triage](docs/en/triage.png) | ![Composter planner](docs/en/compost.png) |
+| ![Catalog](docs/en/catalog.png) | ![Neighbor Wardrobe helper](docs/en/clothes.png) |
 
-## Установка
+## Install
 
-Нужен **Python 3.10 или новее**.
+You need **Python 3.10 or newer**.
 
 ### Windows
 
-1. Установи Python с [python.org](https://www.python.org/downloads/). В установщике поставь галочку **«Add python.exe to PATH»**.
-2. Скачай программу: зелёная кнопка **Code → Download ZIP** на этой странице, распакуй в любую папку.
-3. Запусти **`run.bat`**. В первый раз он сам поставит нужные библиотеки (около минуты), потом откроет программу в браузере.
+1. Install Python from [python.org](https://www.python.org/downloads/). In the installer, tick **"Add python.exe to PATH"**.
+2. Download petit-cook: green **Code → Download ZIP** button on this page, then unzip it anywhere.
+3. Run **`run.bat`**. The first run creates a local environment (`.venv`) and installs two libraries, OpenCV and NumPy, which takes about a minute. After that it opens petit-cook in your browser.
 
 ### Linux / macOS
 
@@ -41,50 +53,58 @@ cd petit-cook
 ./run.sh
 ```
 
-Программа открывается по адресу <http://127.0.0.1:8765/>. Чтобы закрыть её — закрой окно консоли (или Ctrl+C в терминале).
+petit-cook runs at <http://127.0.0.1:8765/>. To stop it, close the console window (or press Ctrl+C in the terminal).
 
-## Как пользоваться
+## How to use
 
-1. Открой в игре инвентарь на нужной вкладке (существа, посевы и материалы, еда, одежда…). Вкладку программа определяет сама.
-2. Сделай скриншот так, чтобы картинка попала в буфер обмена:
-   - Windows: **Win+Shift+S** и выдели экран или **Print Screen**;
-   - Linux (KDE): Print Screen → в окне Spectacle **Ctrl+C**.
-3. В окне программы нажми **Ctrl+V**. Можно вставить несколько вкладок и прокрученных страниц — повторы между ними учитываются. Ещё можно перетащить файлы мышкой.
-4. Если появился блок **«Проверь, что это»** — выбери правильный вариант. Программа запомнит ответ, и такой предмет дальше будет распознаваться сам.
-5. Укажи сверху свой **уровень готовки**, а во вкладке **«Соседи»** сними галочки с соседей, которых у тебя нет, — тогда программа не будет предлагать недоступные рецепты.
+1. In the game, open your inventory on the tab you want: creatures, crops & materials, food, clothing… petit-cook detects the tab by itself.
+2. Take a screenshot so that it ends up in the clipboard:
+   - Windows: **Win+Shift+S** and select the screen, or **Print Screen**;
+   - Linux (KDE): Print Screen, then **Ctrl+C** in the Spectacle window.
+3. Switch to the petit-cook page and press **Ctrl+V**. You can paste several tabs and scrolled pages; items repeated across screenshots are counted only once. You can also drag and drop image files onto the page.
+4. If a **"Check what this is"** box appears, pick the right item. petit-cook remembers your answer and will recognise that item on its own next time.
 
-Если вставить новые скриншоты позже чем через полчаса, программа спросит, заменить ли старые: так количества не складываются со вчерашними.
+   ![Check what this is](docs/en/check.png)
 
-## Ограничения
+5. On first run, fill in the short setup card: **cooking level**, farming level and the neighbors you already have, so petit-cook doesn't suggest recipes you can't get. You can change it any time in ⚙ **Settings**.
 
-- Проверено на клиенте **live_1.0** (сборка 6985807) при разрешениях от 1920×1080 до 3840×2160 и стандартном размере интерфейса. Инвентарь должен быть открыт справа, как в игре по умолчанию.
-- Цвета и стили предметов (для подарков вроде «любит фиолетовое») по инвентарю не определить — они просто перечислены.
-- Время сброса дня для «Подарил» — 06:00 по твоему времени; точного серверного времени в данных нет.
-- Механика компостера и подарков взята из таблиц игры, но часть деталей (например, сколько дружбы даёт упаковка) в файлах не записана.
+The app has five sections: **Cooking** (with "All recipes"), **Gifts**, **Sort-out** (with the composter), **Clothing** and **Catalog**, plus ⚙ Settings.
 
-## Откуда данные
+If you paste a screenshot of the same inventory tab more than half an hour after the previous one, it replaces only that tab, so today's counts aren't added to yesterday's. A "Restore old" button in the notification brings the previous one back.
 
-- **Рецепты, предметы, теги ингредиентов, предпочтения соседей, компостер, цены и русские названия** — из таблиц клиента игры, выгруженных проектом [CozyGameData](https://github.com/devilr33f/CozyGameData) (пайплайн [Starcove](https://starcove.wiki)).
-- **Иконки предметов** — [starcove.wiki](https://starcove.wiki).
-- Для сверки использовались [Miracle Parade](https://miracleparade.com) и другие фан-сайты.
-- Шрифт [Nunito](https://fonts.google.com/specimen/Nunito) (SIL Open Font License).
+## Privacy
 
-### Обновление после патча (для разработчиков)
+- petit-cook is a small local web server that listens only on `127.0.0.1` (your own computer). The page loads no external scripts, fonts or analytics.
+- Screenshots are processed on your computer and never uploaded anywhere.
+- It doesn't read game memory or files and doesn't send any input to the game. It only sees what you paste.
+- Pasted screenshots and your marks are stored in your browser's storage on this computer. Answers to "Check what this is" are saved as small icon files in `data/custom_icons/`.
 
-Готовые данные лежат в `data/game/`. Пересборка — `tools/update_data.sh` (Linux, bash + git): обновляет датамайн, собирает данные в `build/` и атомарно заменяет `data/game/`. Подробности — в [tools/README.md](tools/README.md). Кэш сторонних сайтов, который используется для сверки имён, в репозиторий не входит.
+## Limitations
 
-## Лицензия и права
+- Tested on game client **live_1.0** (build 6985807, data hotfix d1812834) at resolutions from 1920×1080 to 3840×2160 with the default UI scale. The inventory panel must be on the right side of the screen, where the game puts it by default.
+- Other UI scales, unusual aspect ratios, photos of the screen and heavily compressed images may not be recognised reliably.
+- Item colors and styles, which matter for gifts like "likes purple things", can't be told from an inventory screenshot, so they are only listed.
+- The "gifted today" reset is assumed to be 06:00 your local time. The game data has no exact server reset time.
+- The composter and gift logic come from the game's tables, but some details, such as how much friendship gift wrapping adds, aren't stored in the files.
+- Game patches can add or change items. Until the data is updated, new items may show up as unrecognised.
 
-Код — [MIT](LICENSE). Игровые данные и изображения в `data/game/` (названия, тексты, числа, иконки) принадлежат **HoYoverse / COGNOSPHERE PTE. LTD.** и используются в некоммерческом фан-проекте.
+## Data sources and credits
 
-Это **неофициальный фанатский проект**, он не связан с HoYoverse и не одобрен ею. Petit Planet — торговая марка её владельцев.
+- **Recipes, items, ingredient tags, neighbors' gift preferences, composter, prices, catalog and all names and texts** come from the game client's tables, via the [CozyGameData](https://github.com/devilr33f/CozyGameData) datamine by devilr33f (the [Starcove](https://starcove.wiki) pipeline).
+- **Item icons:** [starcove.wiki](https://starcove.wiki).
+- **Cross-checks:** [Miracle Parade](https://miracleparade.com) and other fan sites.
+- **Font:** [Nunito](https://fonts.google.com/specimen/Nunito) (SIL Open Font License).
 
----
+Thanks to everyone who datamines, documents and shares this game's data.
 
-## English
+## Updating the data after a game patch (for developers)
 
-**petit-cook** is a local helper for *Petit Planet*: paste a screenshot of your in-game inventory with **Ctrl+V** and it recognises the items (under a second per screenshot) and shows what you can cook, which clothes can be traded in at the Neighbor Wardrobe, a searchable catalog of all 4,269 in-game items (how to get, gifts, uses, prices), a whole-inventory menu plan, where to get every recipe, a per-item "gift / cook / craft / sell / compost" triage, a composter batch planner based on the game's own formulas, and today's gift plan for each neighbour. The UI is in Russian (official in-game Russian names).
+The ready-to-use game data lives in `data/game/`, and `data/game/meta.json` shows the client build it was built from. The rebuild script is `tools/update_data.sh` (Linux, bash and git; run `./run.sh` once first to create `.venv`). It updates a sparse clone of CozyGameData in `vendor/`, builds everything into `build/` and then atomically replaces `data/game/`. Use `--dry-run` to see a summary of new, removed and renamed items without changing anything. Details (in Russian): [tools/README.md](tools/README.md).
 
-Install: Python 3.10+, then `run.bat` (Windows) or `./run.sh` (Linux/macOS); it opens <http://127.0.0.1:8765/>. Everything runs locally; nothing is uploaded and the game is never touched.
+Note that the pipeline also reads a cache of third-party fan-site snapshots in `tools/pipeline/cache/`. It provides cross-checks, old-name aliases and whether an item is live in the current version. **That cache is not included in the public repository**, so a full rebuild works only in the maintainer's checkout. The published `data/game/` is complete and is all the app needs.
 
-Data: game tables via [CozyGameData](https://github.com/devilr33f/CozyGameData), icons via [starcove.wiki](https://starcove.wiki). Code is MIT; game data and art belong to HoYoverse. Unofficial fan project, not affiliated with HoYoverse.
+## License
+
+The code is under the [MIT](LICENSE) license. The game data and images in `data/game/` (names, texts, numbers, icons) belong to **HoYoverse / COGNOSPHERE PTE. LTD.** They are used here in a non-commercial fan project and are not covered by the MIT license.
+
+This is an **unofficial fan project**. It is not affiliated with or endorsed by HoYoverse. Petit Planet is a trademark of its respective owners.

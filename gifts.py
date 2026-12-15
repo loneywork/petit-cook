@@ -11,12 +11,6 @@ from recognize import DATA
 G = json.loads((DATA / "game" / "gifts.json").read_text(encoding="utf-8"))
 REACT = G["item_reactions"]
 INFO = G["item_info"]
-TAG_RU = {}
-for t in G["meta"]["tag_ids"].values():
-    if t.get("label_ru"):
-        TAG_RU[t["label_en"]] = t["label_ru"]
-        if t.get("wiki_alias"):
-            TAG_RU[t["wiki_alias"]] = t["label_ru"]
 NEIGHBORS = {n: v for n, v in G["neighbors"].items() if v.get("gifts_active_1_0")}
 
 

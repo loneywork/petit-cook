@@ -116,30 +116,30 @@ def triage(inv, level=None, missing=(), learned=None):
         sell = v.get("sell") or 0
         aleo = [t for t in pitch if t in (v.get("tags") or [])] if pitch else []
         diy = DIY.get(name, [])
+        # совет: (код, ключ текста static/i18n, параметры — EN-имена; переводит app.triage_plan)
         if loves:
-            rec = ("gift", f"подарить: обожает {', '.join(pc.ru(n) for n in loves)}")
+            rec = ("gift", "tr.gift_love", {"nbs": loves})
         elif cook_in:
-            rec = ("cook", f"для готовки: {pc.ru(cook_in[0]['name'])}" + (f" и ещё {len(cook_in) - 1}" if len(cook_in) > 1 else ""))
+            rec = ("cook", "tr.cook", {"dish": cook_in[0]["name"], "more": len(cook_in) - 1})
         elif diy and cnt <= SURPLUS:
-            rec = ("craft", f"для мастерской: нужен в {len(diy)} рецептах (например «{diy[0]['ru'] or diy[0]['recipe']}»)")
+            rec = ("craft", "tr.craft", {"n": len(diy), "diy": diy[0]})
         elif any_recipe and v.get("quality", 0) >= 2:
-            rec = ("keep", "оставить: редкий ингредиент для рецептов")
+            rec = ("keep", "tr.keep_rare", {})
         elif likes:
-            rec = ("gift", f"подарить: нравится {', '.join(pc.ru(n) for n in likes[:3])}")
+            rec = ("gift", "tr.gift_like", {"nbs": likes[:3]})
         elif mat and sell <= 5:
-            rec = ("compost", f"в компостер ({compost.FERT_RU[mat['bar']]})" + (f"; для мастерской хватит и {SURPLUS}" if diy else ""))
+            rec = ("compost", "tr.compost", {"bar": mat["bar"], "diy": bool(diy)})
         elif sell > 0:
             extra = max(0, cnt - SURPLUS) if diy else cnt
-            rec = ("sell", f"продать Гленну: {sell * extra} Dough" + (f" (излишек {extra} шт., {SURPLUS} оставь для мастерской)" if diy else ""))
+            rec = ("sell", "tr.sell", {"v": sell * extra, "extra": extra if diy else None})
         elif mat:
-            rec = ("compost", f"в компостер ({compost.FERT_RU[mat['bar']]})")
+            rec = ("compost", "tr.compost", {"bar": mat["bar"], "diy": False})
         else:
-            rec = ("keep", "оставить")
+            rec = ("keep", None, {})
         out.append({"name": name, "count": cnt, "kind": v.get("kind"), "quality": v.get("quality", 0),
-                    "sell": sell, "value": sell * cnt, "rec": rec[0], "rec_text": rec[1],
+                    "sell": sell, "value": sell * cnt, "rec": rec[0], "rec_key": rec[1], "rec_args": rec[2],
                     "cook": [r["name"] for r in cook_in][:6], "recipes": len(any_recipe), "loves": loves, "likes": likes,
-                    "compost": compost.FERT_RU[mat["bar"]] if mat else None, "aleo": aleo,
-                    "diy": len(diy), "diy_example": (diy[0]["ru"] or diy[0]["recipe"]) if diy else None})
+                    "compost": mat["bar"] if mat else None, "aleo": aleo, "diy": len(diy)})
     order = {"gift": 0, "cook": 1, "craft": 2, "keep": 3, "sell": 4, "compost": 5}
     out.sort(key=lambda x: (order[x["rec"]], -x["value"]))
     return out

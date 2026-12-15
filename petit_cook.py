@@ -12,6 +12,7 @@ from collections import Counter
 from pathlib import Path
 
 
+import i18n
 from recognize import DATA, IconDB, cell_patch, detect_tab, find_cells, imread, read_count, ring_color
 
 GAME = DATA / "game"
@@ -37,22 +38,8 @@ def ru(name):
 
 
 QUALITY_TAG = {"Rare": "Premium", "Stellar": "Prime"}
-QUALITY_RU = {"Rare": "редкое", "Stellar": "особое"}
-TAG_RU = {
-    "Fish": "рыба", "Freshwater Fish": "речная рыба", "Saltwater Fish": "морская рыба", "Seafood": "морепродукты",
-    "Shrimp": "креветка", "Lobster": "лобстер", "Crab": "краб", "Shellfish": "моллюск", "Crayfish": "речной рак",
-    "Sea Urchin (Type)": "морской ёж", "Hermit Crab (Type)": "рак-отшельник", "Fruit": "фрукт",
-    "Red Fruit": "красный фрукт", "Yellow Fruit": "жёлтый фрукт", "Green Fruit": "зелёный фрукт", "Blue Fruit": "синий фрукт",
-    "Vegetable": "овощ", "Red Vegetable": "красный овощ", "Yellow Vegetable": "жёлтый овощ",
-    "Green Vegetable": "зелёный овощ", "Purple Vegetable": "фиолетовый овощ", "Grain": "зерновые", "Mushroom": "гриб",
-    "Flower": "цветок", "Produce": "растительный продукт", "Meat (Type)": "мясное (рыба, морепродукты, мясо, яйца, молоко)",
-    "Meat": "мясо", "Egg": "яйцо", "Milk": "молоко", "Bamboo Shoot": "побег бамбука",
-}
-KITCHEN_RU = {"Cooking Pot": "кастрюля", "Oven": "духовая печь", "Blender": "блендер"}
-CATEGORY_RU = {"Simple": "простое", "Signature": "фирменное", "Banquet": "банкетное", "Secret": "секретное",
-               "Freestyle": "«по вдохновению»", "Miracle Feast": "чудо-пир", "Mysterious": "неудачное"}
-DISH_TYPE_RU = {"Drink": "напиток", "Dessert": "десерт", "Grilled Dish": "блюдо на гриле", "Main Dish": "основное блюдо",
-                "Stir-Fry": "жаркое", "Soup": "суп", "Fried Food": "жареное", "Stew": "тушёное"}
+QUALITY_RANK = {"Common": 0, "Uncommon": 1, "Rare": 2, "Stellar": 3}
+SLOT_HINT = {"Meat (Type)": "meat_hint"}  # пояснение к тегу слота (ключ static/i18n)
 
 # неуверенное распознавание: лучший кандидат далеко или второй почти так же близок (пороги — в recognize.py)
 from recognize import MAX_DIST, MIN_RATIO  # noqa: E402 — пороги в масштабе расстояний recognize.py
@@ -135,45 +122,54 @@ def fits(name, slot):
                for a in slot.get("alts", []))
 
 
-def recipe_source(r):
-    """Как получить рецепт — по-русски."""
-    h = r.get("how_to_get") or ""
-    cat = CATEGORY_RU.get(r["category"], "")
+def how_to_get(h):
+    """Строка how_to_get рецепта → (ключ static/i18n, параметры). Имена соседей — EN-ключи (nb), задания — EN (s)."""
+    h = h or ""
     if m := re.match(r"Chef Level (\d+)", h):
-        return (f"{cat.capitalize()} блюдо — сам изучаешь с {m.group(1)} уровня готовки: в посуде выбери неизученный "
-                f"рецепт → «Изучение блюда» (или положи эти ингредиенты в режиме «По вдохновению»)")
+        return "src.chef", {"n": int(m.group(1))}
     if h.startswith("Freestyle"):
-        return "Готовка «По вдохновению» (открывается с 3 уровня готовки): положи подходящие продукты"
+        return "src.free", {}
     if h.startswith("Failed cooking"):
-        return "Получается при неудачной готовке — если ингредиенты не подходят ни под один рецепт"
+        return "src.fail", {}
     if h.startswith("Spoiled"):
-        return "В это превращается любое блюдо, когда истекает срок хранения"
+        return "src.spoil", {}
     if h == "Known from the start":
-        return "Известен с самого начала игры"
+        return "src.start", {}
     if m := re.match(r"Taught by Manna: reward for (\d+) win", h):
-        return f"Манна: награда за {m.group(1)} побед в её мини-игре (особые занятия с соседом)"
+        return "src.manna", {"nb": "Manna", "n": int(m.group(1))}
     if m := re.match(r"Taught by (\w+) \(Bond Level (\d+)", h):
-        return f"Научит сосед {ru(m.group(1))} на {m.group(2)} уровне дружбы (лучшие друзья)"
+        return "src.bond", {"nb": m.group(1), "n": int(m.group(2))}
     if m := re.match(r"(?:Taught by (\w+) \(Neighbor Event Reward\)|Neighbor Event Reward \(petitplanet\.wiki: (\w+)\))", h):
-        return f"Награда за событие соседа {ru(m.group(1) or m.group(2))}"
+        return "src.event_nb", {"nb": m.group(1) or m.group(2)}
     if m := re.match(r"Birthday letter from (\w+)", h):
-        return f"Придёт в письме от {ru(m.group(1))} на твой день рождения"
+        return "src.bday", {"nb": m.group(1)}
     if m := re.match(r"Memo Task Reward: quest '(.+)'", h):
-        return f"Награда за задание из блокнота «{m.group(1)}»"
+        return "src.memo", {"q": m.group(1)}
     if m := re.match(r"Event (.+?): quest '(.+)'", h):
-        return f"Событие «{m.group(1)}», задание «{m.group(2)}»"
+        return "src.event", {"e": m.group(1), "q": m.group(2)}
     if m := re.match(r"PuffPost letter '(.+?)' from (.+?) \(", h):
-        return f"Письмо «{m.group(1)}» от {m.group(2)} в почте"
+        return "src.letter", {"q": m.group(1), "from": m.group(2)}
     if m := re.match(r"Miracle Feast: chance to get instead of any (.+?) dish", h):
-        return (f"Может выпасть вместо любого блюда типа «{DISH_TYPE_RU.get(m.group(1), m.group(1))}» "
-                f"(с 4 уровня готовки; шанс растёт с уровнем и числом приготовлений)")
-    return h or "Источник пока неизвестен"
+        return "src.feast", {"type": m.group(1)}
+    return ("src.raw", {"q": h}) if h else ("src.unknown", {})
+
+
+def recipe_source(r, lang="en"):
+    """Как получить рецепт — на языке lang."""
+    key, p = how_to_get(r.get("how_to_get"))
+    p = {**p}
+    if "nb" in p:
+        p["nb"] = i18n.nb(lang, p["nb"])
+    for k in ("q", "e", "from", "type"):
+        if k in p:
+            p[k] = i18n.s(lang, p[k])
+    return i18n.t(lang, key, **p)
 
 
 def recipes():
     out = []
     for r in RECIPES:
-        out.append({**r, "source": recipe_source(r), "neighbor": r.get("teacher"),
+        out.append({**r, "neighbor": r.get("teacher"),
                     "freestyle": r["category"] == "Freestyle", "hidden_slots": not r["slots"]})
     return out
 
@@ -210,14 +206,15 @@ def times(slots, inv):
     return n
 
 
-def slot_text(slot):
+def slot_text(slot, lang="en"):
+    low = (lambda x: x.lower()) if lang == "ru" else (lambda x: x)
     if "item" in slot:
-        return ru(slot["item"]).lower()
+        return low(i18n.name(lang, slot["item"]))
     parts = []
     for a in slot["alts"]:
-        words = " + ".join(TAG_RU.get(t) or ru(t).lower() for t in a["tags"])
-        parts.append(f"{words} [{QUALITY_RU[a['quality']]}]" if a["quality"] else words)
-    return " или ".join(parts)
+        words = " + ".join(low(i18n.tag(lang, t)) + (i18n.t(lang, SLOT_HINT[t]) if t in SLOT_HINT else "") for t in a["tags"])
+        parts.append(f"{words} [{i18n.rank(lang, QUALITY_RANK[a['quality']])}]" if a["quality"] else words)
+    return i18n.t(lang, "slot_or").join(parts)
 
 
 def missing_slots(slots, inv):
@@ -231,13 +228,24 @@ def missing_slots(slots, inv):
 
 
 def blocked(r, level, missing_neighbors):
+    """Почему рецепт недоступен: ("unreleased",) | ("level", n) | ("neighbor", EN-имя) или None."""
     if not r.get("released", True):
-        return "пока не вышло в игре (есть только в файлах клиента)"
+        return ("unreleased",)
     if level and r["level"] and r["level"] > level:
-        return f"нужен {r['level']} уровень готовки"
+        return ("level", r["level"])
     if r["neighbor"] and r["neighbor"] in missing_neighbors:
-        return f"учит сосед {ru(r['neighbor'])}, его у тебя нет"
+        return ("neighbor", r["neighbor"])
     return None
+
+
+def blocked_text(b, lang="en"):
+    if not b:
+        return None
+    if b[0] == "level":
+        return i18n.t(lang, "blocked.level", n=b[1])
+    if b[0] == "neighbor":
+        return i18n.t(lang, "blocked.neighbor", nb=i18n.nb(lang, b[1]))
+    return i18n.t(lang, "blocked.unreleased")
 
 
 def cook(inv, level=None, missing_neighbors=()):
@@ -313,7 +321,7 @@ def main():
     def head(r):
         lv = f", ур. {r['level']}" if r["level"] else ""
         st = f", сила {r['strength']}" if r["strength"] else ""
-        return f"{ru(r['name'])} [{KITCHEN_RU.get(r['kitchen'], r['kitchen'])}{lv}{st}]"
+        return f"{ru(r['name'])} [{i18n.s('ru', r['kitchen'])}{lv}{st}]"
 
     print(f"Можно приготовить ({len(can)}; ×N — сколько раз хватит, если готовить только это блюдо):")
     for r, p, n in can:
@@ -321,7 +329,7 @@ def main():
         print(f"      {' + '.join(map(ru, p))}")
     print(f"\nНе хватает одного ингредиента ({len(almost)}):")
     for r, slot in almost:
-        print(f"  {head(r)} — нужен: {slot_text(slot)}")
+        print(f"  {head(r)} — нужен: {slot_text(slot, 'ru')}")
 
 
 if __name__ == "__main__":

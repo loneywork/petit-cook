@@ -1,9 +1,12 @@
 """Веб-интерфейс petit-cook: http://127.0.0.1:8765 — вставка скриншотов через Ctrl+V."""
 import base64
+import gzip
+import hashlib
 import json
 import os
 import threading
 import time
+import traceback
 import urllib.parse
 import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -15,24 +18,15 @@ import numpy as np
 import compost
 import gifts
 import planner
+import i18n
 import petit_cook as pc
 from recognize import IconDB, detect_tab
 
 HOST, PORT = "127.0.0.1", 8765
 ROOT = Path(__file__).parent
 IDLE_EXIT = 12 * 3600  # открытая страница пингует /ping раз в минуту, так что сервер живёт, пока она открыта
-EXTRA_FOOD = {"Не для готовки": "Не для готовки"}  # ответ из старых версий интерфейса
+NONFOOD = "Не для готовки"  # ответ «не для готовки» из старых версий интерфейса (внутренний ключ)
 QUALITY_NAME = {"Gray": "Common", "Green": "Uncommon", "Purple": "Rare", "Gold": "Stellar"}
-QUALITY_RU = {"Common": "среднее", "Uncommon": "высокое", "Rare": "редкое", "Stellar": "особое"}
-MONTHS = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"]
-MONTHS_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
-
-
-def birthday_ru(b):
-    """'MM-DD' → '9 сентября'."""
-    import re
-    m = re.match(r"(\d\d)-(\d\d)$", b or "")
-    return f"{int(m.group(2))} {MONTHS[int(m.group(1)) - 1]}" if m else b
 
 DB = IconDB()
 DB_LOCK = threading.Lock()
@@ -80,12 +74,13 @@ def icon_path(name):
     return custom_icon(name)
 
 
-def item_info(name):
+def item_info(name, lang="en"):
     if c := cloth(name):
-        return {"name": name, "ru": c["ru"], "food": False, "kind": "clothing", "quality": min(c["rank"], 3),
+        return {"name": name, "loc": i18n.name(lang, name), "food": False, "kind": "clothing", "quality": min(c["rank"], 3),
                 "icon": bool(c.get("icon"))}
     v = pc.ITEMS.get(name, {})
-    return {"name": name, "ru": pc.RU.get(name) or EXTRA_FOOD.get(name), "food": pc.is_food(name),
+    loc = i18n.t(lang, "not_food") if name == NONFOOD else i18n.name(lang, name)
+    return {"name": name, "loc": loc, "food": pc.is_food(name),
             "kind": v.get("kind", "other"), "quality": v.get("quality", 0), "icon": icon_path(name) is not None}
 
 
@@ -97,15 +92,23 @@ def unpng64(s):
     return cv2.imdecode(np.frombuffer(base64.b64decode(s), np.uint8), cv2.IMREAD_COLOR).astype(np.float32)
 
 
-def scan(body):
+def scan(body, lang="en"):
     im = cv2.imdecode(np.frombuffer(body, np.uint8), cv2.IMREAD_COLOR)
     if im is None:
-        return {"error": "не удалось прочитать картинку"}
+        return {"error": i18n.t(lang, "bad_image")}
     tab = detect_tab(im)
     with DB_LOCK:
         cells = pc.scan_image(im, cloth_db(), clothing=True) if tab == "clothing" else pc.scan_image(im, DB)
-    return {"tab": tab, "cells": [{**c, "thumb": thumb(im, *c["box"]), "patch": png64(c["patch"]),
-                       "candidates": [item_info(n) for n in c["candidates"]]} for c in cells]}
+    # образец и миниатюра нужны только ячейкам «под вопросом» (ответ, /teach, /rematch) — уверенным не отдаём
+    out = []
+    for c in cells:
+        c = {**c, "candidates": [item_info(n, lang) for n in c["candidates"]]}
+        if c["sure"]:
+            c.pop("patch")
+        else:
+            c.update(thumb=thumb(im, *c["box"]), patch=png64(c["patch"]))
+        out.append(c)
+    return {"tab": tab, "cells": out}
 
 
 def teach(req):
@@ -117,38 +120,48 @@ def teach(req):
 
 def rematch(req):
     """Повторно распознать ячейки (после того как появились новые образцы)."""
+    lang = i18n.lang_of(req.get("lang"))
     out = []
     with DB_LOCK:
         for c in req["cells"]:
             r = pc.classify(cloth_db() if c.get("clothing") else DB, unpng64(c["patch"]), np.array(c["bg"], np.float32))
-            out.append({**r, "candidates": [item_info(n) for n in r["candidates"]]})
+            out.append({**r, "candidates": [item_info(n, lang) for n in r["candidates"]]})
     return {"cells": out}
 
 
+def quality_loc(q, lang):
+    q = QUALITY_NAME.get(q, q)
+    return i18n.rank(lang, pc.QUALITY_RANK[q]) if q in pc.QUALITY_RANK else ""
+
+
 def cook(req):
+    lang = i18n.lang_of(req.get("lang"))
     inv = {k: int(v) for k, v in req.get("inventory", {}).items() if int(v) > 0}
     status = pc.cook(inv, req.get("level") or None, req.get("missing_neighbors") or [])
 
     def dish(t):
         r = t["recipe"]
-        return {"name": r["name"], "ru": pc.RU.get(r["name"]), "kitchen": pc.KITCHEN_RU.get(r["kitchen"], r["kitchen"]),
-                "level": r["level"], "strength": r["strength"], "quality": QUALITY_NAME.get(r["quality"], r["quality"]),
-                "quality_ru": QUALITY_RU.get(QUALITY_NAME.get(r["quality"], r["quality"]), ""),
-                "icon": bool(r.get("icon")), "released": r.get("released", True), "taste": r.get("taste"),
-                "dish_type": r.get("dish_type"), "effect_chance": r.get("effect_chance"),
-                "category": pc.CATEGORY_RU.get(r["category"], r["category"]), "effect": r["effect"],
-                "description": r["description"], "source": r["source"],
+        return {"name": r["name"], "loc": i18n.name(lang, r["name"]), "kitchen_key": r["kitchen"],
+                "kitchen": i18n.s(lang, r["kitchen"]), "level": r["level"], "strength": r["strength"],
+                "quality": QUALITY_NAME.get(r["quality"], r["quality"]), "quality_loc": quality_loc(r["quality"], lang),
+                "icon": bool(r.get("icon")), "released": r.get("released", True),
+                "category": i18n.s(lang, r["category"]), "effect": i18n.s(lang, r["effect"]) if r["effect"] else None,
+                "description": (i18n.g(lang, "d", r["id"]) if r.get("id") else None) or r["description"],
+                "source": pc.recipe_source(r, lang),
                 # рецепт можно открыть самому: «Изучение блюда» / готовка «По вдохновению» с нужными ингредиентами
                 "discover": (r.get("how_to_get") or "").startswith(("Chef Level", "Freestyle")),
-                "slots": [pc.slot_text(s) for s in r["slots"]],
-                "freestyle": r["freestyle"], "hidden_slots": r["hidden_slots"], "blocked": t["blocked"],
-                "times": t["times"], "picks": [item_info(x) for x in t["picks"]] if t["picks"] else None,
-                "missing": [pc.slot_text(s) for s in t["missing"]]}
+                "slots": [pc.slot_text(s, lang) for s in r["slots"]],
+                **({"slots_en": [pc.slot_text(s) for s in r["slots"]]} if lang != "en" else {}),
+                "freestyle": r["freestyle"], "hidden_slots": r["hidden_slots"],
+                "blocked": pc.blocked_text(t["blocked"], lang),
+                "times": t["times"], "picks": [item_info(x, lang) for x in t["picks"]] if t["picks"] else None,
+                "missing": [pc.slot_text(s, lang) for s in t["missing"]]}
 
     return {"all": [dish(t) for t in status]}
 
 
 def compost_plan(req):
+    lang = i18n.lang_of(req.get("lang"))
     inv = {pc.canonical(k): int(v) for k, v in req.get("inventory", {}).items() if int(v) > 0}
     protected = set()
     if req.get("protect_food", True):
@@ -158,8 +171,8 @@ def compost_plan(req):
     farm = int(req.get("farm_level") or 6)
     res = compost.plan(inv, req.get("target", "yield"), int(req.get("size", 50)), int(req.get("keep", 0)),
                        bool(req.get("no_rare", True)), protected, farm)
-    res["picks"] = [{**item_info(p["name"]), **p, "kind_ru": compost.KIND_RU.get(p["kind"], p["kind"] or "")}
-                    for p in res["picks"]]
+    # kind здесь — категория материала компостера (ключ ck.* в static/i18n)
+    res["picks"] = [{**item_info(p["name"], lang), **p} for p in res["picks"]]
     by_bar = {b: 0 for b in compost.BARS}
     for n, c in inv.items():
         if (m := compost.material(n)):
@@ -172,26 +185,25 @@ def compost_plan(req):
 
 
 def gift_plan(req):
+    lang = i18n.lang_of(req.get("lang"))
     inv = {pc.canonical(k): int(v) for k, v in req.get("inventory", {}).items() if int(v) > 0}
     missing = req.get("missing_neighbors") or []
     status = pc.cook(inv, req.get("level") or None, missing)
     cookable = [t["recipe"]["name"] for t in status if t["picks"] and not t["blocked"]]
-    tag = lambda ws: [gifts.TAG_RU.get(w, w) for w in ws]
+    tag = lambda ws: [i18n.gtag(lang, w) for w in ws]  # noqa: E731
     out = []
     for g in gifts.suggest(inv, cookable, missing):
-        info = lambda x: {**item_info(x["name"]), **x, "why": tag(x["why"]),
-                          "dish": pc.ITEMS.get(x["name"], {}).get("kind") == "dish", "ru": pc.RU.get(x["name"])}
-        out.append({**g, "ru": pc.RU.get(g["name"]), "birthday": birthday_ru(g["birthday"]),
-                    "loves": [{"name": n, "ru": pc.RU.get(n) or r}
-                              for n, r in zip(g["loves"], gifts.NEIGHBORS[g["name"]].get("loves_ru") or [None] * len(g["loves"]))],
+        info = lambda x: {**item_info(x["name"], lang), **x, "why": tag(x["why"]),  # noqa: E731
+                          "dish": pc.ITEMS.get(x["name"], {}).get("kind") == "dish"}
+        out.append({**g, "loc": i18n.nb(lang, g["name"]),
+                    "loves": [{"name": n, "loc": i18n.name(lang, n)} for n in g["loves"]],
                     "likes": tag(g["likes"]), "dislikes": tag(g["dislikes"]),
                     **{k: [info(x) for x in g[k]] for k in ("love_have", "like_have", "love_cook", "like_cook", "dislike_have")}})
     plan = planner.gift_plan(inv, cookable, missing, req.get("gifted") or [])
     for e in plan:
-        e["ru"] = pc.RU.get(e["neighbor"])
+        e["loc"] = i18n.nb(lang, e["neighbor"])
         if e["choice"]:
-            e["choice"] = {**item_info(e["choice"]["name"]), **e["choice"], "why": tag(e["choice"]["why"]),
-                           "ru": pc.RU.get(e["choice"]["name"])}
+            e["choice"] = {**item_info(e["choice"]["name"], lang), **e["choice"], "why": tag(e["choice"]["why"])}
     return {"neighbors": out, "plan": plan, "day": str(planner.game_day())}
 
 
@@ -201,25 +213,68 @@ def _common(req):
     return inv, req.get("level") or None, req.get("missing_neighbors") or [], learned
 
 
+KITCHEN_LEGACY = {"кастрюля": "Cooking Pot", "духовая печь": "Oven", "блендер": "Blender"}  # старые значения localStorage
+
+
 def menu_plan(req):
+    lang = i18n.lang_of(req.get("lang"))
     inv, level, missing, learned = _common(req)
-    kitchen = {v: k for k, v in pc.KITCHEN_RU.items()}.get(req.get("kitchen") or "")
+    kitchen = KITCHEN_LEGACY.get(req.get("kitchen") or "", req.get("kitchen") or None)
     res = planner.menu(inv, level, missing, learned, kitchen, req.get("max_same") or None)
     return {"count": res["count"], "strength": res["strength"],
-            "used": [{**item_info(n), "count": c} for n, c in sorted(res["used"].items(), key=lambda t: -t[1])],
-            "dishes": [{"name": g["recipe"]["name"], "ru": pc.RU.get(g["recipe"]["name"]), "count": g["count"],
-                        "strength": g["recipe"]["strength"], "kitchen": pc.KITCHEN_RU.get(g["recipe"]["kitchen"]),
-                        "icon": bool(g["recipe"].get("icon")), "picks": [[item_info(x) for x in p] for p in g["picks"]]}
+            "used": [{**item_info(n, lang), "count": c} for n, c in sorted(res["used"].items(), key=lambda t: -t[1])],
+            "dishes": [{"name": g["recipe"]["name"], "loc": i18n.name(lang, g["recipe"]["name"]), "count": g["count"],
+                        "strength": g["recipe"]["strength"], "kitchen": i18n.s(lang, g["recipe"]["kitchen"]),
+                        "icon": bool(g["recipe"].get("icon")), "picks": [[item_info(x, lang) for x in p] for p in g["picks"]]}
                        for g in res["dishes"]]}
 
 
+def triage_text(r, lang):
+    """Пояснение к совету planner.triage на языке lang."""
+    key, a = r["rec_key"], r["rec_args"]
+    if not key:
+        return ""
+    if key in ("tr.gift_love", "tr.gift_like"):
+        return i18n.t(lang, key, x=i18n.join(lang, [i18n.nb(lang, n) for n in a["nbs"]]))
+    if key == "tr.cook":
+        text = i18n.t(lang, key, x=i18n.name(lang, a["dish"]))
+        return text + (i18n.t(lang, "tr.cook_more", n=a["more"]) if a["more"] else "")
+    if key == "tr.craft":
+        d = a["diy"]
+        x = i18n.name_id(lang, d.get("id")) or (d.get("ru") if lang == "ru" else None) or d["recipe"]
+        return i18n.t(lang, key, n=a["n"], x=x)
+    if key == "tr.compost":
+        return i18n.t(lang, "fert." + a["bar"]) + (i18n.t(lang, "tr.compost_diy", n=planner.SURPLUS) if a["diy"] else "")
+    if key == "tr.sell":
+        extra = i18n.t(lang, "tr.sell_diy", n=a["extra"], k=planner.SURPLUS) if a["extra"] is not None else ""
+        return i18n.t(lang, key, n=a["v"]) + extra
+    return i18n.t(lang, key)
+
+
 def triage_plan(req):
+    lang = i18n.lang_of(req.get("lang"))
     inv, level, missing, learned = _common(req)
     rows = planner.triage(inv, level, missing, learned)
-    return {"items": [{**item_info(r["name"]), **r,
-                       "cook": [pc.RU.get(n) or n for n in r["cook"]],
-                       "loves": [pc.RU.get(n) or n for n in r["loves"]], "likes": [pc.RU.get(n) or n for n in r["likes"]],
-                       "aleo": [gifts.TAG_RU.get(t, t) for t in r["aleo"]]} for r in rows]}
+    return {"items": [{**item_info(r["name"], lang), **{k: v for k, v in r.items() if k not in ("rec_key", "rec_args")},
+                       "rec_text": triage_text(r, lang),
+                       "cook": [i18n.name(lang, n) for n in r["cook"]],
+                       "loves": [i18n.nb(lang, n) for n in r["loves"]], "likes": [i18n.nb(lang, n) for n in r["likes"]],
+                       "compost": i18n.t(lang, "fert." + r["compost"]) if r["compost"] else None,
+                       "aleo": [i18n.tag(lang, t) for t in r["aleo"]]} for r in rows]}
+
+
+def uses(name):
+    """Вышедшие рецепты, в слот которых подходит предмет (EN-имя); exact — слот назван именно этим предметом."""
+    name = pc.canonical(name or "")
+    out = []
+    for r in pc.recipes():
+        if not r.get("released", True) or not r["slots"]:
+            continue
+        hits = [s for s in r["slots"] if pc.fits(name, s)]
+        if hits:
+            out.append({"name": r["name"], "exact": any("item" in s for s in hits)})
+    out.sort(key=lambda x: not x["exact"])
+    return out
 
 
 def dish_batch(req):
@@ -238,24 +293,158 @@ def dish_batch(req):
     return {"done": done, "picks": picks}
 
 
-_CATALOG = None
+_CATALOG = {}
+RECIPE_BY_ID = {r["id"]: r for r in pc.RECIPES if r.get("id")}
 
 
-def catalog_bytes():
-    """data/game/catalog.json для интерфейса. Одежда: своя вещь и её соседская версия сводятся в одну карточку
+def catalog_get(tok, x, lang):
+    """Токен «как получить» из catalog.json → строка на языке lang (см. tools/pipeline/build_catalog.py)."""
+    n = lambda i: i18n.name_id(lang, i) or str(i)  # noqa: E731
+    q = lambda i: i18n.t(lang, "q", x=n(i))  # noqa: E731
+    k = tok[0]
+    if k not in ("src", "cook", "recipe", "diy", "chop", "shake", "grow", "pick", "box"):
+        return None
+    if k == "src":
+        return i18n.g(lang, "src", tok[1])
+    if k == "cook":
+        parts = [i18n.s(lang, tok[1]) if tok[1] else None, i18n.s(lang, tok[2]),
+                 i18n.t(lang, "get.lvl", n=tok[3]) if tok[3] else None]
+        return i18n.t(lang, "get.cook", x=i18n.join(lang, [p for p in parts if p]))
+    if k == "recipe":
+        r = RECIPE_BY_ID.get(tok[1])
+        return pc.recipe_source(r, lang) if r else None
+    if k == "diy":
+        return i18n.t(lang, "get.diy", x=i18n.join(lang, [f"{n(i)} ×{c}" for i, c in x["diy"]["mats"]]))
+    if k in ("chop", "shake", "grow", "pick"):
+        return i18n.t(lang, "get." + k, x=i18n.join(lang, [q(i) for i in tok[1]]))
+    if k == "box":
+        return i18n.t(lang, "get.box_choose" if tok[2] else "get.box", x=q(tok[1]))
+    return None
+
+
+def catalog_entry(x, lang):
+    """Запись catalog.json → поля для интерфейса на языке lang."""
+    t = lambda k, **kw: i18n.t(lang, k, **kw)  # noqa: E731
+    nm = lambda i: i18n.name_id(lang, i) or str(i)  # noqa: E731
+    e = {k: x[k] for k in ("id", "en", "kind", "rank", "icon", "sell", "stars", "greenmarket", "cook", "compost",
+                           "diy_uses", "trade_in") if k in x}
+    e["name"] = i18n.name_id(lang, x["id"]) or x["en"]
+    e["sub"] = i18n.s(lang, x.get("sub"))
+    if x.get("slot"):
+        e["slot"] = i18n.s(lang, x["slot"])
+    # EN-подкатегория и слот — для поиска на любом языке интерфейса
+    e["tags_en"] = " ".join(v for v in (x.get("sub"), x.get("slot")) if v and lang != "en")
+    # где взять — ключи для фильтра: shop:<EN>, src:<id BSourceCfg>, diy, cook, grow, box, gather;
+    # источник, названный как магазин (src:141 «Loomix Mart»), считается этим магазином
+    gk = {"chop": "gather", "shake": "gather", "pick": "gather", "recipe": "cook"}
+    shop_src = src_shops()
+    src_key = lambda g: f"shop:{shop_src[g[1]]}" if g[1] in shop_src else f"src:{g[1]}"  # noqa: E731
+    e["srcs"] = list(dict.fromkeys([f"shop:{o['shop']}" for o in x.get("shop", [])]
+                                   + [src_key(g) if g[0] == "src" else gk.get(g[0], g[0]) for g in x.get("get", [])]
+                                   + (["diy"] if x.get("diy") else [])))
+    e["rarity"] = i18n.rank(lang, x.get("rank", 0))
+    has_shop = {o["shop"] for o in x.get("shop", [])}
+    e["get"] = list(dict.fromkeys(filter(None, (catalog_get(g, x, lang) for g in x.get("get", [])
+                                                 if not (g[0] == "src" and shop_src.get(g[1]) in has_shop)))))
+    if x.get("shop"):
+        e["shop"] = [{"shop": i18n.s(lang, o["shop"]), "k": o["shop"], "ci": o.get("cur"), "price": o["price"],
+                      "cur": nm(o["cur"]) if isinstance(o.get("cur"), int) else o.get("cur", ""),
+                      "page": " · ".join(p for p in (t("page." + o["page"]) if o.get("page") else "",
+                                                     i18n.s(lang, o.get("sec"))) if p)} for o in x["shop"]]
+    if x.get("diy"):
+        card = x["diy"]["card"]
+        e["diy"] = {"card": i18n.name_id(lang, card) or t("inspo_of", x=e["name"]),
+                    "mats": [{"id": i, "name": nm(i), "n": c} for i, c in x["diy"]["mats"]]}
+    for k in ("recipe_card", "teaches"):
+        if x.get(k):
+            e[k] = nm(x[k])
+    for k in ("seed", "plant", "grows", "harvest"):
+        if x.get(k):
+            e[k] = [{"id": i, "name": nm(i)} for i in x[k]]
+    if w := x.get("where"):
+        e["where"] = {"area": i18n.s(lang, w.get("area")), "region": i18n.g(lang, "w", w.get("region")),
+                      "time": i18n.g(lang, "w", w.get("time")), "weather": i18n.g(lang, "w", w.get("weather")),
+                      "season": i18n.join(lang, [i18n.s(lang, s) for s in w.get("season", [])])}
+        e["ws"] = w.get("season") or []
+        e["wt"] = WHERE_TIME.get(str(w.get("time")), "all")
+    gift = x.get("gift") or {}
+    if "r" in gift:
+        why = t("giftr." + gift["r"]) if gift.get("r") else ""
+    elif gift.get("ok"):
+        why = t("gift.bond", n=gift["bond"]) if gift.get("bond") else t("gift.ok")
+    else:
+        why = t("gift.no")
+    e["gift"] = {"ok": bool(gift.get("ok")), "why": why}
+    if x.get("react"):
+        e["react"] = {k: [i18n.nb(lang, n.rstrip("+")) + (t("react_also") if n.endswith("+") else "") for n in v]
+                      for k, v in x["react"].items()}
+    if tr := x.get("trade_in"):
+        e["trade_in"] = {"ok": tr["ok"], "tokens": tr.get("tokens"),
+                         "why": t("trade." + tr["r"], n=tr.get("tokens")) if tr.get("r") else ""}
+    if d := i18n.g(lang, "d", x["id"]):
+        e["desc"] = d
+    return {k: v for k, v in e.items() if v not in (None, [], {}, "")}
+
+
+_SRC_SHOPS = None
+
+
+def src_shops():
+    """id BSourceCfg, чей EN-текст — название магазина каталога → EN-ключ магазина."""
+    global _SRC_SHOPS
+    if _SRC_SHOPS is None:
+        cat = json.loads((ROOT / "data" / "game" / "catalog.json").read_text(encoding="utf-8"))["items"]
+        shops = {i18n.s("en", o["shop"]): o["shop"] for x in cat for o in x.get("shop", [])}
+        ids = {g[1] for x in cat for g in x.get("get", []) if g[0] == "src"}
+        _SRC_SHOPS = {i: shops[i18n.g("en", "src", i)] for i in ids if i18n.g("en", "src", i) in shops}
+    return _SRC_SHOPS
+
+
+WHERE_TIME = {"1465493219": "all", "1465495774": "day", "3896592602": "night"}  # хэши TextMap: круглосуточно / днём / ночью
+GET_KEYS = ("diy", "cook", "grow", "box", "gather")
+
+
+def catalog_meta(cat, items, lang):
+    t = lambda k, **kw: i18n.t(lang, k, **kw)  # noqa: E731
+    count = {}
+    for x in items:
+        for k in x.get("srcs", []):
+            count[k] = count.get(k, 0) + 1
+    srcs = {}
+    for k, n in sorted(count.items(), key=lambda kv: (not kv[0].startswith("shop:"), kv[0] not in GET_KEYS, -kv[1])):
+        if k.startswith("shop:"):
+            srcs[k] = {"name": i18n.s(lang, k[5:]), "count": n}
+        elif k.startswith("src:"):
+            if n >= 20 and (nm := i18n.g(lang, "src", k[4:])):
+                srcs[k] = {"name": nm, "count": n}
+        elif k in GET_KEYS:
+            srcs[k] = {"name": t("srcopt." + k), "count": n}
+    seasons = sorted({s for x in items for s in x.get("ws", [])} - {"AllSeason"})
+    nodata = [i18n.nb(lang, n) for n, v in gifts.G["neighbors"].items()
+              if (v.get("has_bond") or n in ("Glenn", "Mobai", "Elsasani")) and not v.get("gifts_active_1_0")]
+    return {"version": cat["meta"]["version"],
+            "kinds": {k: {"name": t("kind." + k), "count": v["count"]} for k, v in cat["meta"]["kinds"].items()},
+            "srcs": srcs, "coin": 200002,
+            "seasons": {s: i18n.s(lang, s) for s in seasons},
+            "times": {k: i18n.g(lang, "w", h) for h, k in WHERE_TIME.items() if k != "all"},
+            "nb_nodata": nodata}
+
+
+def catalog_bytes(lang):
+    """Каталог для интерфейса на языке lang. Одежда: своя вещь и её соседская версия сводятся в одну карточку
     (twin — данные соседской версии: дарить, реакции, цена в имидж-монетах); nb — можно ли надеть на соседа."""
-    global _CATALOG
-    if _CATALOG is None:
+    if lang not in _CATALOG:
         cat = json.loads((ROOT / "data" / "game" / "catalog.json").read_text(encoding="utf-8"))
-        by_id = {x["id"]: x for x in cat["items"]}
+        items = [catalog_entry(x, lang) for x in cat["items"]]
+        by_id = {x["id"]: x for x in items}
+        who = lambda w: [i18n.nb(lang, n) for n in w or []]  # noqa: E731
         merged = set()
-        for x in cat["items"]:
+        for x in items:
             c = CLOTHING.get(str(x["id"])) if x.get("kind") == "clothing" else None
             if not c:
                 continue
             if c["kind"] == "neighbor":
-                x["nb"] = {"own": True, "sizes": c.get("sizes") or [], "price": c.get("token_price"),
-                           "who": c.get("wearable_by") or []}
+                x["nb"] = {"own": True, "sizes": c.get("sizes") or [], "price": c.get("token_price"), "who": who(c.get("wearable_by"))}
                 player = by_id.get(c.get("player_version_id"))
                 if player:
                     player["twin"] = {k: x[k] for k in ("id", "gift", "react", "sell", "shop", "get") if x.get(k)}
@@ -264,26 +453,43 @@ def catalog_bytes():
             elif c.get("neighbor_versions"):
                 v = c["neighbor_versions"][0]
                 x["nb"] = {"own": False, "sizes": v.get("sizes") or [], "price": v.get("token_price"),
-                           "who": v.get("wearable_by") or [], "unlock": c.get("counts_for_unlock")}
-        cat["items"] = [x for x in cat["items"] if x["id"] not in merged]
-        _CATALOG = json.dumps(cat, ensure_ascii=False, separators=(",", ":")).encode()
-    return _CATALOG
+                           "who": who(v.get("wearable_by")), "unlock": c.get("counts_for_unlock")}
+        items = [x for x in items if x["id"] not in merged]
+        # разные источники с одинаковым названием на этом языке («Ricerca sulla spiaggia») — один пункт «где взять»
+        same = {}
+        for k in sorted({k for x in items for k in x.get("srcs", []) if k.startswith("src:")}, key=lambda k: int(k[4:])):
+            same.setdefault(i18n.g(lang, "src", k[4:]) or k, k)
+        alias = {k: same[i18n.g(lang, "src", k[4:]) or k] for k in {k for x in items for k in x.get("srcs", []) if k.startswith("src:")}}
+        for x in items:
+            if "srcs" in x:
+                x["srcs"] = list(dict.fromkeys(alias.get(k, k) for k in x["srcs"]))
+        meta = catalog_meta(cat, items, lang)
+        if len(_CATALOG) >= 3:
+            _CATALOG.pop(next(iter(_CATALOG)))
+        raw = json.dumps({"meta": meta, "items": items}, ensure_ascii=False, separators=(",", ":")).encode()
+        _CATALOG[lang] = (raw, gzip.compress(raw, 6), '"' + hashlib.md5(raw).hexdigest()[:16] + '"')
+    return _CATALOG[lang]
 
 
 def clothing_plan(req):
     """Одежда из инвентаря: что можно сдать в «Соседский гардероб», у чего есть версия для соседей."""
+    lang = i18n.lang_of(req.get("lang"))
     inv = {k: int(v) for k, v in req.get("inventory", {}).items() if int(v) > 0 and k.startswith("cloth:")}
     rows = []
     for name, cnt in inv.items():
         c = cloth(name)
         if not c:
             continue
-        rows.append({**item_info(name), "count": cnt, "slot": c["slot"], "rarity": c["rarity"], "paid": c["paid"],
-                     "sources": c["sources"], "can_trade_in": c["can_trade_in"], "tokens": c["trade_in_tokens"],
+        reason = c["trade_in_reason"]
+        rows.append({**item_info(name, lang), "count": cnt, "slot": i18n.s(lang, c["slot"]), "rarity": i18n.rank(lang, c["rank"]),
+                     "paid": c["paid"], "sources": [i18n.g(lang, "src", s) for s in c["sources"] if i18n.g(lang, "src", s)],
+                     "can_trade_in": c["can_trade_in"], "tokens": c["trade_in_tokens"],
                      "trade_uncertain": c.get("trade_uncertain", False),
-                     "trade_reason": c["trade_in_reason"], "counts_for_unlock": c["counts_for_unlock"],
-                     "neighbor_versions": c["neighbor_versions"], "kind_cloth": c["kind"],
-                     "style": c["style"], "color": c["color"]})
+                     "trade_reason": i18n.t(lang, "trade." + reason, n=c["trade_in_tokens"]) if reason else "",
+                     "counts_for_unlock": c["counts_for_unlock"],
+                     "neighbor_versions": [{**v, "wearable_by": [i18n.nb(lang, n) for n in v["wearable_by"]]}
+                                           for v in c["neighbor_versions"]],
+                     "kind_cloth": c["kind"]})
     rows.sort(key=lambda r: (not r["can_trade_in"], -(r["tokens"] or 0)))
     return {"items": rows,
             "unlock_have": sum(1 for r in rows if r["counts_for_unlock"]), "unlock_need": 5,
@@ -292,8 +498,8 @@ def clothing_plan(req):
                                 if r["can_trade_in"] and not r["trade_uncertain"] and not r["counts_for_unlock"])}
 
 
-def neighbors():
-    return [{"name": n, "ru": v.get("name_ru") or pc.RU.get(n)} for n, v in gifts.G["neighbors"].items()
+def neighbors(lang):
+    return [{"name": n, "loc": i18n.nb(lang, n)} for n, v in gifts.G["neighbors"].items()
             if v.get("has_bond") and v.get("gifts_active_1_0")]
 
 
@@ -308,62 +514,121 @@ def kind(name):
     return "food" if pc.is_food(name) else "material"
 
 
-def names(all_items=False):
+def names(all_items=False, lang="en"):
     """Подсказки для полей ввода: только продукты или (all) все предметы, существа и блюда."""
     pool = [n for n, v in pc.ITEMS.items() if all_items or pc.is_food(n)]
-    rows = [{"name": n, "ru": pc.RU.get(n), "kind": kind(n)} for n in pool]
+    rows = [{"name": n, "loc": i18n.name(lang, n), "kind": kind(n)} for n in pool]
     if all_items:
-        rows += [{"name": f"cloth:{k}", "ru": c["ru"], "kind": "clothing"} for k, c in CLOTHING.items()
+        rows += [{"name": f"cloth:{k}", "loc": i18n.name(lang, f"cloth:{k}"), "kind": "clothing"} for k, c in CLOTHING.items()
                  if c.get("kind") == "player"]
-    return sorted(rows, key=lambda x: x["ru"] or x["name"])
+    return sorted(rows, key=lambda x: x["loc"])
 
 
 class H(BaseHTTPRequestHandler):
+    # HTTP/1.1: без него Chrome не считает ETag валидатором и не перепроверяет /catalog и статику (во всех ответах есть Content-Length)
+    protocol_version = "HTTP/1.1"
+
     def log_message(self, *a):
         pass
 
-    def send(self, code, body, ctype):
+    def gzip_ok(self):
+        return "gzip" in (self.headers.get("Accept-Encoding") or "")
+
+    def send(self, code, body, ctype, cache=None, gz=None, etag=None):
+        """gz — уже сжатое тело; большие JSON/JS/HTML сжимаются на лету, если клиент принимает gzip.
+        etag — с ним ответ кэшируется с перепроверкой (no-cache), при совпадении If-None-Match — 304 без тела."""
+        if etag and code == 200 and self.headers.get("If-None-Match") == etag:
+            self.send_response(304)
+            self.send_header("ETag", etag)
+            self.send_header("Cache-Control", cache or "no-cache")
+            self.send_header("Vary", "Accept-Encoding")
+            self.end_headers()
+            return
+        if gz is None and len(body) > 4096 and ctype.startswith(("application/json", "text/")) and self.gzip_ok():
+            gz = gzip.compress(body, 5)
+        use_gz = gz is not None and self.gzip_ok()
+        out = gz if use_gz else body
         self.send_response(code)
         self.send_header("Content-Type", ctype)
-        self.send_header("Content-Length", str(len(body)))
-        self.send_header("Cache-Control", "max-age=600" if ctype.startswith(("image/", "font/")) else "no-store")
+        self.send_header("Content-Length", str(len(out)))
+        if use_gz:
+            self.send_header("Content-Encoding", "gzip")
+        self.send_header("Vary", "Accept-Encoding")
+        if etag:
+            self.send_header("ETag", etag)
+        self.send_header("Cache-Control", cache or ("max-age=600" if ctype.startswith(("image/", "font/"))
+                                                    else "no-cache" if etag else "no-store"))
         self.end_headers()
-        self.wfile.write(body)
+        self.wfile.write(out)
 
-    def json(self, obj):
-        self.send(200, json.dumps(obj, ensure_ascii=False).encode(), "application/json; charset=utf-8")
+    def json(self, obj, code=200):
+        self.send(code, json.dumps(obj, ensure_ascii=False).encode(), "application/json; charset=utf-8")
 
-    def file(self, path):
+    def file(self, path, cache=None):
         if path.is_file():
-            self.send(200, path.read_bytes(), "image/png")
+            self.send(200, path.read_bytes(), "image/png", cache)
         else:
             self.send(404, b"", "text/plain")
 
+    def fail(self, e):
+        """Исключение в обработчике → JSON 500 (интерфейс покажет ошибку), traceback — в консоль."""
+        if isinstance(e, (BrokenPipeError, ConnectionResetError)):
+            return
+        traceback.print_exc()
+        self.close_connection = True
+        try:
+            self.json({"error": f"{type(e).__name__}: {e}"}, 500)
+        except OSError:
+            pass
+
     def do_GET(self):
+        try:
+            self.get()
+        except Exception as e:  # noqa: BLE001
+            self.fail(e)
+
+    def do_POST(self):
+        try:
+            self.post()
+        except Exception as e:  # noqa: BLE001
+            self.fail(e)
+
+    def get(self):
         global last_request
         last_request = time.time()
         u = urllib.parse.urlparse(self.path)
         q = urllib.parse.parse_qs(u.query)
+        lang = i18n.lang_of((q.get("lang") or [""])[0])
         if u.path == "/":
-            self.send(200, (ROOT / "static" / "index.html").read_bytes(), "text/html; charset=utf-8")
+            f = ROOT / "static" / "index.html"
+            self.send(200, f.read_bytes(), "text/html; charset=utf-8", etag=file_etag(f))
         elif u.path.startswith("/static/"):
             f = (ROOT / "static" / u.path[len("/static/"):]).resolve()
             types = {".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".woff2": "font/woff2",
                      ".woff": "font/woff", ".ttf": "font/ttf", ".svg": "image/svg+xml", ".png": "image/png", ".webp": "image/webp"}
             if f.is_file() and (ROOT / "static") in f.parents and f.suffix in types:
-                self.send(200, f.read_bytes(), types[f.suffix])
+                text = f.suffix in (".css", ".js")
+                self.send(200, f.read_bytes(), types[f.suffix], etag=file_etag(f) if text else None)
             else:
                 self.send(404, b"", "text/plain")
         elif u.path == "/catalog":
-            self.send(200, catalog_bytes(), "application/json; charset=utf-8")
+            raw, gz, etag = catalog_bytes(lang)
+            self.send(200, raw, "application/json; charset=utf-8", "no-cache", gz, etag)
+        elif u.path == "/uses":
+            self.json(uses((q.get("name") or [""])[0]))
+        elif u.path == "/i18n.js":
+            body = b"window.I18N=" + i18n.client_dict(lang) + b";"
+            self.send(200, body, "text/javascript; charset=utf-8", etag='"' + hashlib.md5(body).hexdigest()[:16] + '"')
         elif u.path.startswith("/gicon/"):
-            self.file(GAME_ICONS / Path(u.path[len("/gicon/"):]).name)
+            # иконки не меняются внутри версии данных: с ?v=<версия> кэшируются насовсем
+            self.file(GAME_ICONS / Path(u.path[len("/gicon/"):]).name,
+                      "max-age=31536000, immutable" if "v" in q else None)
         elif u.path == "/ping":
             self.json({"ok": True})
         elif u.path == "/neighbors":
-            self.json(neighbors())
+            self.json(neighbors(lang))
         elif u.path == "/names":
-            self.json(names(q.get("all") == ["1"]))
+            self.json(names(q.get("all") == ["1"], lang))
         elif u.path == "/icon" and "name" in q:
             self.file(icon_path(q["name"][0]) or ROOT / "none")
         elif u.path == "/dish" and "name" in q:
@@ -371,12 +636,13 @@ class H(BaseHTTPRequestHandler):
         else:
             self.send(404, b"not found", "text/plain")
 
-    def do_POST(self):
+    def post(self):
         global last_request
         last_request = time.time()
         body = self.rfile.read(int(self.headers.get("Content-Length", 0)))
-        if self.path == "/scan":
-            self.json(scan(body))
+        u = urllib.parse.urlparse(self.path)
+        if u.path == "/scan":
+            self.json(scan(body, i18n.lang_of((urllib.parse.parse_qs(u.query).get("lang") or [""])[0])))
         elif self.path == "/teach":
             self.json(teach(json.loads(body)))
         elif self.path == "/rematch":
@@ -397,6 +663,11 @@ class H(BaseHTTPRequestHandler):
             self.json(cook(json.loads(body or b"{}")))
         else:
             self.send(404, b"not found", "text/plain")
+
+
+def file_etag(f):
+    st = f.stat()
+    return f'"{st.st_mtime_ns:x}-{st.st_size:x}"'
 
 
 def idle_watch(server):
