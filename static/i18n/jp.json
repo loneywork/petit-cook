@@ -1,7 +1,7 @@
 {
  "lang_name": "日本語",
  "title": "Petit Planet — 今日は何を作る？",
- "offline": "petit-cook が応答していません。もう一度起動してください。ページは自動で再接続します。",
+ "offline": "petit-helper が応答していません。もう一度起動してください。ページは自動で再接続します。",
  "lang_label": "言語",
  "tab.cook": "何を作る？",
  "tab.search": "全レシピ",
@@ -397,7 +397,7 @@
  "seg.advice": "おすすめ",
  "skip_results": "結果へスキップ",
  "offline_retry": "今すぐ確認",
- "err_net": "petit-cook に接続できません。起動していますか？",
+ "err_net": "petit-helper に接続できません。起動していますか？",
  "err_server": "アプリがエラーを返しました（{x}）。もう一度試してください。繰り返す場合はアプリを再起動してください。",
  "retry": "再試行",
  "stale_net": "— 未更新：アプリに接続できません",

@@ -1,7 +1,7 @@
 {
  "lang_name": "简体中文",
  "title": "Petit Planet — 今天做什么菜",
- "offline": "petit-cook 没有响应。请重新启动它，页面会自动重新连接。",
+ "offline": "petit-helper 没有响应。请重新启动它，页面会自动重新连接。",
  "lang_label": "语言",
  "tab.cook": "今天做什么",
  "tab.search": "全部菜谱",
@@ -397,7 +397,7 @@
  "seg.advice": "建议",
  "skip_results": "跳到结果",
  "offline_retry": "立即检查",
- "err_net": "无法连接 petit-cook——程序在运行吗？",
+ "err_net": "无法连接 petit-helper——程序在运行吗？",
  "err_server": "程序返回了错误（{x}）。请再试一次；如果反复出现，请重启程序。",
  "retry": "重试",
  "stale_net": "— 未更新：无法连接程序",

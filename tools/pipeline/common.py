@@ -11,7 +11,7 @@ BINOUT = VENDOR / "BinOutput" / "Json"
 BUILD = Path(os.environ.get("PC_BUILD", ROOT / "build"))
 CACHE = Path(__file__).resolve().parent / "cache"   # последние выгрузки веб-источников (в git)
 GAME = ROOT / "data" / "game"
-UA = "petit-cook/1.0 (local helper app; data update)"
+UA = "petit-helper/1.0 (local helper app; data update)"
 
 
 def load(p):

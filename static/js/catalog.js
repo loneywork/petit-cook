@@ -1,4 +1,4 @@
-// petit-cook: каталог всех вещей игры — поиск с ранжированием, фильтры с живыми счётчиками, состояние в адресе (#catalog?…).
+// petit-helper: каталог всех вещей игры — поиск с ранжированием, фильтры с живыми счётчиками, состояние в адресе (#catalog?…).
 "use strict";
 let CAT = null, catShown = 120, catLoading = null;
 const CAT_DEFAULT = {q: "", kind: "", gift: "", nb: "", mode: "", fit: "", slot: "", wear: "", src: "", price: "", season: "", time: "",

@@ -15,7 +15,7 @@ labels: bug
 - Screen resolution / Разрешение экрана:
 - In-game UI scale (default?) / Масштаб интерфейса в игре (стандартный?):
 - Game version, if you know it (e.g. live_1.0 6985807) / Версия игры, если знаешь:
-- petit-cook version (commit or download date) / Версия petit-cook (коммит или дата скачивания):
+- petit-helper version (commit or download date) / Версия petit-helper (коммит или дата скачивания):
 
 **Screenshot / Скриншот**
 For recognition problems, attach the inventory screenshot you pasted (crop out anything private).

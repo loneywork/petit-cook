@@ -1,7 +1,7 @@
 {
  "lang_name": "한국어",
  "title": "Petit Planet — 오늘은 뭘 요리할까",
- "offline": "petit-cook이 응답하지 않아요. 다시 실행하면 페이지가 자동으로 다시 연결돼요.",
+ "offline": "petit-helper이 응답하지 않아요. 다시 실행하면 페이지가 자동으로 다시 연결돼요.",
  "lang_label": "언어",
  "tab.cook": "뭘 요리할까",
  "tab.search": "모든 레시피",
@@ -397,7 +397,7 @@
  "seg.advice": "추천",
  "skip_results": "결과로 건너뛰기",
  "offline_retry": "지금 확인",
- "err_net": "petit-cook에 연결할 수 없어요. 실행 중인가요?",
+ "err_net": "petit-helper에 연결할 수 없어요. 실행 중인가요?",
  "err_server": "앱에서 오류가 났어요({x}). 다시 시도해 보고, 반복되면 앱을 다시 실행하세요.",
  "retry": "다시 시도",
  "stale_net": "— 업데이트 안 됨: 앱에 연결할 수 없음",

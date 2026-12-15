@@ -1,7 +1,7 @@
 {
  "lang_name": "Português",
  "title": "Petit Planet — o que cozinhar",
- "offline": "O petit-cook não está respondendo. Abra-o de novo — a página se reconecta sozinha.",
+ "offline": "O petit-helper não está respondendo. Abra-o de novo — a página se reconecta sozinha.",
  "lang_label": "Idioma",
  "tab.cook": "O que cozinhar",
  "tab.search": "Todas as receitas",
@@ -449,7 +449,7 @@
  "seg.advice": "Dicas",
  "skip_results": "Ir para os resultados",
  "offline_retry": "Verificar agora",
- "err_net": "Sem conexão com o petit-cook — ele está aberto?",
+ "err_net": "Sem conexão com o petit-helper — ele está aberto?",
  "err_server": "O app retornou um erro ({x}). Tente de novo; se repetir, reinicie o app.",
  "retry": "Tentar de novo",
  "stale_net": "— não atualizado: sem conexão com o app",

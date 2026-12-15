@@ -1,7 +1,7 @@
 {
  "lang_name": "Français",
  "title": "Petit Planet — que cuisiner",
- "offline": "petit-cook ne répond pas. Relance-le — la page se reconnectera toute seule.",
+ "offline": "petit-helper ne répond pas. Relance-le — la page se reconnectera toute seule.",
  "lang_label": "Langue",
  "tab.cook": "Que cuisiner",
  "tab.search": "Toutes les recettes",
@@ -457,7 +457,7 @@
  "seg.advice": "Conseils",
  "skip_results": "Aller aux résultats",
  "offline_retry": "Vérifier maintenant",
- "err_net": "Pas de connexion à petit-cook — est-il lancé ?",
+ "err_net": "Pas de connexion à petit-helper — est-il lancé ?",
  "err_server": "L'appli a renvoyé une erreur ({x}). Réessaie ; si ça recommence, relance l'appli.",
  "retry": "Réessayer",
  "stale_net": "— pas à jour : pas de connexion à l'appli",

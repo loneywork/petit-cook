@@ -1,7 +1,7 @@
 {
  "lang_name": "Deutsch",
  "title": "Petit Planet — was koche ich heute",
- "offline": "petit-cook antwortet nicht. Starte es neu — die Seite verbindet sich von selbst.",
+ "offline": "petit-helper antwortet nicht. Starte es neu — die Seite verbindet sich von selbst.",
  "lang_label": "Sprache",
  "tab.cook": "Was kochen",
  "tab.search": "Alle Rezepte",
@@ -430,7 +430,7 @@
  "seg.advice": "Tipps",
  "skip_results": "Zu den Ergebnissen",
  "offline_retry": "Jetzt prüfen",
- "err_net": "Keine Verbindung zu petit-cook — läuft es?",
+ "err_net": "Keine Verbindung zu petit-helper — läuft es?",
  "err_server": "Die App hat einen Fehler gemeldet ({x}). Versuch es noch einmal; wenn es wieder passiert, starte die App neu.",
  "retry": "Erneut versuchen",
  "stale_net": "— nicht aktualisiert: keine Verbindung zur App",

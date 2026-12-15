@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Запуск petit-cook на Linux/macOS: при первом запуске создаёт окружение и ставит зависимости.
+# Запуск petit-helper на Linux/macOS: при первом запуске создаёт окружение и ставит зависимости.
 set -e
 cd "$(dirname "$0")"
 PY=${PYTHON:-python3}

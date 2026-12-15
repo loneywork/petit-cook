@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Выкладывает текущий HEAD в публичный репозиторий github.com/loneywork/petit-cook.
+# Выкладывает текущий HEAD в публичный репозиторий github.com/loneywork/petit-helper.
 # Публичная копия — отдельный git (../petit-cook-public) со своей историей: без samples/ и кэша сайтов
 # (см. .gitattributes export-ignore). Использование: tools/publish.sh "сообщение коммита"
 set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 PUB=${PUB:-$ROOT/../petit-cook-public}
 MSG=${1:-"Обновление"}
-REMOTE=https://github.com/loneywork/petit-cook.git
+REMOTE=https://github.com/loneywork/petit-helper.git
 NAME=loneywork
 EMAIL=305209476+loneywork@users.noreply.github.com
 
@@ -22,4 +22,4 @@ git add -A
 if git diff --cached --quiet; then echo "изменений нет"; exit 0; fi
 git -c user.name="$NAME" -c user.email="$EMAIL" commit --quiet -m "$MSG"
 git push --quiet -u origin main
-echo "опубликовано: https://github.com/loneywork/petit-cook ($(git rev-parse --short HEAD))"
+echo "опубликовано: https://github.com/loneywork/petit-helper ($(git rev-parse --short HEAD))"

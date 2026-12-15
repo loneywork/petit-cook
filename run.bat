@@ -1,5 +1,5 @@
 @echo off
-rem Запуск petit-cook на Windows: при первом запуске создаёт окружение и ставит зависимости.
+rem Запуск petit-helper на Windows: при первом запуске создаёт окружение и ставит зависимости.
 chcp 65001 >nul
 cd /d "%~dp0"
 if not exist ".venv\Scripts\python.exe" (

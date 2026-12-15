@@ -1,10 +1,10 @@
-# petit-cook — a helper for Petit Planet
+# petit-helper — a helper for Petit Planet
 
 **English** · [Русский](README.ru.md)
 
-Take a screenshot of your in-game inventory, press **Ctrl+V** in petit-cook, and it lists the items it recognised. From that inventory it shows what you can cook, what to give each neighbor today, what to put in the composter, which clothes you can trade in, and what is safe to sell.
+Take a screenshot of your in-game inventory, press **Ctrl+V** in petit-helper, and it lists the items it recognised. From that inventory it shows what you can cook, what to give each neighbor today, what to put in the composter, which clothes you can trade in, and what is safe to sell.
 
-petit-cook runs on your own computer. It opens in your browser but sends nothing to the internet. It never touches the game: no memory reading, no game-file access, no keyboard or mouse automation. It only looks at the screenshots you paste.
+petit-helper runs on your own computer. It opens in your browser but sends nothing to the internet. It never touches the game: no memory reading, no game-file access, no keyboard or mouse automation. It only looks at the screenshots you paste.
 
 ![What you can cook](docs/en/cook.png)
 
@@ -45,31 +45,31 @@ You need **Python 3.10 or newer**.
 ### Windows
 
 1. Install Python from [python.org](https://www.python.org/downloads/). In the installer, tick **"Add python.exe to PATH"**.
-2. Download petit-cook: green **Code → Download ZIP** button on this page, then unzip it anywhere.
-3. Run **`run.bat`**. The first run creates a local environment (`.venv`) and installs two libraries, OpenCV and NumPy, which takes about a minute. After that it opens petit-cook in your browser.
+2. Download petit-helper: green **Code → Download ZIP** button on this page, then unzip it anywhere.
+3. Run **`run.bat`**. The first run creates a local environment (`.venv`) and installs two libraries, OpenCV and NumPy, which takes about a minute. After that it opens petit-helper in your browser.
 
 ### Linux / macOS
 
 ```bash
-git clone https://github.com/loneywork/petit-cook.git
-cd petit-cook
+git clone https://github.com/loneywork/petit-helper.git
+cd petit-helper
 ./run.sh
 ```
 
-petit-cook runs at <http://127.0.0.1:8765/>. To stop it, close the console window (or press Ctrl+C in the terminal).
+petit-helper runs at <http://127.0.0.1:8765/>. To stop it, close the console window (or press Ctrl+C in the terminal).
 
 ## How to use
 
-1. In the game, open your inventory on the tab you want: creatures, crops & materials, food, clothing… petit-cook detects the tab by itself.
+1. In the game, open your inventory on the tab you want: creatures, crops & materials, food, clothing… petit-helper detects the tab by itself.
 2. Take a screenshot so that it ends up in the clipboard:
    - Windows: **Win+Shift+S** and select the screen, or **Print Screen**;
    - Linux (KDE): Print Screen, then **Ctrl+C** in the Spectacle window.
-3. Switch to the petit-cook page and press **Ctrl+V**. You can paste several tabs and scrolled pages; items repeated across screenshots are counted only once. You can also drag and drop image files onto the page.
-4. If a **"Check what this is"** box appears, pick the right item. petit-cook remembers your answer and will recognise that item on its own next time.
+3. Switch to the petit-helper page and press **Ctrl+V**. You can paste several tabs and scrolled pages; items repeated across screenshots are counted only once. You can also drag and drop image files onto the page.
+4. If a **"Check what this is"** box appears, pick the right item. petit-helper remembers your answer and will recognise that item on its own next time.
 
    ![Check what this is](docs/en/check.png)
 
-5. On first run, fill in the short setup card: **cooking level**, farming level and the neighbors you already have, so petit-cook doesn't suggest recipes you can't get. You can change it any time in ⚙ **Settings**.
+5. On first run, fill in the short setup card: **cooking level**, farming level and the neighbors you already have, so petit-helper doesn't suggest recipes you can't get. You can change it any time in ⚙ **Settings**.
 
 The app has seven sections: **Cooking** (with "All recipes"), **Gifts**, **Sort-out** (with the composter), **Clothing**, **Garden** (Flowers and Crops), **Catalog** and **Starsea Voyage** (on a phone it sits inside Catalog), plus ⚙ Settings.
 
@@ -77,7 +77,7 @@ If you paste a screenshot of the same inventory tab more than half an hour after
 
 ## Privacy
 
-- petit-cook is a small local web server that listens only on `127.0.0.1` (your own computer). The page loads no external scripts, fonts or analytics.
+- petit-helper is a small local web server that listens only on `127.0.0.1` (your own computer). The page loads no external scripts, fonts or analytics.
 - Screenshots are processed on your computer and never uploaded anywhere.
 - It doesn't read game memory or files and doesn't send any input to the game. It only sees what you paste.
 - Pasted screenshots and your marks are stored in your browser's storage on this computer. Answers to "Check what this is" are saved as small icon files in `data/custom_icons/`.

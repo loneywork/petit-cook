@@ -1,7 +1,7 @@
 {
  "lang_name": "繁體中文",
  "title": "Petit Planet — 今天煮什麼",
- "offline": "petit-cook 沒有回應。請重新啟動它，頁面會自動重新連線。",
+ "offline": "petit-helper 沒有回應。請重新啟動它，頁面會自動重新連線。",
  "lang_label": "語言",
  "tab.cook": "今天煮什麼",
  "tab.search": "全部食譜",
@@ -397,7 +397,7 @@
  "seg.advice": "建議",
  "skip_results": "跳到結果",
  "offline_retry": "立即檢查",
- "err_net": "無法連線 petit-cook——程式有在執行嗎？",
+ "err_net": "無法連線 petit-helper——程式有在執行嗎？",
  "err_server": "程式回傳了錯誤（{x}）。請再試一次；如果反覆出現，請重新啟動程式。",
  "retry": "重試",
  "stale_net": "— 未更新：無法連線程式",

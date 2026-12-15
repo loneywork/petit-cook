@@ -1,7 +1,7 @@
 {
  "lang_name": "Tiếng Việt",
  "title": "Petit Planet — hôm nay nấu gì",
- "offline": "petit-cook không phản hồi. Hãy mở lại — trang sẽ tự kết nối lại.",
+ "offline": "petit-helper không phản hồi. Hãy mở lại — trang sẽ tự kết nối lại.",
  "lang_label": "Ngôn ngữ",
  "tab.cook": "Nấu gì",
  "tab.search": "Mọi công thức",
@@ -397,7 +397,7 @@
  "seg.advice": "Gợi ý",
  "skip_results": "Đến kết quả",
  "offline_retry": "Kiểm tra ngay",
- "err_net": "Không kết nối được petit-cook — chương trình có đang chạy không?",
+ "err_net": "Không kết nối được petit-helper — chương trình có đang chạy không?",
  "err_server": "Ứng dụng báo lỗi ({x}). Thử lại; nếu vẫn lỗi, hãy khởi động lại ứng dụng.",
  "retry": "Thử lại",
  "stale_net": "— chưa cập nhật: không kết nối được ứng dụng",

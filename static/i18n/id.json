@@ -1,7 +1,7 @@
 {
  "lang_name": "Bahasa Indonesia",
  "title": "Petit Planet — masak apa hari ini",
- "offline": "petit-cook tidak merespons. Jalankan lagi — halaman akan tersambung sendiri.",
+ "offline": "petit-helper tidak merespons. Jalankan lagi — halaman akan tersambung sendiri.",
  "lang_label": "Bahasa",
  "tab.cook": "Masak apa",
  "tab.search": "Semua resep",
@@ -397,7 +397,7 @@
  "seg.advice": "Saran",
  "skip_results": "Langsung ke hasil",
  "offline_retry": "Cek sekarang",
- "err_net": "Tidak tersambung ke petit-cook — apakah sedang berjalan?",
+ "err_net": "Tidak tersambung ke petit-helper — apakah sedang berjalan?",
  "err_server": "Aplikasi mengembalikan galat ({x}). Coba lagi; kalau terulang, mulai ulang aplikasinya.",
  "retry": "Coba lagi",
  "stale_net": "— belum diperbarui: tidak tersambung ke aplikasi",

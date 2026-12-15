@@ -1,4 +1,4 @@
-# petit-cook — помощник для Petit Planet
+# petit-helper — помощник для Petit Planet
 
 [English](README.md) · **Русский**
 
@@ -51,8 +51,8 @@
 ### Linux / macOS
 
 ```bash
-git clone https://github.com/loneywork/petit-cook.git
-cd petit-cook
+git clone https://github.com/loneywork/petit-helper.git
+cd petit-helper
 ./run.sh
 ```
 

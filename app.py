@@ -1,4 +1,4 @@
-"""Веб-интерфейс petit-cook: http://127.0.0.1:8765 — вставка скриншотов через Ctrl+V."""
+"""Веб-интерфейс petit-helper: http://127.0.0.1:8765 — вставка скриншотов через Ctrl+V."""
 import base64
 import gzip
 import hashlib

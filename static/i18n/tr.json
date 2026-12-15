@@ -1,7 +1,7 @@
 {
  "lang_name": "Türkçe",
  "title": "Petit Planet — ne pişirsem",
- "offline": "petit-cook yanıt vermiyor. Yeniden başlat — sayfa kendiliğinden bağlanır.",
+ "offline": "petit-helper yanıt vermiyor. Yeniden başlat — sayfa kendiliğinden bağlanır.",
  "lang_label": "Dil",
  "tab.cook": "Ne pişirsem",
  "tab.search": "Tüm tarifler",
@@ -397,7 +397,7 @@
  "seg.advice": "Öneriler",
  "skip_results": "Sonuçlara geç",
  "offline_retry": "Şimdi kontrol et",
- "err_net": "petit-cook ile bağlantı yok — çalışıyor mu?",
+ "err_net": "petit-helper ile bağlantı yok — çalışıyor mu?",
  "err_server": "Uygulama bir hata döndürdü ({x}). Tekrar dene; yine olursa uygulamayı yeniden başlat.",
  "retry": "Tekrar dene",
  "stale_net": "— güncellenmedi: uygulamaya bağlantı yok",
