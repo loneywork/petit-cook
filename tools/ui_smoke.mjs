@@ -1,7 +1,7 @@
 // Дымовой тест интерфейса: вставляет samples/*.png, проходит все разделы и окна, проверяет отсутствие ошибок JS,
 // горизонтальной прокрутки и (для всех языков, кроме ru) кириллицы в видимом тексте/подсказках/placeholder,
 // плюс регрессии: первый запуск, отмена по id, замена снимка по вкладке, ошибки сети/сервера, доступность,
-// ранжирование поиска каталога и «Все рецепты» по ингредиенту.
+// ранжирование поиска каталога и «Все рецепты» по ингредиенту, «Астровояж» (фильтры, окна, «хочу найти» в IndexedDB, связь с каталогом).
 // Запуск: cp tools/ui_smoke.mjs .devtools/ && nice -n 10 node .devtools/ui_smoke.mjs [язык] [ширина высота]
 //   язык: en ru chs cht jp kr de fr es pt it id th tr vi (по умолчанию ru); скриншоты — /tmp/smoke_<язык>_<ширина>_*.png
 // (в .devtools: npm i playwright-core). Код выхода 1, если были ошибки, кириллица или проваленные проверки.
@@ -29,7 +29,7 @@ const shot = name => page.screenshot({ path: `/tmp/smoke_${tag}_${name}.png` });
 const check = (ok, what) => { if (!ok) fails.push(what); console.log(ok ? '  ✓' : '  ✗', what); };
 const wait = ms => page.waitForTimeout(ms);
 const go = async tab => {
-  const nav = { search: 'cook', compost: 'triage' }[tab] || tab;
+  const nav = { search: 'cook', compost: 'triage', crops: 'flowers', ...(MOBILE ? { astro: 'catalog' } : {}) }[tab] || tab;
   await page.click(`#tabs [data-tab=${nav}]`);
   if (nav !== tab) await page.click(`main[data-tab=${nav}] .seg [data-go=${tab}]`);
   await wait(400);
@@ -62,7 +62,7 @@ async function checkLayout(where) {
   const r = await page.evaluate(() => {
     const nav = document.querySelector('#tabs').getBoundingClientRect();
     const over = [...document.querySelectorAll('#tabs [role=tab]:not([data-tab=settings]) span')].filter(s => s.scrollWidth > s.clientWidth + 1).length;
-    const unlabeled = [...document.querySelectorAll('#tabs [role=tab]:not([data-tab=settings])')].filter(b => !b.innerText.trim()).length;
+    const unlabeled = [...document.querySelectorAll('#tabs [role=tab]:not([data-tab=settings])')].filter(b => b.getClientRects().length && !b.innerText.trim()).length;
     return { sw: document.documentElement.scrollWidth, iw: innerWidth, navBottom: nav.bottom, ih: innerHeight, over, unlabeled };
   });
   check(!r.unlabeled && !r.over, `${where}: tab labels visible and not cut (${r.unlabeled} empty, ${r.over} cut)`);
@@ -123,12 +123,12 @@ check(stored.every(n => n < 400000), `screenshots are stored as small copies (${
 // ---- доступность
 const a11y = await page.evaluate(() => ({
   noalt: [...document.querySelectorAll('img:not([alt])')].length,
-  tabs: document.querySelectorAll('#tabs [role=tab]').length, sel: document.querySelectorAll('#tabs [aria-selected=true]').length,
+  tabs: [...document.querySelectorAll('#tabs [role=tab]')].filter(b => b.getClientRects().length).length, sel: document.querySelectorAll('#tabs [aria-selected=true]').length,
   roleBtnCards: document.querySelectorAll('.dish[role=button], .catcard[role=button]').length,
   pressed: document.querySelectorAll('#bookFilter [aria-pressed]').length,
 }));
 check(a11y.noalt === 0, `all images have alt (${a11y.noalt} without)`);
-check(a11y.tabs === 6 && a11y.sel === 1, `tablist: ${a11y.tabs} tabs, ${a11y.sel} selected`);
+check(a11y.tabs === (MOBILE ? 7 : 8) && a11y.sel === 1, `tablist: ${a11y.tabs} visible tabs (Starsea Voyage is inside Catalog on a phone), ${a11y.sel} selected`);
 check(a11y.roleBtnCards === 0, 'no role=button cards with nested controls');
 check(a11y.pressed > 0, 'toggle chips expose aria-pressed');
 if (!MOBILE) {
@@ -248,6 +248,79 @@ await page.evaluate(() => { $('#clHow').open = true; });
 console.log('clothes rows', await page.locator('#clList tbody tr').count(), '|', (await page.locator('#clUnlock').innerText()).replace(/\s+/g, ' ').slice(0, 160));
 await shot('clothes'); await checkCyr('clothes'); await checkLayout('clothes');
 
+// ---- цветы: схемы, скриншот «Объектов» и панели посадки (названия в порядке игры), саженцы, цвета для урожая
+// скриншот «Объектов» на вкладке готовки не становится инвентарём, а предлагает открыть «Цветы»
+await go('cook');
+const nShots = await page.evaluate(() => { $('#toast').classList.add('hidden'); return state.shots.length; });
+await paste('flower_build');
+await page.waitForFunction(n => state.shots.length === n && !$('#toast').classList.contains('hidden') && $('#toast .msg').textContent === t('fl.squares_toast'), nShots, { timeout: 60000 });
+check(await page.locator('#toast .tbtns button').count() === 1, `build-mode screenshot on Cooking → “open in Flowers” toast: ${await page.locator('#toast .msg').textContent()}`);
+await checkCyr('flowers toast');
+await page.locator('#toast .tbtns button').click();
+await page.waitForFunction(() => state.tab === 'flowers' && flState.shot && !flState.shot.busy && document.querySelectorAll('#flShot .flcell').length > 0, null, { timeout: 120000 });
+await page.waitForFunction(() => document.querySelectorAll('#flList .flcard').length > 0, null, { timeout: 30000 });
+const fb = await page.evaluate(() => {
+  const cells = flState.shot.cells, fl = cells.filter(c => c.flowerOf);
+  const want = [50195, 50201, 50203, 50205, 50308];  // первый ряд: белая лилия, розовая/синяя/бирюзовая чайная роза, жёлтая маргаритка
+  const shown = [...document.querySelectorAll('#flShot .flcell:not(.other):not(.unsure) .nm')].map(e => e.textContent);
+  return { kind: flState.shot.kind, n: cells.length, fl: fl.length, ok: want.every(f => fl.some(c => c.flowerOf === f)),
+           names: want.map(f => FL.byFlower.get(f).name).every(n => shown.includes(n)), first: shown.slice(0, 6),
+           order: fl.slice(0, 5).map(c => [c.row, c.col]).join(' '), pairsOk: document.querySelectorAll('#flList .flcard.ok').length };
+});
+check(fb.kind === 'build' && fb.n === 56 && fb.fl >= 15 && fb.ok && fb.names, `flowers: build screenshot → ${fb.n} cells, ${fb.fl} flowers, names shown: ${fb.first.join(' | ')}`);
+check(fb.order === '0,8 0,9 0,10 0,11 0,12', `flowers: cells keep the game order (${fb.order})`);
+check(fb.pairsOk >= 1, `flowers: pairs you can plant now are highlighted (${fb.pairsOk})`);
+await shot('flowers'); await checkCyr('flowers'); await checkLayout('flowers');
+await paste('flower_hotbar');
+await page.waitForFunction(() => flState.shot && !flState.shot.busy && flState.shot.kind === 'hotbar', null, { timeout: 60000 });
+const hb = await page.evaluate(() => ({ n: flState.shot.cells.length, counts: flState.shot.cells.map(c => c.count).join(','),
+  first: FL.byFlower.get(flState.shot.cells[0].flowerOf)?.en.flower, txt: $('#flShot').innerText.slice(0, 200) }));
+check(hb.n === 5 && hb.counts === '3,1,3,2,4' && hb.first === 'Blue Mooncycle Rose', `flowers: planting bar → ${hb.n} cells, counts ${hb.counts}, first ${hb.first}`);
+await checkCyr('flowers hotbar');
+if (await page.locator('#flShot .flcell.unsure [data-fi]').count()) {
+  await page.locator('#flShot .flcell.unsure [data-fi]').first().click(); await wait(500);
+  check(await page.locator('#flShot .flcell.unsure').count() === 0, 'flowers: answering “check what this is” names the cell');
+}
+await page.evaluate(() => { $('#flList details') && ($('#flList details').open = true); }); await wait(200);
+check(await page.locator('#flList .flgrid img').count() >= 6, 'flowers: bed layout diagram shows parent icons');
+await checkCyr('flowers layout');
+await page.click('#flViews [data-v=plants]'); await wait(400);
+check(await page.locator('#flList .flplant').count() >= 90, `flowers: “plants” view lists ${await page.locator('#flList .flplant').count()}`);
+await shot('flowers_plants'); await checkCyr('flowers plants'); await checkLayout('flowers plants');
+await page.click('#flViews [data-v=pairs]'); await wait(300);
+await page.fill('#flSearch', await page.evaluate(() => FL.byFlower.get(56242).name)); await wait(400);
+check(await page.locator('#flList .flcard').count() >= 1 && await page.locator('#flList .flcard').count() <= 4, `flowers: search by flower name (${await page.locator('#flList .flcard').count()})`);
+await page.fill('#flSearch', ''); await wait(200);
+
+// ---- «Сад» → «Овощи»: «Цвета для урожая» из «Цветов» открывает общий блок в «Овощах»
+await page.click('#flViews [data-v=crops]');
+await page.waitForFunction(() => state.tab === 'crops' && typeof CR !== 'undefined' && CR && document.querySelectorAll('#crList .flmut').length > 0, null, { timeout: 30000 });
+check(await page.locator('#crList .flmut').count() >= 60 && await page.locator('#tabs [data-tab=flowers][aria-selected=true]').count() === 1,
+  `crops: “crop colors” in Flowers opens the Radiant colours list in Crops (${await page.locator('#crList .flmut').count()} variants, Garden tab selected)`);
+check(await page.evaluate(() => [...document.querySelectorAll('#crList .flsrc')].every(e => e.children.length > 0)), 'crops: every Radiant variant shows helper plant icons');
+await shot('crops_radiant'); await checkCyr('crops radiant'); await checkLayout('crops radiant');
+await page.click('#crColors [data-c=yellow]'); await wait(300);
+const yel = await page.locator('#crList .flcard').count();
+check(yel >= 5 && yel < 17, `crops: colour filter (yellow → ${yel} crops)`);
+await page.click('#crColors [data-c=""]'); await wait(200);
+for (const v of ['now', 'profit', 'grades', 'layouts']) {
+  await page.click(`#crViews [data-v=${v}]`); await wait(400);
+  const r = await page.evaluate(v => ({
+    now: document.querySelectorAll('#crNow .crnow').length, week: document.querySelectorAll('#crNow .crweek .crchip').length,
+    pair: document.querySelectorAll('#crNow .crgrid img').length, seeds: CR.crops.filter(c => (lastInv || {})[c.seed_en]).length,
+    cards: document.querySelectorAll('#crList .crcard').length, tiers: document.querySelectorAll('#crList .crtier').length,
+    odds: document.querySelectorAll('#crList .crodds tbody tr').length, lays: document.querySelectorAll('#crList .crlay').length,
+    grids: document.querySelectorAll('#crList .crlay .crgrid').length, best: document.querySelectorAll('#crList .crlay.ok').length,
+    nums: [...document.querySelectorAll('#crList .crbig b')].map(b => b.textContent) }), v);
+  if (v === 'now') check(r.now >= 1 && r.week >= 3 && r.pair >= 24, `crops: “plant now” — ${r.now} cards (${r.seeds} seed kinds from the backpack), ${r.week} Greenmarket crops this/next week, 2×2 block diagram`);
+  if (v === 'profit') check(r.cards === 17 && r.nums.every(n => /\d/.test(n)), `crops: income per plot for all ${r.cards} crops (${r.nums.slice(0, 3).join(', ')}…)`);
+  if (v === 'grades') check(r.tiers === 6 && r.odds === 5, `crops: grade ladder (${r.tiers}) and chance table (${r.odds} neighbour types)`);
+  if (v === 'layouts') check(r.lays === 10 && r.grids === 10 && r.best === 1, `crops: ${r.lays} bed layouts with diagrams, best marked`);
+  await shot('crops_' + v); await checkCyr('crops ' + v); await checkLayout('crops ' + v);
+}
+await page.click('main[data-tab=crops] .seg [data-go=flowers]'); await wait(300);
+check(await page.evaluate(() => state.tab === 'flowers' && !$('#main-flowers').classList.contains('hidden')), 'garden: Flowers / Crops switch goes back to Flowers');
+
 // ---- каталог
 await go('catalog');
 await page.waitForFunction(() => document.querySelectorAll('#catList .catcard').length > 0, null, { timeout: 60000 });
@@ -330,6 +403,65 @@ check(await page.evaluate(() => !catState.fit && !catState.slot), 'reset all cle
 // состояние в адресе
 await page.evaluate(() => { catState.kind = 'furniture'; renderCatalog(); });
 check(/#catalog\?.*kind=furniture/.test(page.url()), `catalog state in URL hash (${page.url().split('#')[1]})`);
+
+// ---- «Астровояж»: список, фильтры, окна предмета и островка, «хочу найти» с маршрутом, отметки в IndexedDB, связь с каталогом
+await go('astro');
+await page.waitForFunction(() => typeof AS !== 'undefined' && AS && document.querySelectorAll('#asList .ascard').length > 0, null, { timeout: 30000 });
+const asNav = await page.evaluate(() => ({ sel: $$('#tabs [aria-selected=true]').map(b => b.dataset.tab).join(), seg: !!$('#main-astro .phoneseg').getClientRects().length,
+  cards: document.querySelectorAll('#asList .ascard').length, icons: document.querySelectorAll('#asList .ascard img').length }));
+check(asNav.cards === 335 && asNav.icons === 335, `astro: all ${asNav.cards} voyage items listed with icons (${asNav.icons})`);
+check(MOBILE ? asNav.sel === 'catalog' && asNav.seg : asNav.sel === 'astro' && !asNav.seg,
+  `astro: ${MOBILE ? 'phone — Catalog tab selected, Catalog / Starsea Voyage switch shown' : 'own tab selected, no inner switch'} (${asNav.sel})`);
+await shot('astro'); await checkCyr('astro'); await checkLayout('astro');
+const asQ = { ru: 'нерка', chs: '红鲑', jp: 'ベニザケ', de: 'Rotlachs' }[LANG] || 'Sockeye';
+await page.fill('#asSearch', asQ); await wait(400);
+const asFirst = await page.evaluate(() => { const c = $('#asList [data-as]'); return c ? +c.dataset.as : 0; });
+check(asFirst === 41018, `astro: search “${asQ}” finds Sockeye Salmon first (${asFirst})`);
+await page.fill('#asSearch', ''); await wait(300);
+await page.evaluate(() => { $('#asFilters').open = true; });
+await page.click('#asGroups [data-g=fish]'); await page.click('#asZones [data-z="2"]'); await page.click('#asExcl'); await wait(300);
+const asF = await page.evaluate(() => [...document.querySelectorAll('#asList [data-as]')].map(c => AS.byId.get(+c.dataset.as)));
+check(asF.length >= 10 && asF.every(x => x.grp === 'fish' && x.excl && x.zones.includes(2)), `astro: fish + H84 + voyage-only filter → ${asF.length} items`);
+await checkCyr('astro filters'); await checkLayout('astro filters');
+await page.click('#asList [data-asreset]').catch(() => {}); await page.evaluate(() => { Object.assign(asState, { grp: '', zone: 0, excl: false }); renderAstro(); });
+await page.evaluate(() => openAsItem(41018)); await wait(300);
+const asDlg = await page.evaluate(() => ({ zones: document.querySelectorAll('#dlg .asdlg h3').length, isl: document.querySelectorAll('#dlg .asisls [data-isl]').length,
+  txt: $('#dlg .aswhere').textContent, cat: !!$('#dlg [data-ascat]') }));
+check(asDlg.zones === 3 && asDlg.isl >= 10 && /7[.,]5/.test(asDlg.txt) && asDlg.cat, `astro: Sockeye Salmon card — ${asDlg.zones} zones, ${asDlg.isl} islet links, chance by level, link to Catalog`);
+await shot('astro_item'); await checkCyr('astro item dialog');
+await page.locator('#dlg .asisls [data-isl="87"]').first().click(); await wait(300);
+const lv = async q => { await page.click(`#dlg .aslv [data-lv="${q}"]`); await wait(200);
+  return page.evaluate(() => [...document.querySelectorAll('#dlg .asirow')].find(r => r.querySelector('[data-asitem="41018"]'))?.querySelector('.flmeta').textContent || ''); };
+const l0 = await lv(0), l2 = await lv(2);
+check(/0[.,]5/.test(l0) && /7[.,]5/.test(l2), `astro: islet level switch changes the chance (lv0 “${l0.trim()}”, lv2 “${l2.trim()}”)`);
+await shot('astro_islet'); await checkCyr('astro islet dialog');
+await page.keyboard.press('Escape'); await wait(200);
+await page.evaluate(() => { asMarks.want.clear(); asMarks.found.clear(); for (const id of [41018, 41021, 44155, 52070]) asToggle('want', id, true); });
+await page.click('#asViews [data-v=wish]'); await wait(300);
+const wish = await page.evaluate(() => ({ chips: document.querySelectorAll('#asWish .aschip').length, routes: document.querySelectorAll('#asWish .asroute').length,
+  best: $('#asWish .asroute.ok b')?.textContent, plan: document.querySelectorAll('#asWish .asroute.ok .asplan li').length }));
+check(wish.chips === 4 && wish.routes >= 2 && wish.plan >= 1, `astro: wish list → ${wish.routes} zones ranked, best “${wish.best}” with ${wish.plan} islet(s)`);
+await shot('astro_wish'); await checkCyr('astro wish'); await checkLayout('astro wish');
+await page.locator('#asWish [data-found="41021"]').click(); await wait(300);
+check(await page.evaluate(() => document.querySelectorAll('#asWish .aschip').length === 3 && !!$('#asDone .aschip.got')), 'astro: “found ✓” moves the item to the found list');
+await checkCyr('astro found toast');
+await page.click('#asViews [data-v=zones]'); await wait(300);
+check(await page.locator('#asIslands .asisl').count() === 12, `astro: zone view lists 12 islets (${await page.locator('#asIslands .asisl').count()})`);
+await shot('astro_zones'); await checkCyr('astro zones'); await checkLayout('astro zones');
+await page.reload();
+await page.waitForFunction(() => typeof AS !== 'undefined' && AS, null, { timeout: 30000 }); await wait(300);
+const kept = await page.evaluate(() => ({ want: asMarks.want.size, found: [...asMarks.found].join() }));
+check(kept.want === 4 && kept.found === '41021', `astro: wish list and “found” survive a reload (IndexedDB: ${kept.want} wanted, found ${kept.found})`);
+await page.evaluate(() => asSetView('items'));
+await go('catalog');
+await page.waitForFunction(() => typeof CAT !== 'undefined' && CAT, null, { timeout: 60000 });
+await page.evaluate(() => openCatItem(CAT.items.find(x => x.en === 'Sockeye Salmon'))); await wait(300);
+check(await page.locator('#dlg [data-goastro]').count() === 1, 'catalog: item dialog has “Where on the Starsea Voyage”');
+await page.click('#dlg [data-goastro]');
+await page.waitForFunction(() => state.tab === 'astro' && $('#dlg').open && $('#dlg .asdlg')?.dataset.item === '41018', null, { timeout: 10000 });
+check(true, 'catalog → Starsea Voyage opens the item card');
+await page.keyboard.press('Escape'); await wait(300);
+check(await page.evaluate(() => state.tab === 'astro' && !$('#dlg').open), 'astro: closing the card stays on the Starsea Voyage tab');
 
 // ---- новый снимок по вкладке: старый скриншот той же вкладки заменяется, другие остаются
 await go('cook');

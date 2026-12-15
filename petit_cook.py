@@ -13,7 +13,8 @@ from pathlib import Path
 
 
 import i18n
-from recognize import DATA, IconDB, cell_patch, detect_tab, find_cells, imread, read_count, ring_color
+from recognize import (DATA, IconDB, cell_patch, detect_tab, find_cells, find_square_cells, imread, read_count, read_square_count,
+                       ring_color, square_patch)
 
 GAME = DATA / "game"
 
@@ -67,7 +68,9 @@ def classify(db, patch, bg):
     names = [(d, canonical(n)) for d, n in res]
     d1, best = names[0]
     close = [n for d, n in names if d <= d1 * MIN_RATIO]
-    sure = bool(d1 <= MAX_DIST) and (len(close) == 1 or len({cook_key(n) for n in close}) == 1)
+    # для готовки неважно, какой из одинаковых по тегам предметов; цветочные растения различаем по имени (цвет)
+    key = (lambda n: n) if best in db._flower else cook_key
+    sure = bool(d1 <= MAX_DIST) and (len(close) == 1 or len({key(n) for n in close}) == 1)
     return {"name": best, "sure": sure, "candidates": [n for _, n in names]}
 
 
@@ -80,6 +83,21 @@ def scan_image(im, db, clothing=False):
         out.append({**classify(db, patch, bg), "count": 1 if clothing else int(read_count(im, x, y, r)),
                     "box": (int(x), int(y), int(r)), "patch": patch, "bg": [float(v) for v in bg], "clothing": clothing})
     return out
+
+
+def scan_squares(im, db, hotbar_db=None):
+    """Квадратные ячейки (режим строительства «Объекты» или панель посадки): (вид, ячейки по строкам) или (None, []).
+    hotbar_db — база для панели посадки (там только растения)."""
+    kind, cells = find_square_cells(im)
+    if kind == "hotbar" and hotbar_db is not None:
+        db = hotbar_db
+    out = []
+    for c in cells:
+        patch = square_patch(im, c)
+        out.append({**classify(db, patch, c["bg"]), "count": int(read_square_count(im, c)), "row": c["row"], "col": c["col"],
+                    "box": (int(c["x"] + c["s"] / 2), int(c["y"] + c["s"] / 2), int(c["s"] / 2)), "patch": patch, "bg": c["bg"],
+                    "clothing": False})
+    return kind, out
 
 
 def merge_shots(shots):

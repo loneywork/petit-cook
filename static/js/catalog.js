@@ -339,6 +339,7 @@ function openCatItem(x) {
   const rows = [dlgHead(img, "q" + (x.rank || 0), x.name || x.en, x.name !== x.en ? x.en : ""),
     `<p>${esc([kindName(x), x.twin ? t("own_twin_long") : x.sub, x.slot, x.rarity && t("dlg_rarity", {x: x.rarity})].filter(Boolean).join(" · "))}</p>`];
   const n = catHave().get(catKey(x)); if (n) rows.push(`<p><b>${esc(t("you_have", {n}))}</b></p>`);
+  if (x.astro) rows.push(`<p><button class="sm" data-goastro="${x.astro}">🪐 ${esc(t("ast.where_btn"))}</button></p>`);
   rows.push(row(t("h.get"), li([...(x.get || []).map(esc),
     ...(x.shop || []).map(s => `${esc(s.shop)}: ${esc(num(s.price))} ${esc(s.cur || "")}${s.page ? ` <span class="empty">(${esc(s.page)})</span>` : ""}`),
     x.diy ? esc(t("diy_line", {card: x.diy.card ? t("diy_card", {x: x.diy.card}) : "", mats: ""})) + x.diy.mats.map(m => `${catLink(m)} ×${m.n}`).join(esc(t("list_sep"))) : ""].filter(Boolean))

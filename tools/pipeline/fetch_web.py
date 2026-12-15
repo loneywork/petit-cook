@@ -1,10 +1,12 @@
 """Обновляет веб-кэш tools/pipeline/cache/ (при ошибке остаётся прежний кэш).
 
 По умолчанию: starcove.wiki/en/ids.json — список живого контента (сайт сам предлагает его вместо парсинга страниц).
---with-web: ещё Miracle Parade API (api.miracleparade.com/v1/export и /datasets/cooking; лимит export — 10/час).
+--with-web: ещё Miracle Parade API (api.miracleparade.com/v1/export, /datasets/cooking и /datasets/flower-breeding —
+пары скрещивания цветов из записей игроков; лимит export — 10/час).
 Другие сайты не опрашиваются: их последние выгрузки заморожены в cache/ (petitplanet.wiki, petitorial — robots.txt
 запрещает ИИ-ботов; gamewith просит не парсить).
 """
+import datetime
 import json
 import re
 import sys
@@ -77,7 +79,23 @@ def mp_recipes(api, ds):
     return out
 
 
+def ref_id(x):
+    return int(x[0]["ref"].split(".")[1])
+
+
+def mp_flower_pairs(ds):
+    """/datasets/flower-breeding → пары скрещивания (id цветков из BItemCfg). Источник самих пар — игроки (community guides):
+    в клиенте игры таблицы пар нет (research/flowers/REPORT.md)."""
+    sec = {s["id"]: s for s in ds["sections"]}
+    pairs = [{"a": ref_id(r["parentA"]), "b": ref_id(r["parentB"]), "r": ref_id(r["result"])} for r in sec["pairs"]["rows"]]
+    if len(pairs) < 30:
+        raise SystemExit(f"Miracle Parade flower-breeding looks broken: {len(pairs)} pairs")
+    return {"source": "https://miracleparade.com/data/flower-breeding", "fetched": str(datetime.date.today()),
+            "note": eng(ds.get("intro")), "pairs": pairs}
+
+
 def miracleparade():
+    flowers = mp_flower_pairs(get_json(MP + "/datasets/flower-breeding"))
     export = get_json(MP + "/export", timeout=300)
     cooking = get_json(MP + "/datasets/cooking")
     cooking["sections"] = [s for s in cooking["sections"] if s["id"] in ("dishes", "dish-effects")]
@@ -101,6 +119,7 @@ def miracleparade():
     write(CACHE / "mp_ds_cooking.json", cooking)
     write(CACHE / "recipes/miracleparade.json", recipes)
     write(CACHE / "item_sources.json", src)
+    write(CACHE / "mp_flower_pairs.json", flowers)
     print("miracleparade", len(sell), "critters,", len(recipes), "recipes,", len(names), "names")
 
 

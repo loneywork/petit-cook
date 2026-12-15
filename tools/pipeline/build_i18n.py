@@ -12,8 +12,11 @@
   w     хэш TextMap → регион/время/погода появления существа
   s     EN-строка → официальная строка: посуда, категории и типы блюд, эффекты, задания и события из
         «как получить» рецептов, магазины и разделы, слоты одежды, подкатегории каталога, среды обитания, сезоны
+  fc    цвет цветка (white, pink…, flowers.json) → название цвета в игре (теги 白色/粉色… дерева тегов)
   term  ключ → игровой термин для текста интерфейса ({@ключ} в static/i18n/*.json)
-build/i18n/coverage.json — покрытие по секциям и языкам. Входы: build/{catalog,recipes,gifts,tags,datamine,prices},
+  astro Астровояж: z.<слой> зона, i.<id> островок, st.<id> тип островка, hab.<id> среда обитания, rock.<id> руда,
+        t.<ключ> термины (build/astro/astro.json["strings"], build_astro.py)
+build/i18n/coverage.json — покрытие по секциям и языкам. Входы: build/{catalog,recipes,gifts,tags,datamine,prices,flowers,astro},
 data/game/clothing.json. Память: TextMap грузятся по одному (EN, RU, CHS держатся для поиска официальных строк).
 """
 import gc
@@ -40,7 +43,9 @@ TERMS = {
     "glenn_shop": ("Glenn's Goods", "Магазин Гленна"), "loomix": ("Loomix Mart", "Люмикс-стор"),
     "miracle_feast": "1030065920", "inspo": "180227326", "birthday": "293327001", "likes": "1258776461",
     "dislikes": "1258776463", "quality": "1432238211", "sell": "2122379608", "seeds": "2111253061",
-    "harvest": "3054292454", "size": "1265471533", "best_friend": "2836769197",
+    "harvest": "3054292454", "size": "1265471533", "best_friend": "2836769197", "breeding": "3356279653",
+    "objects": "106687399", "scroll_switch": "2823093598", "crops_mats": "717371203",
+    "voyage": "1704856979", "islet": "154047077", "anchor": "1024375831",
 }
 TERM_IDS = {"nightgown": "Sleepymoon Nightgown", "fert_yield": 20080, "fert_vigor": 20081, "fert_maturity": 20082,
             "meat": 2000050, "milk": 2000052, "egg": 2000051}
@@ -153,7 +158,7 @@ def requests():
     clothing = load(GAME / "clothing.json")
     recipes = load(BUILD / "recipes/recipes.json")
     gifts = load(BUILD / "gifts/gifts.json")
-    req = {s: {} for s in ("n", "d", "nb", "tag", "gtag", "gn", "src", "rank", "w", "s", "term")}
+    req = {s: {} for s in ("n", "d", "nb", "tag", "gtag", "gn", "src", "rank", "w", "s", "fc", "term", "astro")}
     miss = {}
 
     name_ids = set()
@@ -184,6 +189,13 @@ def requests():
     for r in load(BUILD / "datamine/recipes_diy.json"):
         name_ids.add(r["output"])
         name_ids.update(m["item"] for m in r["materials"])
+    fl = load(BUILD / "flowers/flowers.json")
+    name_ids.update(x["id"] for x in fl["species"])
+    for v in fl["variants"]:
+        name_ids.update(v[k] for k in ("flower", "plant", "bud", "seedling", "seed") if v.get(k))
+    for c in fl["crops"]:
+        name_ids.update(i for i in (c["seed"], c["crop"], c["dream"]) if i)
+        name_ids.update(i for m in c["mutants"] for i in (m["plant"], m["fruit"]) if i)
     for i in sorted(name_ids):
         if (t := ids.get(i, {}).get("textid_name")) and str(t) in EN:
             req["n"][str(i)] = str(t)
@@ -228,6 +240,12 @@ def requests():
             if w not in req["gtag"] and w not in req["tag"] and w not in cat_en and w not in req["gn"] and (h := f.find(w)):
                 req["gn"][w] = h
 
+    from build_flowers import COLOR
+    for zh, c in COLOR.items():
+        if zh in by_name and (h := tag_hash(by_name[zh], ui, EN)):
+            req["fc"][c] = h
+        else:
+            miss.setdefault("fc", []).append(c)
     for r in excel("BSourceCfg"):
         req["src"][str(r["sourceid"])] = str(r["textid_sourcedescription"])
     for r in excel("BChangeClothesRankCfg"):
@@ -273,6 +291,7 @@ def requests():
         elif "ru" in src:
             official(sub, SUB_EN.get(sub, sub), src["ru"])
 
+    req["astro"] = dict(load(BUILD / "astro/astro.json")["strings"])
     for k, v in TERMS.items():
         req["term"][k] = (f.find(*v) if isinstance(v, tuple) else v)
     en_id = {e["en"]: e["id"] for e in cat}

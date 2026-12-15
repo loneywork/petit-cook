@@ -68,7 +68,7 @@ fi
 
 # 3. сборщики (независимые — параллельно, не больше 4)
 step "сборщики"
-rm -rf "$BUILD/ru" "$BUILD/database" "$BUILD/tags" "$BUILD/recipes" "$BUILD/compost" "$BUILD/gifts" "$BUILD/prices" "$BUILD/datamine" "$BUILD/catalog" "$BUILD/i18n"
+rm -rf "$BUILD/ru" "$BUILD/database" "$BUILD/tags" "$BUILD/recipes" "$BUILD/compost" "$BUILD/gifts" "$BUILD/prices" "$BUILD/datamine" "$BUILD/catalog" "$BUILD/flowers" "$BUILD/astro" "$BUILD/i18n"
 run_stage() {
   for s in $1; do
     if ! (cd "$ROOT/tools/pipeline" && nice -n 10 "$PY" "$s.py") >"$BUILD/logs/$s.log" 2>&1; then
@@ -92,6 +92,24 @@ step "каталог"
   || { echo "ОШИБКА в build_catalog.py (build/logs/build_catalog.log):" >&2; tail -15 "$BUILD/logs/build_catalog.log" >&2; exit 1; }
 echo "   $(tail -1 "$BUILD/logs/build_catalog.log" | cut -c1-200)"
 
+# 4б'. цветы: виды, цвета, стадии, пары скрещивания (cache/mp_flower_pairs.json), мутации урожая
+step "цветы"
+(cd tools/pipeline && nice -n 10 "$PY" build_flowers.py) >"$BUILD/logs/build_flowers.log" 2>&1 \
+  || { echo "ОШИБКА в build_flowers.py (build/logs/build_flowers.log):" >&2; tail -15 "$BUILD/logs/build_flowers.log" >&2; exit 1; }
+echo "   $(tail -1 "$BUILD/logs/build_flowers.log" | cut -c1-200)"
+
+# 4б''. культуры: грейды, рост, шансы, доход по раскладкам, уровни, Гринмаркет (crop_model.py; сам проверяет иконки)
+step "культуры"
+(cd tools/pipeline && nice -n 10 "$PY" build_crops.py) >"$BUILD/logs/build_crops.log" 2>&1 \
+  || { echo "ОШИБКА в build_crops.py (build/logs/build_crops.log):" >&2; tail -15 "$BUILD/logs/build_crops.log" >&2; exit 1; }
+echo "   $(tail -1 "$BUILD/logs/build_crops.log" | cut -c1-200)"
+
+# 4б'''. Астровояж: зоны, островки, пулы существ/цветов/руды с шансами, обратный индекс предмет → где (research/astro/REPORT.md)
+step "астровояж"
+(cd tools/pipeline && nice -n 10 "$PY" build_astro.py) >"$BUILD/logs/build_astro.log" 2>&1 \
+  || { echo "ОШИБКА в build_astro.py (build/logs/build_astro.log):" >&2; tail -15 "$BUILD/logs/build_astro.log" >&2; exit 1; }
+echo "   $(tail -1 "$BUILD/logs/build_astro.log" | cut -c1-200)"
+
 # 4в. названия и тексты игры на всех языках (TextMap по одному, ~300 МБ памяти)
 step "языки"
 (cd tools/pipeline && nice -n 10 "$PY" build_i18n.py) >"$BUILD/logs/build_i18n.log" 2>&1 \
@@ -102,6 +120,8 @@ echo "   $(tail -1 "$BUILD/logs/build_i18n.log" | cut -c1-250)"
 step "build_game_data"
 rm -rf "$NEW"
 nice -n 10 "$PY" tools/build_game_data.py --out "$NEW" --prev "$ROOT/data/game"
+cp "$BUILD/crops/crops.json" "$NEW/crops.json"
+cp "$BUILD/astro/astro.json" "$NEW/astro.json"
 cp "$BUILD/ru/ru.json" "$ROOT/data/ru_game.json.new"
 "$PY" - "$NEW" <<'EOF'
 import json, sys
@@ -120,6 +140,21 @@ if len(cat) < 3000 or not {"creature", "furniture", "clothing", "dish", "crop"} 
     sys.exit(f"проверка: catalog.json подозрителен ({len(cat)} записей, {mb:.1f} МБ, виды {sorted(kinds)})")
 if sum(1 for e in cat if e.get("get") or e.get("shop")) < 0.8 * len(cat):
     sys.exit("проверка: в catalog.json меньше 80% записей с «как получить»")
+fl = json.loads((d / "flowers.json").read_text())
+if len(fl["species"]) < 10 or len(fl["variants"]) < 60 or len(fl["pairs"]) < 30:
+    sys.exit(f"проверка: flowers.json подозрителен ({len(fl['species'])} видов, {len(fl['variants'])} цветов, {len(fl['pairs'])} пар)")
+icons = {p.name for p in (d / "icons").glob("*.png")}
+need = {v[k] for v in fl["variants"] for k in ("flower", "plant", "bud", "seedling", "seed") if v.get(k)}
+if (no := sorted(i for i in need if f"{i}.png" not in icons)):
+    sys.exit(f"проверка: у цветов нет иконок {no[:10]}")
+ast = json.loads((d / "astro.json").read_text())
+if len(ast["zones"]) < 3 or len(ast["islands"]) < 30 or len(ast["items"]) < 200:
+    sys.exit(f"проверка: astro.json подозрителен ({len(ast['zones'])} зон, {len(ast['islands'])} островков, {len(ast['items'])} предметов)")
+if (no := sorted(i for i, v in ast["items"].items() if not v.get("icon") or v["icon"] not in icons)):
+    sys.exit(f"проверка: у предметов Астровояжа нет иконок {no[:10]}")
+ru_astro = json.loads((d / "i18n" / "ru.json").read_text()).get("astro", {})
+if (no := sorted(set(ast["strings"]) - set(ru_astro))):
+    sys.exit(f"проверка: в i18n/ru.json нет строк Астровояжа {no[:10]}")
 langs = sorted(p.stem for p in (d / "i18n").glob("*.json"))
 if len(langs) != 15:
     sys.exit(f"проверка: в i18n не 15 языков ({langs})")

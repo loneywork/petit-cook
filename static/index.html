@@ -33,10 +33,12 @@
   <h1>Petit Planet</h1>
   <nav class="tabs" id="tabs" role="tablist" data-i18n-aria="tabs_aria">
     <button role="tab" id="tab-cook" data-tab="cook" aria-selected="true"><span data-i18n="tab.cooking"></span></button>
-    <button role="tab" id="tab-gifts" data-tab="gifts" aria-selected="false" tabindex="-1"><span data-i18n="tab.gifts"></span></button>
+    <button role="tab" id="tab-gifts" data-tab="gifts" aria-selected="false" tabindex="-1"><span class="long" data-i18n="tab.gifts"></span><span class="short" data-i18n="tab.gifts_s" aria-hidden="true"></span></button>
     <button role="tab" id="tab-triage" data-tab="triage" aria-selected="false" tabindex="-1"><span class="long" data-i18n="tab.triage"></span><span class="short" data-i18n="tab.triage_s" aria-hidden="true"></span></button>
     <button role="tab" id="tab-clothes" data-tab="clothes" aria-selected="false" tabindex="-1"><span class="long" data-i18n="tab.clothes"></span><span class="short" data-i18n="tab.clothes_s" aria-hidden="true"></span></button>
+    <button role="tab" id="tab-flowers" data-tab="flowers" aria-selected="false" tabindex="-1"><span class="long" data-i18n="tab.flowers"></span><span class="short" data-i18n="tab.flowers_s" aria-hidden="true"></span></button>
     <button role="tab" id="tab-catalog" data-tab="catalog" aria-selected="false" tabindex="-1"><span data-i18n="tab.catalog"></span></button>
+    <button role="tab" id="tab-astro" data-tab="astro" aria-selected="false" tabindex="-1"><span data-i18n="tab.astro"></span></button>
     <button role="tab" id="tab-settings" data-tab="settings" aria-selected="false" tabindex="-1"><span data-i18n="tab.settings"></span></button>
   </nav>
   <button id="lvlChip" class="lvlchip"></button>
@@ -187,6 +189,7 @@
 </main>
 
 <main data-tab="catalog" id="main-catalog" role="tabpanel" aria-labelledby="tab-catalog" class="hidden">
+  <div class="seg phoneseg" role="group" data-i18n-aria="tab.catalog"><button data-go="catalog" data-i18n="tab.catalog"></button><button data-go="astro" data-i18n="tab.astro"></button></div>
   <section>
     <h2><span data-i18n="cat_title"></span> <small id="catNote"></small></h2>
     <div class="catsearch"><input type="search" id="catSearch" data-i18n-ph="cat_ph" data-i18n-aria="cat_title" autocomplete="off" enterkeyhint="search"></div>
@@ -225,6 +228,55 @@
   </section>
 </main>
 
+<main data-tab="astro" id="main-astro" role="tabpanel" aria-labelledby="tab-astro" class="hidden">
+  <div class="seg phoneseg" role="group" data-i18n-aria="tab.catalog"><button data-go="catalog" data-i18n="tab.catalog"></button><button data-go="astro" data-i18n="tab.astro"></button></div>
+  <section>
+    <h2><span data-i18n="ast.title"></span> <small id="asNote"></small></h2>
+    <p class="empty" style="margin:-4px 0 8px" data-i18n="ast.intro"></p>
+    <p class="asext"><a href="https://petithub.ru/interactive-map/" target="_blank" rel="noopener" data-i18n="ast.petithub"></a></p>
+    <div class="fseg asviews" role="group" id="asViews" data-i18n-aria="ast.title"><button data-v="items" data-i18n="ast.view.items"></button><button data-v="zones" data-i18n="ast.view.zones"></button><button data-v="wish"></button></div>
+    <div id="asItemsBox">
+      <div class="catsearch"><input type="search" id="asSearch" data-i18n-ph="ast.search" data-i18n-aria="ast.search" autocomplete="off" enterkeyhint="search"></div>
+      <div class="chips" id="asGroups" role="group" data-i18n-aria="ast.groups"></div>
+      <details id="asFilters">
+        <summary><span data-i18n="filters"></span> <b id="asFCount"></b></summary>
+        <div class="opts-row asopts">
+          <span class="grp-l" data-i18n="ast.zone"></span><div class="chips" id="asZones" role="group" data-i18n-aria="ast.zone"></div>
+          <span class="grp-l" data-i18n="ast.time"></span><div class="chips" id="asTime" role="group" data-i18n-aria="ast.time"></div>
+          <label><input type="checkbox" id="asExcl"> <span data-i18n="ast.excl"></span></label>
+          <label><input type="checkbox" id="asNoInv"> <span data-i18n="ast.no_inv"></span></label>
+          <label><input type="checkbox" id="asNotFound"> <span data-i18n="ast.not_found_f"></span></label>
+          <label><input type="checkbox" id="asOnlyWant"> <span data-i18n="ast.only_want"></span></label>
+          <label><span data-i18n="sort_label"></span> <select id="asSort"><option value="name" data-i18n="sort.auto"></option><option value="rank" data-i18n="sort.rank"></option><option value="chance" data-i18n="ast.sort_chance"></option></select></label>
+        </div>
+      </details>
+      <div class="catgrid" id="asList"><div class="empty" data-i18n="cat_loading"></div></div>
+    </div>
+    <div id="asZonesBox" class="hidden">
+      <div class="fseg" role="group" id="asZoneSeg" data-i18n-aria="ast.zone"></div>
+      <div id="asZoneInfo"></div>
+      <div class="flcards" id="asIslands"></div>
+    </div>
+    <div id="asWishBox" class="hidden">
+      <div id="asWish"></div>
+      <div id="asDone"></div>
+    </div>
+  </section>
+  <section>
+    <details id="asHow">
+      <summary data-i18n="ast.how"></summary>
+      <div class="howto">
+        <p data-i18n="ast.how1"></p>
+        <p data-i18n="ast.how2"></p>
+        <p data-i18n="ast.how3"></p>
+        <p data-i18n="ast.how4"></p>
+        <p data-i18n="ast.how5"></p>
+        <p data-i18n="ast.how6"></p>
+      </div>
+    </details>
+  </section>
+</main>
+
 <main data-tab="clothes" id="main-clothes" role="tabpanel" aria-labelledby="tab-clothes" class="hidden">
   <section>
     <h2><span data-i18n="cl_title"></span> <small id="clNote"></small></h2>
@@ -241,6 +293,73 @@
         <p data-i18n-html="how3"></p>
         <p data-i18n-html="how4"></p>
         <p data-i18n-html="how5"></p>
+      </div>
+    </details>
+  </section>
+</main>
+
+<main data-tab="flowers" id="main-flowers" role="tabpanel" aria-labelledby="tab-flowers" class="hidden">
+  <div class="seg" role="group" data-i18n-aria="tab.flowers"><button data-go="flowers" data-i18n="fl.title"></button><button data-go="crops" data-i18n="cr.seg"></button></div>
+  <section id="flMine">
+    <h2><span data-i18n="fl.title"></span></h2>
+    <p class="empty" style="margin:-4px 0 12px" data-i18n="fl.intro"></p>
+    <div id="flDrop" class="fldrop"><span class="kbdhint" data-i18n-html="fl.drop"></span><span class="touchhint" data-i18n="fl.drop_touch"></span>
+      <button type="button" class="sm" id="flPick" data-i18n="pick_files"></button></div>
+    <input id="flFile" type="file" accept="image/*" hidden>
+    <div id="flShot" aria-live="polite"></div>
+  </section>
+  <section id="flMain">
+    <div class="opts-row flbar">
+      <div class="fseg" role="group" id="flViews" data-i18n-aria="fl.title"><button data-v="pairs" data-i18n="fl.view.pairs"></button><button data-v="plants" data-i18n="fl.view.plants"></button><button data-v="crops" class="golink" data-i18n="fl.view.crops"></button></div>
+      <input type="search" id="flSearch" data-i18n-ph="fl.search" data-i18n-aria="fl.search" autocomplete="off">
+      <select id="flSpecies" data-i18n-aria="fl.species_all"></select>
+      <label id="flCanWrap"><input type="checkbox" id="flCan"> <span data-i18n="fl.can"></span></label>
+      <small id="flNote2" class="empty"></small>
+    </div>
+    <div class="chips flcolors" id="flColors" role="group" data-i18n-aria="fl.colors"></div>
+    <div id="flList"><div class="empty" data-i18n="fl.loading"></div></div>
+    <p class="empty flsrcnote"><small data-i18n="fl.pairs_note"></small></p>
+  </section>
+  <section>
+    <details id="flHow">
+      <summary data-i18n="fl.how"></summary>
+      <div class="howto">
+        <p data-i18n="fl.how1"></p>
+        <p data-i18n="fl.how2"></p>
+        <p data-i18n="fl.how3"></p>
+        <p data-i18n="fl.how4"></p>
+        <p data-i18n="fl.how5"></p>
+      </div>
+    </details>
+  </section>
+</main>
+
+<main data-tab="crops" id="main-crops" role="tabpanel" aria-labelledby="tab-flowers" class="hidden">
+  <div class="seg" role="group" data-i18n-aria="tab.flowers"><button data-go="flowers" data-i18n="fl.title"></button><button data-go="crops" data-i18n="cr.seg"></button></div>
+  <section id="crMain">
+    <h2><span data-i18n="cr.title"></span></h2>
+    <p class="empty" style="margin:-4px 0 12px" data-i18n="cr.intro"></p>
+    <div class="opts-row flbar">
+      <div class="fseg" role="group" id="crViews" data-i18n-aria="cr.title"><button data-v="now" data-i18n="cr.view.now"></button><button data-v="profit" data-i18n="cr.view.profit"></button><button data-v="grades" data-i18n="cr.view.grades"></button><button data-v="radiant" data-i18n="cr.view.radiant"></button><button data-v="layouts" data-i18n="cr.view.layouts"></button></div>
+      <input type="search" id="crSearch" data-i18n-ph="cr.search" data-i18n-aria="cr.search" autocomplete="off">
+      <select id="crCrop" data-i18n-aria="cr.crop"></select>
+      <small id="crNote" class="empty"></small>
+    </div>
+    <div class="chips flcolors" id="crColors" role="group" data-i18n-aria="fl.colors"></div>
+    <div id="crNow" aria-live="polite"><div class="empty" data-i18n="cr.loading"></div></div>
+    <div id="crList"></div>
+    <p class="empty flsrcnote"><small data-i18n="cr.model_note"></small></p>
+  </section>
+  <section>
+    <details id="crHow">
+      <summary data-i18n="cr.how"></summary>
+      <div class="howto">
+        <p data-i18n="cr.how1"></p>
+        <p data-i18n="cr.how2"></p>
+        <p data-i18n="cr.how3"></p>
+        <p data-i18n="cr.how4"></p>
+        <p data-i18n="cr.how5"></p>
+        <p data-i18n="cr.how6"></p>
       </div>
     </details>
   </section>
@@ -294,6 +413,9 @@
 <script src="/static/js/app.js"></script>
 <script src="/static/js/tabs.js"></script>
 <script src="/static/js/catalog.js"></script>
+<script src="/static/js/flowers.js"></script>
+<script src="/static/js/crops.js"></script>
+<script src="/static/js/astro.js"></script>
 <script>boot();</script>
 </body>
 </html>

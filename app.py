@@ -15,12 +15,15 @@ from pathlib import Path
 import cv2
 import numpy as np
 
+import astro
 import compost
+import crops
+import flowers
 import gifts
 import planner
 import i18n
 import petit_cook as pc
-from recognize import IconDB, detect_tab
+from recognize import SEEDLING, IconDB, detect_tab, find_square_cells
 
 HOST, PORT = "127.0.0.1", 8765
 ROOT = Path(__file__).parent
@@ -40,6 +43,17 @@ def cloth_db():
     if _CLOTH_DB is None:
         _CLOTH_DB = IconDB(catalog="clothing")
     return _CLOTH_DB
+
+
+_FLOWER_DB = None
+
+
+def flower_db():
+    """База цветочных растений (панель посадки) строится при первом скриншоте во вкладке «Цветы»."""
+    global _FLOWER_DB
+    if _FLOWER_DB is None:
+        _FLOWER_DB = IconDB(catalog="flowers")
+    return _FLOWER_DB
 
 
 def cloth(name):
@@ -66,6 +80,8 @@ def custom_icon(name):
 
 
 def icon_path(name):
+    if name == SEEDLING:
+        return GAME_ICONS / f"{flowers.F['variants'][0]['seedling']}.png"
     if (c := cloth(name)) and c.get("icon"):
         return GAME_ICONS / c["icon"]
     v = pc.ITEMS.get(pc.canonical(name))
@@ -78,6 +94,8 @@ def item_info(name, lang="en"):
     if c := cloth(name):
         return {"name": name, "loc": i18n.name(lang, name), "food": False, "kind": "clothing", "quality": min(c["rank"], 3),
                 "icon": bool(c.get("icon"))}
+    if name == SEEDLING:
+        return {"name": name, "loc": i18n.t(lang, "fl.seedling"), "food": False, "kind": "plant", "quality": 0, "icon": True}
     v = pc.ITEMS.get(name, {})
     loc = i18n.t(lang, "not_food") if name == NONFOOD else i18n.name(lang, name)
     return {"name": name, "loc": loc, "food": pc.is_food(name),
@@ -97,6 +115,9 @@ def scan(body, lang="en"):
     if im is None:
         return {"error": i18n.t(lang, "bad_image")}
     tab = detect_tab(im)
+    if tab is None and (sq := find_square_cells(im)[0]):
+        # «Объекты» или панель посадки: квадратные ячейки — их разбирает вкладка «Цветы»
+        return {"tab": None, "cells": [], "squares": sq}
     with DB_LOCK:
         cells = pc.scan_image(im, cloth_db(), clothing=True) if tab == "clothing" else pc.scan_image(im, DB)
     # образец и миниатюра нужны только ячейкам «под вопросом» (ответ, /teach, /rematch) — уверенным не отдаём
@@ -111,10 +132,30 @@ def scan(body, lang="en"):
     return {"tab": tab, "cells": out}
 
 
+def scan_flowers(body, lang):
+    im = cv2.imdecode(np.frombuffer(body, np.uint8), cv2.IMREAD_COLOR)
+    if im is None:
+        return {"error": i18n.t(lang, "bad_image")}
+    with DB_LOCK:
+        kind, cells = flowers.scan(im, DB, flower_db())
+    out = []
+    for c in cells:
+        e = {k: c[k] for k in ("name", "sure", "count", "row", "col", "flower", "bg")}
+        e["candidates"] = [{**item_info(n, lang), "flower": flowers.flower_of(n)} for n in c["candidates"]]
+        if c["name"] not in c["candidates"]:
+            e["candidates"].insert(0, {**item_info(c["name"], lang), "flower": c["flower"]})
+        e["loc"] = item_info(c["name"], lang)["loc"]
+        if not c["sure"]:
+            e.update(thumb=thumb(im, *c["box"]), patch=png64(c["patch"]))
+        out.append(e)
+    return {"kind": kind, "cells": out}
+
+
 def teach(req):
     """Пользователь подписал ячейку — запоминаем её как образец."""
     with DB_LOCK:
-        (cloth_db() if req["name"].startswith("cloth:") else DB).learn(req["name"], unpng64(req["patch"]))
+        db = flower_db() if req.get("db") == "flowers" else cloth_db() if req["name"].startswith("cloth:") else DB
+        db.learn(req["name"], unpng64(req["patch"]))
     return {"ok": True}
 
 
@@ -381,6 +422,9 @@ def catalog_entry(x, lang):
     if tr := x.get("trade_in"):
         e["trade_in"] = {"ok": tr["ok"], "tokens": tr.get("tokens"),
                          "why": t("trade." + tr["r"], n=tr.get("tokens")) if tr.get("r") else ""}
+    # есть на Астровояже: id предмета в astro.json (кнопка «Где на Астровояже» в окне каталога)
+    if ai := next((i for i in [x["id"]] + x.get("ids", []) if str(i) in astro.A["items"]), None):
+        e["astro"] = ai
     if d := i18n.g(lang, "d", x["id"]):
         e["desc"] = d
     return {k: v for k, v in e.items() if v not in (None, [], {}, "")}
@@ -614,6 +658,15 @@ class H(BaseHTTPRequestHandler):
         elif u.path == "/catalog":
             raw, gz, etag = catalog_bytes(lang)
             self.send(200, raw, "application/json; charset=utf-8", "no-cache", gz, etag)
+        elif u.path == "/flowers":
+            raw = flowers.data(lang)
+            self.send(200, raw, "application/json; charset=utf-8", "no-cache", etag='"' + hashlib.md5(raw).hexdigest()[:16] + '"')
+        elif u.path == "/crops":
+            raw = crops.data(lang)
+            self.send(200, raw, "application/json; charset=utf-8", "no-cache", etag='"' + hashlib.md5(raw).hexdigest()[:16] + '"')
+        elif u.path == "/astro":
+            raw = astro.data(lang)
+            self.send(200, raw, "application/json; charset=utf-8", "no-cache", etag='"' + hashlib.md5(raw).hexdigest()[:16] + '"')
         elif u.path == "/uses":
             self.json(uses((q.get("name") or [""])[0]))
         elif u.path == "/i18n.js":
@@ -643,6 +696,8 @@ class H(BaseHTTPRequestHandler):
         u = urllib.parse.urlparse(self.path)
         if u.path == "/scan":
             self.json(scan(body, i18n.lang_of((urllib.parse.parse_qs(u.query).get("lang") or [""])[0])))
+        elif u.path == "/scan_flowers":
+            self.json(scan_flowers(body, i18n.lang_of((urllib.parse.parse_qs(u.query).get("lang") or [""])[0])))
         elif self.path == "/teach":
             self.json(teach(json.loads(body)))
         elif self.path == "/rematch":

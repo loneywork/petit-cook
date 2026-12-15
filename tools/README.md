@@ -26,6 +26,24 @@ systemctl --user restart petit-cook-ui   # или запуск с --restart
 4. `icons.py` скачивает иконки starcove 128px только для id, у которых нет `data/game/icons/<id>.png`.
    Затем `build_catalog.py` собирает `build/catalog/catalog.json` — каталог всех живых предметов (см. ниже) и
    докачивает иконки мебели, инструментов и прочего (2 потока, пауза 0,25 с; только id со starcove).
+4в. `build_flowers.py` собирает `build/flowers/flowers.json` для вкладки «Цветы»: виды цветов (`BItemCfg.setid` →
+   `BIdCfg` type 500), цвета и стадии (семена → росток → бутон → растение → цветок: `BItemUseCfg`, `BTreePlantCfg`,
+   `BFlowerDropCfg`), теги цвета для мутаций урожая (`tag_property` 变异X), таблицы `BCropMutant*`, правила полива
+   гостями и соседями. Пары скрещивания — `cache/mp_flower_pairs.json` (Miracle Parade, записи игроков; обновляется с
+   `--with-web`): в клиенте их нет. Разбор механики — `research/flowers/REPORT.md` (локально).
+4г. `build_crops.py` собирает `build/crops/crops.json` для раздела «Сад → Овощи» (копируется в `data/game/crops.json`
+   после `build_game_data.py`): 17 культур, грейды и цены (`BCropPlantCfg`, `BCropFruitCfg`, `BItemCfg`,
+   `BCropPriceRangeCfg`), шансы и доход на грядку в день по раскладкам (модель `crop_model.py` по `BCropRankCfg`,
+   `BCropGradeCfg`, `BCropFruitQuantityCfg`, `BCropInsectCfg`), Сияющие варианты и источники цвета, уровни фермерства
+   (`BCropPlantLevelCfg`/`RightsCfg`), Гринмаркет с расписанием недель (`BMarketTimeCfg`). Сам проверяет иконки.
+   Разбор механики и что в ней выведено — `research/crops/REPORT.md` (локально).
+4д. `build_astro.py` собирает `build/astro/astro.json` для вкладки «Астровояж» (копируется в `data/game/astro.json`):
+   зоны — слои Звёздного моря (`BStellarSeaLayerCfg`), 36 островков (`BStellarSeaStarCfg`: веса уровня островка и гарант,
+   открытие после N разных островков, превью существ и диковинок), пулы зоны по уровню островка и времени суток
+   (`BStellarSeaZoneCfg` → `BRandomPoolCfg`), условия пулов (`BinOutput/Json/Tracker/trackercfg.json` → `BHabitatCfg`),
+   кусты цветов по уровню, руда с шансом за удар (`BDropStone2Cfg`), сундучки семян, сюрприз-боксы зон и прочие
+   источники (`BItemCfg.sourceid`); обратный индекс «предмет → где». Строки зон и островков — секция `astro` в
+   `build_i18n.py`. Заметки сборки — `build/astro/notes.json`. Разбор механики — `research/astro/REPORT.md` (локально).
 5. `tools/build_game_data.py --out data/game.new` собирает items, recipes, compost, gifts, prices, diy_uses,
    tags_ru, catalog, meta и icons. После этого проверяются размеры файлов (catalog: ≥ 3000 записей, ≤ 8 МБ,
    ≥ 80% с «как получить»).

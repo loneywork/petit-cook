@@ -197,21 +197,28 @@ function toast(text, actions = [], ms = 7000) {
   clearTimeout(toastTimer); toastTimer = setTimeout(() => $("#toast").classList.add("hidden"), ms);
 }
 
-// ---- вкладки: 5 разделов + настройки; «Все рецепты» и «Компостер» — переключатели внутри «Готовки» и «Разбора»
-const TAB_NAV = {search: "cook", compost: "triage"};
-const TABS = ["cook", "search", "gifts", "triage", "compost", "clothes", "catalog", "settings"];
+// ---- вкладки: 7 разделов + настройки; «Все рецепты», «Компостер» и «Овощи» — переключатели внутри «Готовки», «Разбора» и «Сада».
+// На телефоне 8 подписей не помещаются: «Астровояж» там — переключатель внутри «Каталога» (кнопка панели скрыта, .phoneseg)
+const TAB_NAV = {search: "cook", compost: "triage", crops: "flowers"};
+const TABS = ["cook", "search", "gifts", "triage", "compost", "clothes", "flowers", "crops", "catalog", "astro", "settings"];
+const PHONE = matchMedia("(max-width: 700px)");
+const navOf = tab => tab === "astro" && PHONE.matches ? "catalog" : TAB_NAV[tab] || tab;
+function syncNav() {
+  const nav = navOf(state.tab);
+  $$("#tabs [role=tab]").forEach(b => {
+    const on = b.dataset.tab === nav;
+    b.classList.toggle("on", on); b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1;
+    b.setAttribute("aria-controls", "main-" + (on ? state.tab : b.dataset.tab));
+  });
+}
+PHONE.addEventListener("change", syncNav);
 function switchTab(tab, {push = true, focus = false} = {}) {
   if (!TABS.includes(tab)) tab = "cook";
   const prev = state.tab;
   state.tab = tab;
   if (prev === "compost" && tab !== "compost") compostDone = null;
   if (toastTabs.includes(tab)) $("#toast").classList.add("hidden");
-  const nav = TAB_NAV[tab] || tab;
-  $$("#tabs [role=tab]").forEach(b => {
-    const on = b.dataset.tab === nav;
-    b.classList.toggle("on", on); b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1;
-    b.setAttribute("aria-controls", "main-" + (on ? tab : b.dataset.tab));
-  });
+  syncNav();
   $$("main[data-tab]").forEach(m => m.classList.toggle("hidden", m.dataset.tab !== tab));
   $$(".seg").forEach(g => setOn(g, b => b.dataset.go === tab));
   document.body.dataset.tab = tab;
@@ -222,6 +229,9 @@ function switchTab(tab, {push = true, focus = false} = {}) {
   if (tab === "gifts") loadGifts();
   if (tab === "triage") loadTriage();
   if (tab === "clothes") loadClothing();
+  if (tab === "flowers") loadFlowers();
+  if (tab === "crops") loadCrops();
+  if (tab === "astro") loadAstro();
   if (tab === "catalog") loadCatalog().then(() => { if (!COARSE) $("#catSearch").focus({preventScroll: true}); });
   if (prev !== tab) window.scrollTo({top: 0});
 }
@@ -237,7 +247,7 @@ function readHash() {
 }
 $("#tabs").onclick = e => { const b = e.target.closest("[role=tab]"); if (b) switchTab(b.dataset.tab); };
 $("#tabs").addEventListener("keydown", e => {
-  const bs = $$("#tabs [role=tab]"), i = bs.indexOf(document.activeElement);
+  const bs = $$("#tabs [role=tab]").filter(b => b.getClientRects().length), i = bs.indexOf(document.activeElement);
   if (i < 0) return;
   const j = {ArrowRight: (i + 1) % bs.length, ArrowLeft: (i - 1 + bs.length) % bs.length, Home: 0, End: bs.length - 1}[e.key];
   if (j === undefined) return;
@@ -316,6 +326,7 @@ document.addEventListener("paste", e => {
   const hasText = [...(e.clipboardData?.items || [])].some(i => i.type === "text/plain");
   if (e.target.closest && e.target.closest("input, textarea") && hasText) return;
   const files = [...(e.clipboardData?.items || [])].filter(i => i.type.startsWith("image/")).map(i => i.getAsFile());
+  if (files.length && state.tab === "flowers") { e.preventDefault(); flowerFiles(files); return; }
   if (files.length) { e.preventDefault(); files.forEach(f => addShot(f)); }
 });
 const drop = $("#drop");
@@ -364,6 +375,12 @@ async function addShot(file, shot) {
   try {
     const data = await request(`/scan?lang=${LANG}`, {method: "POST", body: shot.blob});
     if (data.error) throw new Error(data.error);
+    if (data.squares) {
+      // «Объекты» или панель посадки — не инвентарь рюкзака: разбирает вкладка «Цветы»
+      state.shots = state.shots.filter(s => s !== shot); renderShots();
+      toast(t("fl.squares_toast"), [{label: t("fl.open"), tab: "flowers", fn: () => flowerFiles([shot.blob])}], 10000);
+      return;
+    }
     shot.tab = data.tab || null;
     shot.cat = data.tab === "clothing" ? "clothing" : "items";
     shot.cells = data.cells.map(c => ({...c, chosen: c.sure ? c.name : undefined}));
@@ -455,7 +472,7 @@ $("#shots").onclick = e => {
 // полоса «Инвентарь от …» над вкладками, которые зависят от снимка
 function renderInvBar() {
   const bar = $("#invBar");
-  const show = !["cook", "catalog", "settings"].includes(state.tab);
+  const show = !["cook", "catalog", "astro", "settings", "flowers"].includes(state.tab);
   bar.classList.toggle("hidden", !show);
   if (!show) return;
   const age = invAge(), n = Object.keys(lastInv).length;
@@ -686,6 +703,9 @@ function recalc() {
     if (state.tab === "gifts") loadGifts();
     if (state.tab === "triage") loadTriage();
     if (state.tab === "clothes") loadClothing();
+    if (state.tab === "flowers") renderFlowers();
+    if (state.tab === "crops") { renderCrNow(); renderCropTab(); }
+    if (state.tab === "astro") renderAstro();
     if (!$("#menuPanel").classList.contains("hidden")) loadMenu();
   }, 120);
 }
@@ -1029,6 +1049,19 @@ async function loadNeighbors() {
   renderSetup(); renderCooked();
 }
 
+// нижняя панель вкладок на телефоне: подпись, которая не влезает в кнопку, чуть уменьшается (не меньше 85%)
+function fitTabs() {
+  $$("#tabs [role=tab] span").forEach(s => { s.style.fontSize = ""; });
+  if (!matchMedia("(max-width: 700px)").matches) return;
+  $$("#tabs [role=tab] span").forEach(s => {
+    if (!s.getClientRects().length || s.clientWidth < 5 || s.scrollWidth <= s.clientWidth) return;
+    const px = parseFloat(getComputedStyle(s).fontSize), min = px * 0.85;
+    let f = Math.max(min, Math.floor(px * s.clientWidth / s.scrollWidth * 10) / 10);
+    s.style.fontSize = f + "px";
+    while (s.scrollWidth > s.clientWidth && f > min) { f -= 0.2; s.style.fontSize = f + "px"; }
+  });
+}
+
 // ---- запуск
 function boot() {
   applyI18n();
@@ -1039,6 +1072,8 @@ function boot() {
     const h = $("header");
     document.documentElement.style.setProperty("--hdr", getComputedStyle(h).position === "sticky" ? h.offsetHeight + "px" : "0px");
   }).observe($("header"));
+  fitTabs(); addEventListener("resize", fitTabs);
+  if (document.fonts) document.fonts.ready.then(fitTabs);
   $$(".langs").forEach(s => { s.innerHTML = Object.entries(LANG_NAMES).map(([k, v]) => `<option value="${k}" lang="${k}">${esc(v)}</option>`).join(""); s.value = LANG; });
   $$(".langs").forEach(s => { s.onchange = e => { localStorage.setItem("lang", e.target.value); location.reload(); }; });
   fillSelect($("#level"), 1, 10, true); fillSelect($("#obLevel"), 1, 10, "pick");

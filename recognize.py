@@ -134,7 +134,20 @@ class IconDB:
         self.scales, self.coarse_scales, self.prior, self.K = tuple(scales), tuple(coarse_scales), prior, K
         self.catalog = catalog
         self.names, self.rgba, self._quality = [], [], {}
-        if catalog == "clothing":
+        self._flower = set()
+        if catalog == "flowers":
+            # только цветочные растения, бутоны и ростки (панель посадки); у всех ростков одна иконка — один шаблон
+            items = json.loads((DATA / "game" / "items.json").read_text(encoding="utf-8"))
+            entries, seen = [], set()
+            for n, v in sorted(items.items()):
+                if v.get("category") != "Flower Plant" or not v.get("icon"):
+                    continue
+                key = (DATA / "game" / "icons" / v["icon"]).read_bytes()
+                if key in seen:
+                    continue
+                seen.add(key)
+                entries.append((SEEDLING if n.endswith(" Seedling") else n, v["icon"], None if n.endswith(" Seedling") else v.get("quality")))
+        elif catalog == "clothing":
             rows = json.loads((DATA / "game" / "clothing.json").read_text(encoding="utf-8"))
             entries = [(f"cloth:{k}", v["icon"], min(int(v.get("rank") or 0), 3))
                        for k, v in sorted(rows.items(), key=lambda t: int(t[0])) if v.get("recognize")]
@@ -179,6 +192,11 @@ class IconDB:
         self.FP = np.array(fp, np.float32).reshape(-1, S, kf, 3)
         self.FT = np.array(ft, np.float32).reshape(-1, S, kf, 1)
         self.qual = np.array([q if q is not None else -1 for q in (self._quality.get(n) for n in self.names)])
+        if self.catalog != "clothing":
+            items = json.loads((DATA / "game" / "items.json").read_text(encoding="utf-8"))
+            self._flower = {n for n in self.names if (items.get(n) or {}).get("category") == "Flower Plant" or n == SEEDLING}
+        self.flower = np.array([n in self._flower for n in self.names])
+        self._petals = {}
 
     def _add_custom(self, name, patch):
         patch = cv2.resize(patch, (N, N), interpolation=cv2.INTER_AREA).astype(np.float32)
@@ -196,6 +214,7 @@ class IconDB:
         self.FT = np.concatenate([self.FT, np.zeros((1, S, len(pf), 1), np.float32)])
         q = self._quality.get(name)
         self.qual = np.append(self.qual, q if q is not None else -1)
+        self.flower = np.append(self.flower, name in self._flower)
 
     def learn(self, name, patch):
         """Запомнить ячейку как образец предмета name (переживает перезапуск)."""
@@ -234,6 +253,7 @@ class IconDB:
         df = np.abs(R[:, :, None] - win[None, None]).mean(axis=(-1, -2)).reshape(K, -1).min(1)
         if q is not None:
             df *= penalty[cand]
+        df = self._flower_rank(patch, bg, q, cand, df)
         out, seen = [], set()
         for i in np.argsort(df):
             n = self.names[cand[i]]
@@ -243,6 +263,71 @@ class IconDB:
             if len(out) == top:
                 break
         return out
+
+
+    # Цветовые варианты одного вида цветка нарисованы одинаково и отличаются лишь цветом лепестков (малая доля пикселей):
+    # для цветочных кандидатов фон качества — строгое условие, к расстоянию добавляется разница цвета лепестков (Lab).
+    FLOWER_Q, PETAL_W = 1.0, 0.6
+
+    def _petal(self, idx, bg):
+        """(Lab лепестков шаблона, где их искать на ячейке — маска с запасом на сдвиг) или None."""
+        key = (idx, tuple(int(v) // 8 for v in bg))
+        if key not in self._petals:
+            if idx in self.custom:
+                img, fg = self.custom[idx], None
+            else:
+                (P, T), = _premult(self.rgba[idx], N, (0.94,))
+                img, fg = P + T[..., None] * np.asarray(bg, np.float32), T < 0.5
+            m = petal_mask(img, bg, fg)
+            self._petals[key] = (lab_median(img, m), cv2.dilate(m.astype(np.uint8), np.ones((7, 7), np.uint8)) > 0) \
+                if m.sum() >= 12 else None
+        return self._petals[key]
+
+    def _flower_rank(self, patch, bg, q, cand, df):
+        fl = self.flower[cand]
+        if not fl.any():
+            return df
+        df = df.copy()
+        if q is not None:
+            df[fl & (self.qual[cand] >= 0) & (self.qual[cand] != q)] *= (1 + self.FLOWER_Q) / (1 + self.prior)
+        near = fl & (df <= df.min() * 2.5 + 4)
+        if near.sum() < 2:
+            return df
+        mine = petal_mask(patch, bg)
+        col = {}
+        for j in np.nonzero(near)[0]:
+            t = self._petal(int(cand[j]), bg)
+            if t is not None and (mine & t[1]).sum() >= 8:
+                col[j] = float(np.linalg.norm((lab_median(patch, mine & t[1]) - t[0]) * (0.5, 1, 1)))
+        if col:
+            best = min(col.values())  # штраф — относительно лучшего по цвету: расстояния остаются сравнимы с MAX_DIST
+            for j, v in col.items():
+                df[j] += self.PETAL_W * (v - best)
+        return df
+
+
+SEEDLING = "Flower Seedling"  # общая иконка всех ростков цветов (53021_Env_3Flower_huamiao): цвет по иконке не узнать
+_KEEP_PETAL = None
+
+
+def petal_mask(img, bg, fg=None):
+    """Пиксели лепестков: не фон, не зелёные стебли/листья, не тени; вне угла с числом."""
+    global _KEEP_PETAL
+    if _KEEP_PETAL is None:
+        yy, xx = np.mgrid[0:N, 0:N]
+        _KEEP_PETAL = masks(N)[0] & ~((yy > N * 0.62) & (xx > N * 0.62))  # без угла с числом
+    hsv = cv2.cvtColor(np.clip(img, 0, 255).astype(np.uint8), cv2.COLOR_BGR2HSV)
+    if fg is None:
+        fg = np.linalg.norm(img.astype(np.float32) - np.asarray(bg, np.float32), axis=2) > 35
+    h, sat, v = hsv[..., 0], hsv[..., 1], hsv[..., 2]
+    green = (h >= 36) & (h <= 90) & (sat > 70)
+    # цветные лепестки — насыщенные и не зелёные; белые и кремовые — очень светлые (тени на ячейке сюда не попадают)
+    return fg & _KEEP_PETAL & (((sat > 70) & ~green & (v > 100)) | ((v > 215) & (sat < 70)))
+
+
+def lab_median(img, m):
+    lab = cv2.cvtColor(np.clip(img, 0, 255).astype(np.uint8), cv2.COLOR_BGR2LAB).astype(np.float32)
+    return np.median(lab[m], axis=0)
 
 
 DIGIT_BROWN = np.array([40, 68, 90.])
@@ -320,6 +405,166 @@ if __name__ == "__main__":
             bg = ring_color(im, x, y, r)
             res = db.match(cell_patch(im, x, y, r), bg)
             print(k, (x, y), "x", read_count(im, x, y, r), " | ".join(f"{n} {d:.1f}" for d, n in res))
+
+
+# ---------- квадратные ячейки: режим строительства («Объекты», тёмные) и панель посадки («Переключение прокруткой», светлые) ----------
+# Ячейки — скруглённые квадраты одного цвета в сетке/ряд. Иконка занимает долю SQ_ICON стороны ячейки, центр сдвинут на
+# SQ_SHIFT; для сравнения вырезаем квадрат, в котором иконка имеет тот же масштаб, что в кружке рюкзака (IconDB не меняется).
+SQ_COLORS = {"build": (75, 83, 90), "hotbar": (182, 204, 210)}  # BGR, измерено на samples/flower_build.png, flower_hotbar.png
+SQ_TOL = 24.0
+SQ_ICON, SQ_SHIFT = 0.88, (0.0, 0.02)
+
+
+def _square_comps(im, color):
+    h, w = im.shape[:2]
+    d = np.linalg.norm(im.astype(np.float32) - np.float32(color), axis=2)
+    m = cv2.morphologyEx((d < SQ_TOL).astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+    n, _, st, _ = cv2.connectedComponentsWithStats(m)
+    lo, hi = max(24, 0.035 * min(h, w)), 0.9 * min(h, w)
+    return [tuple(int(v) for v in s[:4]) for s in st[1:]
+            if lo <= s[2] <= hi and 0.85 <= s[2] / s[3] <= 1.18 and s[4] >= 0.3 * s[2] * s[3]], m
+
+
+def _ring_ok(m, x, y, s):
+    """Доля пикселей цвета ячейки в полосе у края квадрата (углы скруглены — пропускаем)."""
+    a, b = int(s * 0.06), int(s * 0.14)
+    box = m[y:y + s, x:x + s]
+    if box.shape != (s, s):
+        return 0.0
+    band = np.zeros((s, s), bool)
+    band[a:b, int(s * .2):int(s * .8)] = band[s - b:s - a, int(s * .2):int(s * .8)] = True
+    band[int(s * .2):int(s * .8), a:b] = band[int(s * .2):int(s * .8), s - b:s - a] = True
+    return float(box[band].mean())
+
+
+def find_square_cells(im):
+    """→ (вид 'build'|'hotbar'|None, [{x, y, s, row, col, bg}]) — ячейки по строкам слева направо."""
+    best = (None, [], None)
+    for kind, color in SQ_COLORS.items():
+        comps, m = _square_comps(im, color)
+        if len(comps) > len(best[1]):
+            best = (kind, comps, m)
+    kind, comps, m = best
+    if len(comps) < 2:
+        return None, []
+    s = int(np.median([c[2] for c in comps]))
+    comps = [c for c in comps if abs(c[2] - s) < 0.12 * s and abs(c[3] - s) < 0.15 * s]
+    if len(comps) < 2:
+        return None, []
+    xs, ys = sorted(c[0] for c in comps), sorted(c[1] for c in comps)
+
+    def pitch(v):
+        d = [b - a for a, b in zip(v, v[1:]) if b - a > 0.9 * s]
+        return float(np.median([x / max(1, round(x / min(d))) for x in d])) if d else None
+    px, py = pitch(xs), pitch(ys)
+    if px is None or px > 1.6 * s:
+        return None, []
+    py = py if py and py <= 1.6 * s else px
+    # сетка от самой левой/верхней ячейки с шагом px/py; ячейка засчитывается, если край квадрата — цвет ячейки
+    x0, y0 = min(xs), min(ys)
+    h, w = im.shape[:2]
+    cols = int((w - x0 - s) // px) + 1
+    rows = int((h - y0 - s) // py) + 1
+    cells = []
+    for r in range(rows):
+        for c in range(cols):
+            x, y = int(round(x0 + c * px)), int(round(y0 + r * py))
+            if _ring_ok(m, x, y, s) >= 0.6:
+                cells.append({"x": x, "y": y, "s": s, "row": r, "col": c})
+    # сетка могла захватить соседние ячейки слева (если самая левая не нашлась как компонент) — дотягиваемся влево
+    for r in range(rows):
+        c = -1
+        while True:
+            x, y = int(round(x0 + c * px)), int(round(y0 + r * py))
+            if x < 0 or _ring_ok(m, x, y, s) < 0.6:
+                break
+            cells.append({"x": x, "y": y, "s": s, "row": r, "col": c})
+            c -= 1
+    # панель посадки — один ряд (≥2 ячеек), режим строительства — сетка (≥4 ячеек)
+    if len(cells) < (2 if kind == "hotbar" else 4) or (kind == "hotbar" and len({c["row"] for c in cells}) > 1):
+        return None, []
+    cmin = min(c["col"] for c in cells)
+    for c in cells:
+        c["col"] -= cmin
+        c["bg"] = [float(v) for v in np.median(im[c["y"] + int(s * .08):c["y"] + int(s * .14), c["x"] + int(s * .3):c["x"] + int(s * .7)].reshape(-1, 3), 0)]
+    cells.sort(key=lambda c: (c["row"], c["col"]))
+    return kind, cells
+
+
+def square_patch(im, c):
+    """Квадрат вокруг иконки ячейки → N×N, иконка того же масштаба, что в кружке рюкзака (≈0.93 диаметра)."""
+    s = c["s"]
+    side = SQ_ICON * s / 0.93
+    cx, cy = c["x"] + s * (0.5 + SQ_SHIFT[0]), c["y"] + s * (0.5 + SQ_SHIFT[1])
+    x0, y0 = int(round(cx - side / 2)), int(round(cy - side / 2))
+    k = int(round(side))
+    bg = np.float32(c["bg"])
+    crop = np.empty((k, k, 3), np.float32)
+    crop[:] = bg
+    h, w = im.shape[:2]
+    a0, b0 = max(0, -y0), max(0, -x0)
+    a1, b1 = min(k, h - y0), min(k, w - x0)
+    crop[a0:a1, b0:b1] = im[y0 + a0:y0 + a1, x0 + b0:x0 + b1]
+    # всё, что за краем ячейки (соседняя ячейка, фон панели), — цвет ячейки
+    yy, xx = np.mgrid[0:k, 0:k]
+    out = (xx + x0 < c["x"]) | (xx + x0 >= c["x"] + s) | (yy + y0 < c["y"]) | (yy + y0 >= c["y"] + s)
+    crop[out] = bg
+    return cv2.resize(crop, (N, N), interpolation=cv2.INTER_AREA)
+
+
+def _digit_masks(g=(16, 11)):
+    out = []
+    for d, t in DIGITS:
+        ys, xs = np.nonzero(t)
+        t = t[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+        out.append((d, cv2.resize(t, (g[1], g[0]), interpolation=cv2.INTER_AREA) > 0.5, t.shape[1] / t.shape[0]))
+    return out
+
+
+_SQ_DIGITS = None
+
+
+def read_square_count(im, c):
+    """Число в правом нижнем углу квадратной ячейки: светлые цифры на тёмной ячейке или тёмные на светлой."""
+    global _SQ_DIGITS
+    if _SQ_DIGITS is None:
+        _SQ_DIGITS = _digit_masks()
+    s = c["s"]
+    x0, y0 = c["x"] + int(s * 0.45), c["y"] + int(s * 0.62)
+    reg = im[y0:c["y"] + int(s * 0.97), x0:c["x"] + int(s * 0.97)].astype(np.float32)
+    if reg.size == 0:
+        return 1
+    bg = np.float32(c["bg"])
+    lum = reg.mean(2) - bg.mean()
+    sat = reg.max(2) - reg.min(2)
+    m = ((lum > 60) if bg.mean() < 128 else (lum < -60)) & (sat < 60)
+    m = m.astype(np.uint8)
+    n, lbl, st, _ = cv2.connectedComponentsWithStats(m)
+    # цифры: высота ≈0.15 стороны, нижний край ≈0.86 стороны, стоят вплотную и кончаются у правого края
+    comps = []
+    for i in range(1, n):
+        x, y, w, h, a = st[i]
+        bottom = (y0 - c["y"] + y + h) / s
+        if 0.11 * s <= h <= 0.20 * s and 0.82 <= bottom <= 0.99 and w <= 0.16 * s and a >= 0.2 * w * h:
+            comps.append(st[i])
+    comps.sort(key=lambda cc: -cc[0])
+    run = []
+    for cc in comps:
+        if not run:
+            if (x0 - c["x"] + cc[0] + cc[2]) / s < 0.74:
+                break
+            run.append(cc)
+        elif run[-1][0] - (cc[0] + cc[2]) <= 0.05 * s and abs(cc[1] + cc[3] - run[-1][1] - run[-1][3]) <= 0.04 * s:
+            run.append(cc)
+    comps = run[::-1]
+    digits = ""
+    g = _SQ_DIGITS[0][1].shape
+    for x, y, w, h, _ in comps:
+        p = cv2.resize(m[y:y + h, x:x + w].astype(np.float32), (g[1], g[0]), interpolation=cv2.INTER_AREA) > 0.5
+        asp = w / h
+        sc = [((p & t).sum() / max(1, (p | t).sum()) - 0.5 * abs(asp - a), d) for d, t, a in _SQ_DIGITS]
+        digits += max(sc)[1]
+    return int(digits) if digits else 1
 
 
 # ---------- какая вкладка рюкзака открыта ----------
