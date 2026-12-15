@@ -780,5 +780,15 @@
  "ast.how3": "Cá, côn trùng và sinh vật bờ biển có danh sách riêng cho ngày và đêm. Bốn sinh vật chỉ xuất hiện khi một môi trường sống nhất định trên hành tinh nhà đã được khôi phục. Thời tiết và mùa không ảnh hưởng trên đảo.",
  "ast.how4": "H83 và T31 là khu khởi đầu của hai thiên hà. Khu theo mùa H84 mở qua Cổng Sao theo mùa ở H83 và có sinh vật mùa đông riêng.",
  "ast.how5": "Rương bất ngờ của mỗi khu còn cho nội thất và hạt giống; khám phá đảo cho thẻ ý tưởng và công thức, chơi với hàng xóm gặp được cho nội thất. Tỉ lệ trong rương không có trong bảng.",
- "ast.how6": "Mọi con số đều lấy từ bảng dữ liệu của chính game (datamine). Không có trong bảng: mỗi đảo có bao nhiêu điểm xuất hiện mỗi loại, cây cố định và nguyên liệu cơ bản, Sao Lang Thang và câu đố — xem bản đồ tương tác trên petithub.ru."
+ "ast.how6": "Mọi con số đều lấy từ bảng dữ liệu của chính game (datamine). Không có trong bảng: mỗi đảo có bao nhiêu điểm xuất hiện mỗi loại, cây cố định và nguyên liệu cơ bản, Sao Lang Thang và câu đố — xem bản đồ tương tác trên petithub.ru.",
+ "upd_label": "Cập nhật",
+ "upd_check": "Kiểm tra cập nhật trên GitHub",
+ "upd_hint": "Khi mở trang, ứng dụng hỏi GitHub số phiên bản mới nhất một lần — không gửi gì khác.",
+ "upd_ver": "phiên bản {v}",
+ "upd_new": "đã có phiên bản mới {v}",
+ "upd_latest": "bạn đang dùng phiên bản mới nhất",
+ "upd_fail": "không kiểm tra được",
+ "upd_get": "Tải trên GitHub",
+ "upd_get_git": "Mở trên GitHub (hoặc git pull)",
+ "upd_hide": "Ẩn"
 }

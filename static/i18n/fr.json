@@ -892,5 +892,15 @@
  "ast.how3": "Poissons, insectes et rivagiers ont des listes séparées pour le jour et la nuit. Quatre créatures n'apparaissent qu'une fois un certain habitat restauré sur ta planète. La météo et la saison ne comptent pas sur les îlots.",
  "ast.how4": "H83 et T31 sont les zones de départ des deux galaxies. La zone saisonnière H84 s'ouvre par la porte stellaire saisonnière de H83 et a ses propres créatures d'hiver.",
  "ast.how5": "Le coffre surprise de chaque zone donne aussi des meubles et des graines ; l'exploration des îlots donne des cartes d'idées et de recettes, les jeux avec les voisins rencontrés donnent des meubles. Les chances dans les coffres ne figurent pas dans les tables.",
- "ast.how6": "Tous les chiffres viennent des tables du jeu (datamine). Absent des tables : le nombre de points d'apparition de chaque type sur un îlot, les arbres fixes et matériaux de base, les Étoiles vagabondes et les énigmes — voir la carte interactive sur petithub.ru."
+ "ast.how6": "Tous les chiffres viennent des tables du jeu (datamine). Absent des tables : le nombre de points d'apparition de chaque type sur un îlot, les arbres fixes et matériaux de base, les Étoiles vagabondes et les énigmes — voir la carte interactive sur petithub.ru.",
+ "upd_label": "Mises à jour",
+ "upd_check": "Vérifier les mises à jour sur GitHub",
+ "upd_hint": "À l'ouverture, l'appli demande une fois à GitHub le numéro de la dernière version — rien d'autre n'est envoyé.",
+ "upd_ver": "version {v}",
+ "upd_new": "la version {v} est disponible",
+ "upd_latest": "tu as la dernière version",
+ "upd_fail": "vérification impossible",
+ "upd_get": "Télécharger sur GitHub",
+ "upd_get_git": "Ouvrir sur GitHub (ou git pull)",
+ "upd_hide": "Masquer"
 }

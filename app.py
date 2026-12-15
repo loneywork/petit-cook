@@ -7,7 +7,9 @@ import os
 import threading
 import time
 import traceback
+import re
 import urllib.parse
+import urllib.request
 import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -60,6 +62,29 @@ def cloth(name):
     return CLOTHING.get(name[6:]) if name.startswith("cloth:") else None
 GAME_ICONS = ROOT / "data" / "game" / "icons"
 last_request = time.time()
+REPO_URL = "https://github.com/loneywork/petit-helper"
+LATEST_URL = "https://raw.githubusercontent.com/loneywork/petit-helper/main/VERSION"
+VERSION_RE = re.compile(r"\d{4}\.\d{2}\.\d{2}(-\d{4})?")
+_latest = {"t": 0.0, "v": None}
+
+
+def version_info(check):
+    f = ROOT / "VERSION"
+    local = f.read_text().strip() if f.is_file() else ""
+    out = {"local": local, "url": REPO_URL, "git": (ROOT / ".git").is_dir()}
+    if not check:
+        return out
+    if time.time() - _latest["t"] > 6 * 3600:
+        try:
+            req = urllib.request.Request(LATEST_URL, headers={"User-Agent": "petit-helper"})
+            with urllib.request.urlopen(req, timeout=5) as r:
+                v = r.read(64).decode("ascii", "replace").strip()
+            _latest.update(t=time.time(), v=v if VERSION_RE.fullmatch(v) else None)
+        except OSError:
+            _latest["v"] = None
+    out["latest"] = _latest["v"]
+    out["newer"] = bool(_latest["v"] and local and _latest["v"] > local)
+    return out
 
 
 def thumb(im, x, y, r):
@@ -678,6 +703,8 @@ class H(BaseHTTPRequestHandler):
                       "max-age=31536000, immutable" if "v" in q else None)
         elif u.path == "/ping":
             self.json({"ok": True})
+        elif u.path == "/version":
+            self.json(version_info(q.get("check") == ["1"]))
         elif u.path == "/neighbors":
             self.json(neighbors(lang))
         elif u.path == "/names":

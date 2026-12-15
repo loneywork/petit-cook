@@ -780,5 +780,15 @@
  "ast.how3": "Ikan, serangga, dan makhluk pantai punya daftar terpisah untuk siang dan malam. Empat makhluk baru muncul setelah habitat tertentu dipulihkan di planet rumahmu. Cuaca dan musim tidak berpengaruh di pulau kecil.",
  "ast.how4": "H83 dan T31 adalah zona awal dua galaksi. Zona musiman H84 terbuka lewat Gerbang Bintang musiman di H83 dan punya makhluk musim dingin sendiri.",
  "ast.how5": "Peti kejutan tiap zona juga memberi perabot dan benih; eksplorasi pulau kecil memberi kartu ide dan resep, permainan dengan tetangga yang kamu temui memberi perabot. Peluang di dalam peti tidak ada di tabel.",
- "ast.how6": "Semua angka berasal dari tabel game itu sendiri (datamine). Tidak ada di tabel: berapa titik muncul tiap jenis di sebuah pulau kecil, pohon tetap dan bahan dasar, Bintang Pengembara dan teka-teki — untuk itu lihat peta interaktif di petithub.ru."
+ "ast.how6": "Semua angka berasal dari tabel game itu sendiri (datamine). Tidak ada di tabel: berapa titik muncul tiap jenis di sebuah pulau kecil, pohon tetap dan bahan dasar, Bintang Pengembara dan teka-teki — untuk itu lihat peta interaktif di petithub.ru.",
+ "upd_label": "Pembaruan",
+ "upd_check": "Periksa pembaruan di GitHub",
+ "upd_hint": "Saat halaman dibuka, aplikasi menanyakan nomor versi terbaru ke GitHub sekali saja — tidak ada data lain yang dikirim.",
+ "upd_ver": "versi {v}",
+ "upd_new": "versi baru {v} sudah tersedia",
+ "upd_latest": "kamu memakai versi terbaru",
+ "upd_fail": "gagal memeriksa",
+ "upd_get": "Unduh di GitHub",
+ "upd_get_git": "Buka di GitHub (atau git pull)",
+ "upd_hide": "Sembunyikan"
 }

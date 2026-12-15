@@ -876,5 +876,15 @@
  "ast.how3": "Peixes, insetos e criaturas da costa têm listas separadas de dia e de noite. Quatro criaturas só aparecem depois que certo habitat é restaurado no seu planeta. Clima e estação não importam nas ilhotas.",
  "ast.how4": "H83 e T31 são as zonas iniciais das duas galáxias. A zona sazonal H84 abre pelo portal estelar sazonal em H83 e tem criaturas de inverno próprias.",
  "ast.how5": "O baú surpresa de cada zona também dá móveis e sementes; a exploração de ilhotas dá cartas de ideias e receitas, e jogos com vizinhos que você encontra dão móveis. As chances dentro dos baús não estão nas tabelas.",
- "ast.how6": "Todos os números vêm das tabelas do próprio jogo (datamine). Não estão nas tabelas: quantos pontos de surgimento de cada tipo uma ilhota tem, árvores fixas e materiais básicos, Estrelas Errantes e enigmas — para isso, o mapa interativo do petithub.ru."
+ "ast.how6": "Todos os números vêm das tabelas do próprio jogo (datamine). Não estão nas tabelas: quantos pontos de surgimento de cada tipo uma ilhota tem, árvores fixas e materiais básicos, Estrelas Errantes e enigmas — para isso, o mapa interativo do petithub.ru.",
+ "upd_label": "Atualizações",
+ "upd_check": "Verificar atualizações no GitHub",
+ "upd_hint": "Ao abrir a página, o app pergunta uma vez ao GitHub o número da versão mais recente — nada mais é enviado.",
+ "upd_ver": "versão {v}",
+ "upd_new": "saiu a versão {v}",
+ "upd_latest": "você tem a versão mais recente",
+ "upd_fail": "não foi possível verificar",
+ "upd_get": "Baixar no GitHub",
+ "upd_get_git": "Abrir no GitHub (ou git pull)",
+ "upd_hide": "Ocultar"
 }

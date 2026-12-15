@@ -1063,6 +1063,21 @@ function fitTabs() {
 }
 
 // ---- запуск
+const cap = s => s.charAt(0).toLocaleUpperCase(LOCALE) + s.slice(1);
+async function checkUpdate() {
+  const on = localStorage.getItem("updCheck") !== "0";
+  let v;
+  try { v = await (await fetch("/version" + (on ? "?check=1" : ""))).json(); } catch { return; }
+  const st = [t("upd_ver", {v: v.local || "?"})];
+  if (on) st.push(v.latest == null ? t("upd_fail") : v.newer ? t("upd_new", {v: v.latest}) : t("upd_latest"));
+  $("#updState").textContent = st.join(" · ") + ".";
+  const bar = $("#updBar");
+  if (!on || !v.newer || localStorage.getItem("updHide") === v.latest) { bar.classList.add("hidden"); return; }
+  bar.innerHTML = `<span>${esc(cap(t("upd_new", {v: v.latest})))}</span> <a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(t(v.git ? "upd_get_git" : "upd_get"))}</a> <button type="button">${esc(t("upd_hide"))}</button>`;
+  bar.querySelector("button").onclick = () => { localStorage.setItem("updHide", v.latest); bar.classList.add("hidden"); };
+  bar.classList.remove("hidden");
+}
+
 function boot() {
   applyI18n();
   document.title = t("title");
@@ -1086,6 +1101,9 @@ function boot() {
   $("#obNone").onclick = () => { setOn($("#obNbrs"), () => false); obReset(); };
   $("#obLevel").onchange = obReset;
   $("#clearHist").onclick = clearHistory;
+  $("#updCheck").checked = localStorage.getItem("updCheck") !== "0";
+  $("#updCheck").onchange = e => { localStorage.setItem("updCheck", e.target.checked ? "1" : "0"); checkUpdate(); };
+  checkUpdate();
   $("#searchFilters").open = matchMedia("(min-width: 701px)").matches;
   $("#obDone").onclick = () => finishSetup(true);
   $("#obSkip").onclick = () => finishSetup(false);

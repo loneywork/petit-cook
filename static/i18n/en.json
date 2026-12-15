@@ -847,5 +847,15 @@
  "ast.how3": "Fish, insects and shore-dwellers have separate day and night lists. Four creatures appear only once you have restored a certain habitat on your home planet. Weather and season don't matter on islets.",
  "ast.how4": "H83 and T31 are the starting zones of the two galaxies. The seasonal zone H84 opens through the seasonal Star Gate in H83 and has its own winter creatures.",
  "ast.how5": "Each zone's surprise chest also gives furniture and seeds; islet exploration gives idea and recipe cards, games with neighbors you meet give furniture. The chances inside the chests aren't in the tables.",
- "ast.how6": "All numbers come from the game's own tables (datamine). Not in the tables: how many spawn points of each kind an islet has, fixed trees and basic materials, Wandering Stars and puzzles — see the interactive map on petithub.ru for those."
+ "ast.how6": "All numbers come from the game's own tables (datamine). Not in the tables: how many spawn points of each kind an islet has, fixed trees and basic materials, Wandering Stars and puzzles — see the interactive map on petithub.ru for those.",
+ "upd_label": "Updates",
+ "upd_check": "Check for updates on GitHub",
+ "upd_hint": "When the page opens, the app asks GitHub for the latest version number once — nothing else is sent.",
+ "upd_ver": "version {v}",
+ "upd_new": "a new version {v} is out",
+ "upd_latest": "you have the latest version",
+ "upd_fail": "couldn't check",
+ "upd_get": "Download on GitHub",
+ "upd_get_git": "Open on GitHub (or git pull)",
+ "upd_hide": "Hide"
 }

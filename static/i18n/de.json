@@ -852,5 +852,15 @@
  "ast.how3": "Fische, Insekten und Küstenlebewesen haben getrennte Listen für Tag und Nacht. Vier Wesen erscheinen erst, wenn auf deinem Heimatplaneten ein bestimmter Lebensraum wiederhergestellt ist. Wetter und Jahreszeit spielen auf Inseln keine Rolle.",
  "ast.how4": "H83 und T31 sind die Startzonen der beiden Galaxien. Die Saisonzone H84 öffnet sich durch das saisonale Sternentor in H83 und hat eigene Winterwesen.",
  "ast.how5": "Die Überraschungstruhe jeder Zone gibt außerdem Möbel und Samen; die Inselerkundung gibt Ideen- und Rezeptkarten, Spiele mit getroffenen Nachbarn geben Möbel. Die Chancen in den Truhen stehen nicht in den Tabellen.",
- "ast.how6": "Alle Zahlen stammen aus den Tabellen des Spiels (Datamine). Nicht enthalten: wie viele Erscheinungspunkte jeder Art eine Insel hat, feste Bäume und Grundmaterialien, Wandernde Sterne und Rätsel – dafür die interaktive Karte auf petithub.ru."
+ "ast.how6": "Alle Zahlen stammen aus den Tabellen des Spiels (Datamine). Nicht enthalten: wie viele Erscheinungspunkte jeder Art eine Insel hat, feste Bäume und Grundmaterialien, Wandernde Sterne und Rätsel – dafür die interaktive Karte auf petithub.ru.",
+ "upd_label": "Updates",
+ "upd_check": "Auf GitHub nach Updates suchen",
+ "upd_hint": "Beim Öffnen fragt die App GitHub einmal nach der neuesten Versionsnummer – sonst wird nichts gesendet.",
+ "upd_ver": "Version {v}",
+ "upd_new": "neue Version {v} verfügbar",
+ "upd_latest": "du hast die neueste Version",
+ "upd_fail": "Prüfung fehlgeschlagen",
+ "upd_get": "Auf GitHub herunterladen",
+ "upd_get_git": "Auf GitHub öffnen (oder git pull)",
+ "upd_hide": "Ausblenden"
 }

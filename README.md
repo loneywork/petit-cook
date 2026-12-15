@@ -80,6 +80,7 @@ If you paste a screenshot of the same inventory tab more than half an hour after
 - petit-helper is a small local web server that listens only on `127.0.0.1` (your own computer). The page loads no external scripts, fonts or analytics.
 - Screenshots are processed on your computer and never uploaded anywhere.
 - It doesn't read game memory or files and doesn't send any input to the game. It only sees what you paste.
+- **Update check (optional):** when the page opens, petit-helper asks GitHub once for the latest version number (`VERSION` file) and shows a notice if a newer one is out. Nothing else is sent. You can turn it off in ⚙ Settings.
 - Pasted screenshots and your marks are stored in your browser's storage on this computer. Answers to "Check what this is" are saved as small icon files in `data/custom_icons/`.
 
 ## Limitations

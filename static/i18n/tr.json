@@ -804,5 +804,15 @@
  "ast.how3": "Balıkların, böceklerin ve kıyı canlılarının gündüz ve gece için ayrı listeleri var. Dört canlı ancak ev gezegeninde belirli bir yaşam alanı onarıldığında çıkar. Adacıklarda hava ve mevsim önemli değil.",
  "ast.how4": "H83 ve T31 iki galaksinin başlangıç bölgeleri. Mevsimlik bölge H84, H83'teki mevsimlik Yıldız Geçidi'nden açılır ve kendine ait kış canlıları vardır.",
  "ast.how5": "Her bölgenin sürpriz sandığı ayrıca mobilya ve tohum verir; adacık keşfi fikir ve tarif kartları, karşılaşılan komşularla oyunlar mobilya verir. Sandıkların içindeki şanslar tablolarda yok.",
- "ast.how6": "Tüm sayılar oyunun kendi tablolarından (datamine). Tablolarda olmayanlar: bir adacıkta her türden kaç doğma noktası olduğu, sabit ağaçlar ve temel malzemeler, Gezgin Yıldızlar ve bulmacalar — bunlar için petithub.ru'daki etkileşimli harita."
+ "ast.how6": "Tüm sayılar oyunun kendi tablolarından (datamine). Tablolarda olmayanlar: bir adacıkta her türden kaç doğma noktası olduğu, sabit ağaçlar ve temel malzemeler, Gezgin Yıldızlar ve bulmacalar — bunlar için petithub.ru'daki etkileşimli harita.",
+ "upd_label": "Güncellemeler",
+ "upd_check": "GitHub'da güncellemeleri denetle",
+ "upd_hint": "Sayfa açılınca uygulama GitHub'a bir kez en son sürüm numarasını sorar — başka hiçbir şey gönderilmez.",
+ "upd_ver": "sürüm {v}",
+ "upd_new": "yeni sürüm {v} çıktı",
+ "upd_latest": "en son sürümü kullanıyorsun",
+ "upd_fail": "denetlenemedi",
+ "upd_get": "GitHub'dan indir",
+ "upd_get_git": "GitHub'da aç (veya git pull)",
+ "upd_hide": "Gizle"
 }

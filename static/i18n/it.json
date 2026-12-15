@@ -880,5 +880,15 @@
  "ast.how3": "Pesci, insetti e creature della costa hanno liste separate per il giorno e la notte. Quattro creature compaiono solo dopo aver ripristinato un certo habitat sul tuo pianeta. Meteo e stagione non contano sugli isolotti.",
  "ast.how4": "H83 e T31 sono le zone iniziali delle due galassie. La zona stagionale H84 si apre dal portale stellare stagionale in H83 e ha le sue creature invernali.",
  "ast.how5": "Lo scrigno sorpresa di ogni zona dà anche mobili e semi; l'esplorazione degli isolotti dà carte idea e ricette, i giochi con i vicini incontrati danno mobili. Le probabilità negli scrigni non sono nelle tabelle.",
- "ast.how6": "Tutti i numeri vengono dalle tabelle del gioco (datamine). Non ci sono: quanti punti di comparsa di ogni tipo ha un isolotto, alberi fissi e materiali di base, Stelle vaganti ed enigmi — per quelli c'è la mappa interattiva su petithub.ru."
+ "ast.how6": "Tutti i numeri vengono dalle tabelle del gioco (datamine). Non ci sono: quanti punti di comparsa di ogni tipo ha un isolotto, alberi fissi e materiali di base, Stelle vaganti ed enigmi — per quelli c'è la mappa interattiva su petithub.ru.",
+ "upd_label": "Aggiornamenti",
+ "upd_check": "Controlla gli aggiornamenti su GitHub",
+ "upd_hint": "All'apertura l'app chiede una volta a GitHub il numero dell'ultima versione: non viene inviato nient'altro.",
+ "upd_ver": "versione {v}",
+ "upd_new": "è uscita la versione {v}",
+ "upd_latest": "hai l'ultima versione",
+ "upd_fail": "controllo non riuscito",
+ "upd_get": "Scarica da GitHub",
+ "upd_get_git": "Apri su GitHub (o git pull)",
+ "upd_hide": "Nascondi"
 }

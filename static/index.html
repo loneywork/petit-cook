@@ -29,6 +29,7 @@
 <body>
 <a class="skiplink" href="#can" id="skipLink" data-i18n="skip_results"></a>
 <div id="offline" class="hidden" role="alert"><span data-i18n="offline"></span> <button id="offRetry" data-i18n="offline_retry"></button></div>
+<div id="updBar" class="hidden" role="status"></div>
 <header>
   <h1>Petit Planet</h1>
   <nav class="tabs" id="tabs" role="tablist" data-i18n-aria="tabs_aria">
@@ -385,6 +386,7 @@
       <label for="level" data-i18n="level_label"></label><select id="level"></select><small data-i18n="level_hint"></small>
       <label for="farmLevel" data-i18n="cp_farm"></label><select id="farmLevel"></select><small data-i18n="farm_hint"></small>
       <label for="lang">🌐 <span data-i18n="lang_label"></span></label><select id="lang" class="langs"></select><small></small>
+      <label for="updCheck" data-i18n="upd_label"></label><label class="chk"><input type="checkbox" id="updCheck"> <span data-i18n="upd_check"></span></label><small><span id="updState"></span> <span data-i18n="upd_hint"></span></small>
     </div>
   </section>
   <section>
