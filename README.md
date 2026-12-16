@@ -18,7 +18,7 @@ petit-helper runs on your own computer. It opens in your browser but sends nothi
   - **Multi-portion cooking.** "✓ Done" removes the ingredients from your inventory, for one portion or several at once.
   - **Recipe book.** Every dish is marked "in my book" or "not in my book". The *Freestyle* discovery filter shows recipes you haven't learned yet but could discover yourself from what you have.
 - **All recipes.** Search all 166 dishes, locked ones included. Each shows its ingredients, strength, effect and **where the recipe comes from**: cooking level, a neighbor at friendship level 8, a birthday letter, an event, and so on. You can tick the recipes that are already in your book.
-- **Catalog of all 4,269 items in the game.** Creatures, crops, flowers, seeds, materials, dishes, furniture, clothing, tools, inspo and recipe cards, and more. Search works in your language and in English, ignores letter case and accents, tolerates small typos and word forms, and also finds items by shop, place or neighbor name.
+- **Catalog of all 4,285 items in the game.** Creatures, crops, flowers, seeds, materials, dishes, furniture, clothing, tools, inspo and recipe cards, and more. Search works in your language and in English, ignores letter case and accents, tolerates small typos and word forms, and also finds items by shop, place or neighbor name.
   - **Filters:** item type, where to get it, max price, giftable or not, liked by a specific neighbor, needed for cooking, can be traded in at the wardrobe, in my inventory, **clothing slot**, **fits a neighbor** (by clothing size), and neighbor-wearable clothing.
   - **Item card:** how to get the item (shop and price, DIY Bench recipe, planting, chopping or shaking trees), where and when a creature appears (area, time, weather, season), which neighbors love or like it as a gift, which recipes it is used in (clickable), and its buy and sell prices.
 - **Inventory triage.** For each item it suggests whether to gift it, cook it, keep it for crafting, keep it, sell it or compost it, and shows its sell price at Glenn's Goods. It takes your available recipes, neighbors' favourite gifts, DIY recipes and the composter into account.
@@ -85,7 +85,7 @@ If you paste a screenshot of the same inventory tab more than half an hour after
 
 ## Limitations
 
-- Tested on game client **live_1.0** (build 6985807, data hotfix d1812834) at resolutions from 1920×1080 to 3840×2160 with the default UI scale. The inventory panel must be on the right side of the screen, where the game puts it by default.
+- Tested on game client **live_1.0** (build 6985807, data hotfix d1831493) at resolutions from 1920×1080 to 3840×2160 with the default UI scale. The inventory panel must be on the right side of the screen, where the game puts it by default.
 - Other UI scales, unusual aspect ratios, photos of the screen and heavily compressed images may not be recognised reliably.
 - Item colors and styles, which matter for gifts like "likes purple things", can't be told from an inventory screenshot, so they are only listed.
 - The "gifted today" reset is assumed to be 06:00 your local time. The game data has no exact server reset time.

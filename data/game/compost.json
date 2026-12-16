@@ -2,7 +2,7 @@
  "source": {
   "repo": "vendor/CozyGameData",
   "build": 6985807,
-  "dataRevision": 1812834,
+  "dataRevision": 1831493,
   "tables": [
    "BFertilizerNPKCfg",
    "BFertilizerNumScoreCfg",

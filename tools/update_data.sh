@@ -183,7 +183,7 @@ mv "$ROOT/data/ru_game.json.new" "$ROOT/data/ru_game.json"
 rm -rf "$OLD"
 step "готово"
 if [ $RESTART = 1 ]; then
-  systemctl --user restart petit-cook-ui && echo "petit-cook-ui перезапущен"
+  if systemctl --user is-active -q petit-cook-ui; then systemctl --user restart petit-cook-ui && echo "petit-cook-ui перезапущен"; else echo "интерфейс не запущен — новые данные подхватятся при следующем запуске"; fi
 else
   echo "Перезапустите интерфейс, чтобы он подхватил данные: systemctl --user restart petit-cook-ui"
 fi

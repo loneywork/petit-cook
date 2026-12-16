@@ -1,7 +1,7 @@
 {
  "_meta": {
   "generated_from": [
-   "vendor/CozyGameData live_1.0 build 6985807 d1812834 r1812834",
+   "vendor/CozyGameData live_1.0 build 6985807 d1831493 r1829668",
    "Miracle Parade (dish range estimates, cross-check)",
    "petitplanet.wiki Bucket API (names)"
   ],
@@ -35050,11 +35050,6 @@
     "price_ceiling": 250
    },
    "Tomato": {
-    "base_price": 50,
-    "wrong_tag_price": 25,
-    "price_ceiling": 250
-   },
-   "Bamboo Shoot": {
     "base_price": 50,
     "wrong_tag_price": 25,
     "price_ceiling": 250
